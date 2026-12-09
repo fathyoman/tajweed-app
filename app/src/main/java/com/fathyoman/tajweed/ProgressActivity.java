@@ -43,6 +43,7 @@ public class ProgressActivity extends BaseActivity {
         root.addView(quizBox);
         drawScore();
         newQuestion();
+        if (getIntent().hasExtra("demoAnswer") && !options.isEmpty()) answer(options.get(0));
         return scroll(root);
     }
 
@@ -74,7 +75,7 @@ public class ProgressActivity extends BaseActivity {
         nums.addView(statBox("أسئلة", MainActivity.format(total)), weight());
         nums.addView(Tj.spacer(this, 1));
         int pct = total == 0 ? 0 : Math.round(correct * 100f / total);
-        nums.addView(statBox("النسبة", ReaderActivity.toArabic(pct) + "٪"), weight());
+        nums.addView(statBox("النسبة", MainActivity.format(pct) + "٪"), weight());
         card.addView(nums);
 
         if (!mastered.isEmpty()) {
