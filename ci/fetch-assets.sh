@@ -35,11 +35,14 @@ fetch "https://raw.githubusercontent.com/google/fonts/main/ofl/notokufiarabic/No
 fetch "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/font/hafs.18.ttf" \
   "$A/fonts/UthmanicHafs.ttf" a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a
 
-# Positions index: the merged 112,260-position asset is carried in the repo as
+# Positions index: the merged 114,806-position asset is carried in the repo as
 # base64 chunks (the web bootstrap path cannot upload binaries) and rebuilt here.
+POS_SHA=a2d5535ac48968552d24dcdb23ec605aaa0495cc569827b9d47fd158053835aa
 if [ ! -f "$A/content/positions.json.gz" ]; then
   cat assetsrc/positions.b64.part* | base64 -d > "$A/content/positions.json.gz"
-  echo "built positions.json.gz ($(stat -c%s "$A/content/positions.json.gz") bytes)"
+  got=$(sha256sum "$A/content/positions.json.gz" | cut -d' ' -f1)
+  [ "$got" = "$POS_SHA" ] || { echo "SHA MISMATCH positions.json.gz: got $got want $POS_SHA"; exit 1; }
+  echo "built positions.json.gz ($(stat -c%s "$A/content/positions.json.gz") bytes, sha ok)"
 fi
 python3 - "$A/content/positions.json.gz" <<'PY2'
 import gzip, json, sys
