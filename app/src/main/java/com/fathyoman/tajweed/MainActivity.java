@@ -21,6 +21,9 @@ public class MainActivity extends BaseActivity {
     @Override protected String title() {
         android.content.SharedPreferences p = Tj.prefs();
         String path = p == null ? "exam" : p.getString("path", "exam");
+        String onb = p == null ? "" : p.getString("onboard", "");
+        // شاشة الترحيب بتعرض كل المسارات، فمينفعش تاخد اسم مسار واحد.
+        if (onb.length() == 0 || "welcome".equals(onb) || "level".equals(onb)) return "رحلتك";
         return "exam".equals(path) ? "مسار الامتحان" : "رحلتك";
     }
     @Override protected int tab() { return 0; }
