@@ -1,9 +1,9 @@
 {
   "version": "0.1",
   "versionCode": 1,
-  "apk_sha256": "f7ceda29e3ed660fbb15e4ee88c85980bea3f8182ad7db4640504f063d4248b8",
+  "apk_sha256": "1244de0c321816e348364443d56c269e6b5780b505d3b8fce2724b32c79095f9",
   "size": 812620,
-  "reviewed_by": "build workflow run 48338684917",
+  "reviewed_by": "build workflow run 48339684991",
   "full_version_ok": true,
   "apk_url": "https://github.com/fathyoman/tajweed-app/releases/download/review-0.1/tajweed-0.1.apk"
 }
