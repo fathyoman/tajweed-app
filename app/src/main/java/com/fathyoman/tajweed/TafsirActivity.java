@@ -97,15 +97,17 @@ public class TafsirActivity extends BaseActivity {
 
     private View topicCard(String numText, String title, String sub, final String topicId) {
         LinearLayout card = Tj.row(this);
-        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setGravity(Gravity.TOP);
         card.setBackground(Tj.round(this, Tj.surface(this), 18));
         card.setPadding(Tj.dp(this, 14), Tj.dp(this, 14), Tj.dp(this, 14), Tj.dp(this, 14));
-        card.setMinimumHeight(Tj.dp(this, 64));
+        card.setMinimumHeight(Tj.dp(this, 76));
 
         TextView num = Tj.text(this, numText, 13, Tj.onPrimary(this), Tj.uiBold(this));
         num.setGravity(Gravity.CENTER);
         num.setBackground(Tj.round(this, Tj.primary(this), 20));
-        card.addView(num, new LinearLayout.LayoutParams(Tj.dp(this, 36), Tj.dp(this, 36)));
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(Tj.dp(this, 40), Tj.dp(this, 40));
+        nlp.topMargin = Tj.dp(this, 2);
+        card.addView(num, nlp);
 
         LinearLayout col = Tj.col(this);
         TextView t = Tj.text(this, title, 15, Tj.ink(this), Tj.uiBold(this));
