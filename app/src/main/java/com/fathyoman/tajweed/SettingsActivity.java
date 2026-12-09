@@ -108,13 +108,15 @@ public class SettingsActivity extends BaseActivity {
         LinearLayout creditsCard = Tj.col(this);
         creditsCard.setBackground(Tj.card(this));
         creditsCard.setPadding(Tj.dp(this, 16), Tj.dp(this, 12), Tj.dp(this, 16), Tj.dp(this, 12));
-        creditsCard.addView(Tj.text(this, "نص المصحف · القراء · المصادر العلمية · الخطوط",
+        creditsCard.addView(Tj.text(this, "التلاوات من Quran Foundation · نص المصحف · المصادر العلمية · الخطوط",
                 15, Tj.ink(this), Tj.uiBold(this)));
         creditsCard.addView(Tj.spacer(this, 4));
-        creditsCard.addView(Tj.text(this, "كل مصدر بنسبته وترخيصه، والتطبيق مجاني بلا إعلانات ولا بيع.",
+        creditsCard.addView(Tj.text(this, "اسم كل قارئ ومصحفه، وترخيص كل مصدر. اضغط للتفاصيل.",
                 12, Tj.inkSoft(this), Tj.ui(this)));
         creditsCard.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { showCredits(); }
+            @Override public void onClick(View v) {
+                startActivity(new Intent(SettingsActivity.this, SourcesActivity.class));
+            }
         });
         root.addView(creditsCard);
 
@@ -129,6 +131,9 @@ public class SettingsActivity extends BaseActivity {
         about.addView(Tj.text(this, Content.verifiedRules() + " حكمًا متحققًا بمصادره، و"
                 + MainActivity.format(Content.indexPositions()) + " موضعًا في فهرس الأحكام، و"
                 + Content.ayahCount() + " آية.", 12, Tj.inkSoft(this), Tj.ui(this)));
+        about.addView(Tj.spacer(this, 8));
+        about.addView(Tj.text(this, "التلاوات من Quran Foundation (quran.com) بموجب شروط استخدام المطوّرين. التسجيلات ملك أصحابها من القراء ومنتجيها. التطبيق مجاني، بلا إعلانات وبلا بيع.",
+                12, Tj.inkSoft(this), Tj.ui(this)));
         root.addView(about);
     }
 
@@ -140,7 +145,7 @@ public class SettingsActivity extends BaseActivity {
 
     private void refreshStorage() {
         if (storageValue != null) {
-            storageValue.setText("الصوت المنزّل: " + PlayerActivity.mb(Audio.size(this)));
+            storageValue.setText("الصوت المنزّل: " + PlayerActivity.mb(Audio.size(this) + Audio.examplesSize(this)));
         }
     }
 
