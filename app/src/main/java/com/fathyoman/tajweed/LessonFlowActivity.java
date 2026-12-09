@@ -512,7 +512,18 @@ public class LessonFlowActivity extends BaseActivity {
             LinearLayout m = Tj.col(this);
             m.setBackground(Tj.round(this, Tj.surfAlt(this), 16));
             m.setPadding(Tj.dp(this, 14), Tj.dp(this, 12), Tj.dp(this, 14), Tj.dp(this, 12));
-            m.addView(Tj.text(this, "علامة الإتقان", 12, Tj.primary(this), Tj.uiBold(this)));
+            LinearLayout mh = Tj.row(this);
+            mh.setGravity(Gravity.CENTER_VERTICAL);
+            TextView badge = Tj.text(this, "\u2713", 12, Tj.onPrimary(this), Tj.uiBold(this));
+            badge.setGravity(Gravity.CENTER);
+            badge.setBackground(Tj.round(this, Tj.success(this), 20));
+            mh.addView(badge, new LinearLayout.LayoutParams(Tj.dp(this, 20), Tj.dp(this, 20)));
+            TextView mlbl = Tj.text(this, "علامة الإتقان", 12, Tj.primary(this), Tj.uiBold(this));
+            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            mlp.leftMargin = Tj.dp(this, 6);
+            mh.addView(mlbl, mlp);
+            m.addView(mh);
             TextView mv = Tj.text(this, mastery, 13, Tj.ink(this), Tj.ui(this));
             mv.setPadding(0, Tj.dp(this, 6), 0, 0);
             m.addView(mv);
