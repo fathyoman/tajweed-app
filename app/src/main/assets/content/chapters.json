@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "built_at": "2026-12-09",
+  "verifiedRules": 18,
+  "indexPositions": 45831,
+  "indexAyat": 6027,
+  "lamJalalahGap": 158
+ },
+ "chapters": [
+  {
+   "id": "madd",
+   "title": "المدود",
+   "color": "madd",
+   "ruleIds": [
+    "madd_muttasil",
+    "madd_munfasil",
+    "madd_badal",
+    "madd_lazim_kalimi",
+    "madd_lazim_harfi"
+   ]
+  },
+  {
+   "id": "noon",
+   "title": "النون الساكنة والتنوين والميم",
+   "color": "ghunna",
+   "ruleIds": [
+    "noon_izhar",
+    "noon_idgham_ghunna",
+    "noon_idgham_bila_ghunna",
+    "noon_iqlab",
+    "noon_ikhfa",
+    "meem_ikhfa",
+    "meem_idgham",
+    "meem_izhar"
+   ]
+  },
+  {
+   "id": "qalqala",
+   "title": "القلقلة",
+   "color": "qalqala",
+   "ruleIds": [
+    "qalqalah_sughra"
+   ]
+  },
+  {
+   "id": "tafkhim",
+   "title": "التفخيم والترقيق",
+   "color": "accent",
+   "ruleIds": [
+    "lam_jalalah_tafkhim",
+    "lam_jalalah_tarqeeq",
+    "ra_tafkhim",
+    "ra_tarqeeq"
+   ]
+  },
+  {
+   "id": "waqf",
+   "title": "الوقف والابتداء",
+   "color": "primary",
+   "ruleIds": []
+  }
+ ],
+ "ruleColor": {
+  "noon_izhar": "izhar",
+  "noon_idgham_ghunna": "ghunna",
+  "noon_idgham_bila_ghunna": "idghamBila",
+  "noon_iqlab": "iqlab",
+  "noon_ikhfa": "ikhfa",
+  "meem_ikhfa": "ikhfa",
+  "meem_idgham": "ghunna",
+  "meem_izhar": "izhar",
+  "qalqalah_sughra": "qalqala",
+  "lam_jalalah_tafkhim": "accent",
+  "lam_jalalah_tarqeeq": "success",
+  "ra_tafkhim": "accent",
+  "ra_tarqeeq": "success",
+  "madd_muttasil": "madd",
+  "madd_munfasil": "madd",
+  "madd_badal": "madd",
+  "madd_lazim_kalimi": "madd",
+  "madd_lazim_harfi": "madd"
+ }
+}
