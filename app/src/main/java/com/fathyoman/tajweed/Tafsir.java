@@ -117,6 +117,6 @@ public class Tafsir {
         if (p == null || p.length() < 2) return "";
         int a = p.optInt(0), b = p.optInt(1);
         if (a <= 0) return "";
-        return "المذكرات ص " + ReaderActivity.toArabic(a) + (b > a ? "-" + ReaderActivity.toArabic(b) : "");
+        return "المذكرات ص " + Tj.range(a, b);
     }
 }
