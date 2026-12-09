@@ -1,0 +1,137 @@
+{
+ "meta": {
+  "title": "مصادر الصوت: تحقق فعلي",
+  "checked_at": "2026-12-09",
+  "method": "تنزيل فعلي لعيّنة (001001.mp3 أو 001.mp3) + ffprobe للبِتْرة والمدة + مقارنة بصمة md5 ببصمة الناشر عند توفرها + فهرسة الدليل لحساب الحجم الكلي",
+  "note": "كل ما هنا مقيس، وليس منقولاً من صفحة تعريفية."
+ },
+ "sources": [
+  {
+   "id": "everyayah",
+   "base": "https://everyayah.com/data/",
+   "pattern": "{dir}/{sss}{aaa}.mp3 (آية بآية)",
+   "license": {
+    "holder": "EveryAyah.com",
+    "license": "CC BY-NC 2.5 Canada (snapshot 2015)",
+    "quote": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+    "verified_where": "منقول حرفياً في https://www.quranor.com/sources/ (آخر تحقق 22 نوفمبر 2026)",
+    "status": "غير محقق على موقع everyayah نفسه: صفحات everyayah.com التي فتحتها لا تعرض نص الترخيص، فالنقل بواسطة طرف ثالث",
+    "implication": "الاستخدام غير التجاري مسموح مع نسبة العمل؛ التطبيق المدفوع أو الذي فيه إعلانات يحتاج إذناً كتابياً"
+   },
+   "dirs": {
+    "Husary_64kbps": {
+     "files": 6237,
+     "mb": 1172.7,
+     "sample_bytes": 42003,
+     "sample_dur": 5.12,
+     "bitrate": 65629,
+     "md5_published": false
+    },
+    "Husary_128kbps": {
+     "files": 6237,
+     "mb": 2357.2,
+     "sample_bytes": 82164,
+     "sample_dur": 5.128,
+     "bitrate": 128180,
+     "md5_published": true,
+     "md5_match": true
+    },
+    "Minshawy_Murattal_128kbps": {
+     "files": 6349,
+     "mb": 1588.5,
+     "sample_bytes": 79540,
+     "sample_dur": 4.971,
+     "bitrate": 128000,
+     "md5_published": false
+    },
+    "Hudhaify_64kbps": {
+     "files": 6236,
+     "mb": 815.1,
+     "sample_bytes": 57259,
+     "sample_dur": 7.027,
+     "bitrate": 65187,
+     "md5_published": false
+    },
+    "Husary_Muallim_128kbps": {
+     "files": 6236,
+     "mb": 2625.4,
+     "sample_bytes": 126986,
+     "sample_dur": 7.837,
+     "bitrate": 129631,
+     "md5_published": true,
+     "md5_match": true
+    },
+    "Minshawy_Teacher_128kbps": {
+     "files": 6236,
+     "mb": 2999.3,
+     "sample_bytes": 140573,
+     "sample_dur": 8.785,
+     "bitrate": 128009,
+     "md5_published": true,
+     "md5_match": true
+    },
+    "Ayman_Sowaid_64kbps": {
+     "files": 6236,
+     "mb": 1135.0,
+     "sample_bytes": 55104,
+     "sample_dur": 6.76,
+     "bitrate": 65211,
+     "md5_published": false
+    }
+   },
+   "per_dir_url_example": "https://everyayah.com/data/Husary_128kbps/001001.mp3",
+   "checksums": "https://everyayah.com/data/{dir}/000_checksum.md5 (موجود في بعض المجلدات فقط: Husary_128kbps، Husary_Muallim_128kbps، Minshawy_Teacher_128kbps)"
+  },
+  {
+   "id": "mp3quran",
+   "base": "https://www.mp3quran.net/api/v3/reciters?language=ar",
+   "pattern": "{server}{sss}.mp3 (سورة كاملة)",
+   "license": {
+    "holder": "mp3quran.net",
+    "license": "بيان حقوق موقع mp3quran.net",
+    "quote": "All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+    "verified_where": "https://www.mp3quran.net/privacy-en.html — قرأته مباشرة من الموقع",
+    "status": "متحقق من صفحة الموقع نفسها",
+    "implication": "بيان الموقع لا يحل محل حق القارئ أو حق الجهة المنتجة للتسجيل؛ يُنصح بإذن مكتوب قبل التطبيق التجاري"
+   },
+   "dirs": {
+    "husary_r1": {
+     "server": "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/",
+     "files": 114,
+     "mb": 2355,
+     "sample_bytes": 935074,
+     "sample_dur": 56.824,
+     "bitrate": 131644,
+     "surah2_bytes": 191343486,
+     "surah2_dur": 11957.4
+    },
+    "suwaid_teaching": {
+     "server": "https://server15.mp3quran.net/a-rushdi/Almusshaf-Al-Mo-lim/",
+     "files": 114,
+     "mb": 2185,
+     "sample_bytes": 1005607,
+     "sample_dur": 75.776,
+     "bitrate": 106166
+    }
+   },
+   "api_note": "الـAPI يرجع 244 قارئاً مع روابط السيرفرات؛ استخدمت منه mahmoud-husary/r1 (مرتل حفص) و Almusshaf-Al-Mo-lim لأيمن سويد."
+  }
+ ],
+ "observations": [
+  "ملفات الحصري عند 64 و128 كيلوبت تعطي نفس المدة تقريباً (40.7 و40.9 ساعة)، فالاختلاف في البِتْرة فقط.",
+  "سورة البقرة في نسخة mp3quran للحصري (r1) مقيسة: 191,343,486 بايت، 11,957 ثانية (3 س 19 د)، 128 كيلوبت. هذا أبطأ من المرتل المعتاد بنحو الضيق، وهو ما يفسر كِبَر الحزمة.",
+  "ملفات الآية الواحدة تحتوي صمتاً في الطرفين (متوسط 24 ثانية للآية مقابل نحو 8 ثوانٍ للتلاوة)، وهذا مقصود لمزامنة الحفظ، لكنه يرفع الحجم.",
+  "مجلدات everyayah ليست كلها بنفس عدد الملفات: 6236 إلى 6350، وبعضها يحتوي ملفات إضافية (مقدمات/بسملة/تكرارات)."
+ ],
+ "legal_risk": [
+  "أعلى خطر: التسجيلات نفسها (أداء القارئ + إنتاج الجهة) ليست ملك الموقع الناشر. بيان mp3quran وترخيص everyayah يغطيان ما ينشره الموقع، ولا يثبتان ملكية الأداء.",
+  "CC BY-NC في everyayah يعني: تطبيق مجاني غير تجاري بنسبة واضحة = مقبول؛ أي بيع أو إعلانات = لا.",
+  "أيمن سويد حيّ ومعروف، وإذنه الشخصي هو أسرع طريق حقوقي وأقواه لتسجيل تعليمي.",
+  "ما لم يُتحقق: لا يوجد ترخيص مكتوب من الحصري/المنشاوي/الحذيفي أو من ورثتهم أو من الإذاعة المصرية في أي من المصدرين."
+ ],
+ "not_verified": [
+  "لم أفتح نص ترخيص everyayah على موقعه (الصفحات التي فتحتها لا تعرضه)؛ الاعتماد على نقل طرف ثالث موثّق.",
+  "لم أتحقق من جودة الصوت بالسماع، فقط بالقياسات الرقمية.",
+  "لم أتحقق من مطابقة ملفات mp3quran لطبعة مصحف معينة (ضبط التجويد في التسجيل نفسه)."
+ ]
+}
