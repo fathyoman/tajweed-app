@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "note": "ربط الدروس بمعرّفات فهرس المواضع (positions.json.gz). مبني على ruleFamily وcovers_terms في curriculum.json، والقائمة الفارغة تعني درسًا مفاهيميًا بلا حكم في الفهرس.",
+ "lessonRules": {
+  "s1-l1": [],
+  "s1-l2": [],
+  "s1-l3": [],
+  "s2-l1": [],
+  "s2-l2": [
+   "madd_tabeei"
+  ],
+  "s2-l3": [],
+  "s2-l4": [],
+  "s2-l5": [
+   "ghunna_mushaddadah"
+  ],
+  "s3-l1": [
+   "noon_izhar",
+   "noon_idgham_ghunna",
+   "noon_idgham_bila_ghunna",
+   "noon_iqlab",
+   "noon_ikhfa"
+  ],
+  "s3-l2": [
+   "noon_izhar"
+  ],
+  "s3-l3": [
+   "noon_idgham_ghunna",
+   "noon_idgham_bila_ghunna"
+  ],
+  "s3-l4": [
+   "noon_iqlab"
+  ],
+  "s3-l5": [
+   "noon_ikhfa"
+  ],
+  "s3-l6": [
+   "noon_izhar",
+   "noon_idgham_ghunna",
+   "noon_idgham_bila_ghunna",
+   "noon_iqlab",
+   "noon_ikhfa"
+  ],
+  "s4-l1": [
+   "ghunna_mushaddadah"
+  ],
+  "s4-l2": [
+   "meem_ikhfa"
+  ],
+  "s4-l3": [
+   "meem_idgham"
+  ],
+  "s4-l4": [
+   "meem_izhar"
+  ],
+  "s5-l1": [
+   "lam_qamariyya",
+   "lam_shamsiyya"
+  ],
+  "s5-l2": [
+   "meem_idgham"
+  ],
+  "s5-l3": [],
+  "s6-l1": [
+   "madd_tabeei"
+  ],
+  "s6-l2": [
+   "madd_badal"
+  ],
+  "s6-l3": [
+   "madd_muttasil",
+   "madd_munfasil",
+   "madd_arid_lilsukun"
+  ],
+  "s6-l4": [
+   "madd_lazim_kalimi"
+  ],
+  "s6-l5": [
+   "madd_lazim_harfi"
+  ],
+  "s6-l6": [
+   "madd_tabeei",
+   "madd_badal",
+   "madd_muttasil",
+   "madd_munfasil",
+   "madd_arid_lilsukun",
+   "madd_lazim_kalimi",
+   "madd_lazim_harfi"
+  ],
+  "s7-l1": [],
+  "s7-l2": [
+   "qalqalah_sughra",
+   "qalqalah_kubra",
+   "ghunna_mushaddadah"
+  ],
+  "s7-l3": [
+   "tafkhim_istila"
+  ],
+  "s7-l4": [
+   "ra_tafkhim",
+   "ra_tarqeeq"
+  ],
+  "s7-l5": [
+   "lam_jalalah_tafkhim",
+   "lam_jalalah_tarqeeq"
+  ],
+  "s7-l6": [],
+  "s8-l1": [
+   "waqf_lazim",
+   "waqf_jawaz",
+   "waqf_la",
+   "waqf_waqf_awla",
+   "waqf_wasl_awla",
+   "waqf_muanaqa"
+  ],
+  "s8-l2": [
+   "waqf_lazim",
+   "waqf_jawaz",
+   "waqf_la",
+   "waqf_waqf_awla",
+   "waqf_wasl_awla",
+   "waqf_muanaqa"
+  ],
+  "s8-l3": [
+   "sakt"
+  ],
+  "s8-l4": [
+   "ghunna_mushaddadah",
+   "ishmam_sad",
+   "lam_jalalah_tafkhim",
+   "lam_jalalah_tarqeeq",
+   "lam_qamariyya",
+   "lam_shamsiyya",
+   "madd_arid_lilsukun",
+   "madd_badal",
+   "madd_lazim_harfi",
+   "madd_lazim_kalimi",
+   "madd_munfasil",
+   "madd_muttasil",
+   "madd_silah_kubra",
+   "madd_silah_sughra",
+   "madd_tabeei",
+   "meem_idgham",
+   "meem_ikhfa",
+   "meem_izhar",
+   "noon_idgham_bila_ghunna",
+   "noon_idgham_ghunna",
+   "noon_ikhfa",
+   "noon_iqlab",
+   "noon_izhar",
+   "qalqalah_kubra",
+   "qalqalah_sughra",
+   "ra_tafkhim",
+   "ra_tarqeeq",
+   "sakt",
+   "tafkhim_istila",
+   "waqf_jawaz",
+   "waqf_la",
+   "waqf_lazim",
+   "waqf_muanaqa",
+   "waqf_waqf_awla",
+   "waqf_wasl_awla"
+  ]
+ }
+}
