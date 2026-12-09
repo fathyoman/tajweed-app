@@ -1,0 +1,9 @@
+{
+  "version": "0.3-rc9",
+  "versionCode": 5,
+  "apk_sha256": "897772a5875b8d2ac0d7a7daa82e8ef670ca469d09fdad384821fba5357d839a",
+  "size": 1567131,
+  "reviewed_by": "build workflow run 48383421999",
+  "full_version_ok": true,
+  "apk_url": "https://github.com/fathyoman/tajweed-app/releases/download/review-0.3-rc9/tajweed-0.3-rc9.apk"
+}
