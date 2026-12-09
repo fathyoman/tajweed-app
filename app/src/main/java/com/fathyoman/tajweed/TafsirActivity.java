@@ -74,6 +74,13 @@ public class TafsirActivity extends BaseActivity {
         root.addView(Tj.spacer(this, 12));
         root.addView(Tj.text(this, "موضوع " + ReaderActivity.toArabic(o.optInt("order")), 12, Tj.inkSoft(this), Tj.ui(this)));
         root.addView(Tj.text(this, o.optString("title"), 24, Tj.ink(this), Tj.display(this)));
+        String pages = o.optString("pages_ar");
+        String ayat = o.optString("ayat");
+        if (pages.length() > 0) {
+            TextView pl = Tj.text(this, pages + (ayat.length() > 0 ? " · الآيات " + ayat : ""), 11, Tj.inkSoft(this), Tj.ui(this));
+            pl.setPadding(0, Tj.dp(this, 6), 0, 0);
+            root.addView(pl);
+        }
         root.addView(Tj.spacer(this, 12));
 
         JSONArray verses = o.optJSONArray("verses");
