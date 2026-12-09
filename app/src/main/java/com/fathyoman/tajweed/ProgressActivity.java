@@ -150,15 +150,25 @@ public class ProgressActivity extends BaseActivity {
         quizBox.removeAllViews();
 
         JSONArray ps = null;
-        for (int t = 0; t < 60; t++) {
+        JSONArray pick = null;
+        for (int t = 0; t < 200; t++) {
             qSurah = 1 + rnd.nextInt(114);
             int n = Content.surahAyat(qSurah);
             if (n <= 0) continue;
             qAyah = 1 + rnd.nextInt(n);
             ps = Content.positions(qSurah, qAyah);
-            if (ps != null && ps.length() > 0) break;
-            ps = null;
+            if (ps == null || ps.length() == 0) { ps = null; continue; }
+            JSONArray cand = ps.optJSONArray(rnd.nextInt(ps.length()));
+            if (cand == null || cand.length() < 5) continue;
+            int wi = cand.optInt(1);
+            String txt = Content.ayah(qSurah, qAyah);
+            int[] rng = wordSpan(txt, wi);
+            // ask about a real word, never a lone mark or a single letter
+            if (rng == null || !isWord(txt, rng[0], rng[1])) continue;
+            pick = cand;
+            break;
         }
+        ps = pick == null ? null : ps;
 
         LinearLayout card = Tj.col(this);
         card.setBackground(Tj.round(this, Tj.surface(this), 18));
@@ -174,9 +184,9 @@ public class ProgressActivity extends BaseActivity {
             return;
         }
 
-        JSONArray p = ps.optJSONArray(rnd.nextInt(ps.length()));
-        qRule = p == null ? "" : p.optString(0);
-        qWord = p == null ? 0 : p.optInt(1);
+        JSONArray p = pick;
+        qRule = p.optString(0);
+        qWord = p.optInt(1);
 
         String ayahText = Content.ayah(qSurah, qAyah);
         SpannableStringBuilder sb = new SpannableStringBuilder(ayahText);
@@ -249,6 +259,17 @@ public class ProgressActivity extends BaseActivity {
         });
         quizBox.addView(Tj.spacer(this, 8));
         quizBox.addView(next);
+    }
+
+    /** A highlight target must be a real word: 3+ characters and at least 2 letters. */
+    private static boolean isWord(String a, int from, int to) {
+        if (to - from < 3) return false;
+        int letters = 0;
+        for (int i = from; i < to; i++) {
+            char c = a.charAt(i);
+            if (c >= 0x0621 && c <= 0x064A) letters++;
+        }
+        return letters >= 2;
     }
 
     /** Character range of word #index (0-based) inside an ayah. */
