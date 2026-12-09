@@ -79,7 +79,6 @@ public class LessonFlowActivity extends BaseActivity {
                 + ReaderActivity.toArabic(lo) + " من " + ReaderActivity.toArabic(inStage),
                 12, Tj.inkSoft(this), Tj.ui(this)));
         TextView t = Tj.text(this, lesson == null ? "الدرس" : lesson.optString("title_ar"), 22, Tj.ink(this), Tj.display(this));
-        t.setLineSpacing(0f, 1.35f);
         hc.addView(t);
         head.addView(hc);
         root.addView(head);
@@ -107,11 +106,12 @@ public class LessonFlowActivity extends BaseActivity {
         if (body == null) return;
         body.removeAllViews();
         boolean inExam = ExamPath.has(lessonId);
-        TextView pathTag = Tj.text(this, inExam ? "داخل الامتحان" : "للإضافة للمنهج الكامل", 11,
-                inExam ? Tj.primary(this) : Tj.inkSoft(this), Tj.uiBold(this));
-        pathTag.setBackground(Tj.pill(this, inExam ? Tj.alpha(Tj.primary(this), 0.12f) : Tj.surfAlt(this)));
-        pathTag.setPadding(Tj.dp(this, 10), Tj.dp(this, 4), Tj.dp(this, 10), Tj.dp(this, 4));
-        body.addView(pathTag);
+        if (inExam) {
+            TextView pathTag = Tj.text(this, "داخل الامتحان", 11, Tj.primary(this), Tj.uiBold(this));
+            pathTag.setBackground(Tj.pill(this, Tj.alpha(Tj.primary(this), 0.12f)));
+            pathTag.setPadding(Tj.dp(this, 10), Tj.dp(this, 4), Tj.dp(this, 10), Tj.dp(this, 4));
+            body.addView(pathTag);
+        }
         JSONObject examTopic = ExamPath.topicOf(lessonId);
         if (examTopic != null) {
             String pages = examTopic.optString("pages_ar");
@@ -195,14 +195,12 @@ public class LessonFlowActivity extends BaseActivity {
                 c.addView(Tj.text(this, "الدرس ده مفاهيمي", 16, Tj.ink(this), Tj.uiBold(this)));
                 TextView note = Tj.text(this, "مفيش موضع محدد يتسمع عليه هنا. نفهم القاعدة الأول، وبعدها نشوفها شغالة في الدروس اللي بعدها.",
                         13, Tj.inkSoft(this), Tj.ui(this));
-                note.setLineSpacing(0f, 1.7f);
                 note.setPadding(0, Tj.dp(this, 6), 0, 0);
                 c.addView(note);
             } else {
                 c.addView(Tj.text(this, "الموضع من الفهرس", 16, Tj.ink(this), Tj.uiBold(this)));
                 TextView note = Tj.text(this, "مفيش تسجيل صوتي مربوط بالدرس ده لحد الآن. الموضع الملوّن تحت هو اللي عليه الحكم، وتقدر تسمعه من مصحفك أو من تبويب المصحف.",
                         13, Tj.inkSoft(this), Tj.ui(this));
-                note.setLineSpacing(0f, 1.7f);
                 note.setPadding(0, Tj.dp(this, 6), 0, 0);
                 c.addView(note);
                 c.addView(Tj.spacer(this, 12));
@@ -212,7 +210,6 @@ public class LessonFlowActivity extends BaseActivity {
                 q.setTextColor(Tj.ink(this));
                 q.setTypeface(Tj.quran(this));
                 q.setTextDirection(View.TEXT_DIRECTION_RTL);
-                q.setLineSpacing(0f, 1.75f);
                 c.addView(q);
                 c.addView(Tj.spacer(this, 6));
                 c.addView(Tj.text(this, "سورة " + Content.surahName(idx[0]) + " · آية "
@@ -254,7 +251,6 @@ public class LessonFlowActivity extends BaseActivity {
         q.setTextColor(Tj.ink(this));
         q.setTypeface(Tj.quran(this));
         q.setTextDirection(View.TEXT_DIRECTION_RTL);
-        q.setLineSpacing(0f, 1.75f);
         qc.addView(q);
         qc.addView(Tj.spacer(this, 6));
         qc.addView(Tj.text(this, "سورة " + Content.surahName(surah) + " · آية " + ReaderActivity.toArabic(ayah)
@@ -430,7 +426,6 @@ public class LessonFlowActivity extends BaseActivity {
         if (goal.length() > 0) {
             c.addView(Tj.text(this, "هدف الدرس", 12, Tj.primary(this), Tj.uiBold(this)));
             TextView g = Tj.text(this, goal, 14, Tj.ink(this), Tj.ui(this));
-            g.setLineSpacing(0f, 1.7f);
             g.setPadding(0, Tj.dp(this, 6), 0, 0);
             c.addView(g);
             wrote = true;
@@ -441,7 +436,6 @@ public class LessonFlowActivity extends BaseActivity {
             h.setPadding(0, Tj.dp(this, wrote ? 14 : 0), 0, 0);
             c.addView(h);
             TextView d = Tj.text(this, simple, 15, Tj.ink(this), Tj.ui(this));
-            d.setLineSpacing(0f, 1.8f);
             d.setPadding(0, Tj.dp(this, 6), 0, 0);
             c.addView(d);
             wrote = true;
@@ -452,7 +446,6 @@ public class LessonFlowActivity extends BaseActivity {
             h.setPadding(0, Tj.dp(this, wrote ? 14 : 0), 0, 0);
             c.addView(h);
             TextView d = Tj.text(this, book, 14, Tj.inkSoft(this), Tj.ui(this));
-            d.setLineSpacing(0f, 1.8f);
             d.setPadding(0, Tj.dp(this, 6), 0, 0);
             c.addView(d);
             wrote = true;
@@ -468,7 +461,6 @@ public class LessonFlowActivity extends BaseActivity {
             m.setPadding(Tj.dp(this, 14), Tj.dp(this, 12), Tj.dp(this, 14), Tj.dp(this, 12));
             m.addView(Tj.text(this, "علامة الإتقان", 12, Tj.primary(this), Tj.uiBold(this)));
             TextView mv = Tj.text(this, mastery, 13, Tj.ink(this), Tj.ui(this));
-            mv.setLineSpacing(0f, 1.7f);
             mv.setPadding(0, Tj.dp(this, 6), 0, 0);
             m.addView(mv);
             body.addView(m);
@@ -532,12 +524,10 @@ public class LessonFlowActivity extends BaseActivity {
                     + titleOf(t.optString("lesson")) + "»، وهيتضاف مع مراجعة الشيخ.";
         }
         TextView simple = Tj.text(this, def, 16, Tj.ink(this), Tj.ui(this));
-        simple.setLineSpacing(0f, 1.7f);
         c.addView(simple);
         String formal = t.optString("formal_ar", "");
         if (formal.length() > 0) {
             TextView f = Tj.text(this, formal, 13, Tj.inkSoft(this), Tj.ui(this));
-            f.setLineSpacing(0f, 1.6f);
             f.setPadding(0, Tj.dp(this, 12), 0, 0);
             c.addView(f);
         }
@@ -571,7 +561,6 @@ public class LessonFlowActivity extends BaseActivity {
         q.setTextColor(Tj.inkSoft(this));
         q.setTypeface(Tj.quran(this));
         q.setTextDirection(View.TEXT_DIRECTION_RTL);
-        q.setLineSpacing(0f, 1.75f);
         c.addView(q);
         c.addView(Tj.spacer(this, 8));
         c.addView(Tj.text(this, "الكلام الملوّن هو " + Tj.hukmName(Content.colorKey(rule))
@@ -613,7 +602,6 @@ public class LessonFlowActivity extends BaseActivity {
                 h.setPadding(0, Tj.dp(this, any ? 12 : 0), 0, 0);
                 ec.addView(h);
                 TextView t = Tj.text(this, v, 14, Tj.ink(this), Tj.ui(this));
-                t.setLineSpacing(0f, 1.7f);
                 t.setPadding(0, Tj.dp(this, 4), 0, 0);
                 ec.addView(t);
                 any = true;
@@ -639,7 +627,6 @@ public class LessonFlowActivity extends BaseActivity {
         c.addView(Tj.spacer(this, 10));
 
         final TextView fb = Tj.text(this, "", 13, Tj.inkSoft(this), Tj.uiBold(this));
-        fb.setLineSpacing(0f, 1.6f);
 
         final TextView q = new TextView(this);
         q.setText(mushaf(sample[0], sample[1], rule, new WordTap() {
@@ -655,7 +642,6 @@ public class LessonFlowActivity extends BaseActivity {
         q.setTextColor(Tj.ink(this));
         q.setTypeface(Tj.quran(this));
         q.setTextDirection(View.TEXT_DIRECTION_RTL);
-        q.setLineSpacing(0f, 1.75f);
         q.setMovementMethod(LinkMovementMethod.getInstance());
         c.addView(q);
 
@@ -767,7 +753,6 @@ public class LessonFlowActivity extends BaseActivity {
         q.setTextColor(Tj.ink(this));
         q.setTypeface(Tj.quran(this));
         q.setTextDirection(View.TEXT_DIRECTION_RTL);
-        q.setLineSpacing(0f, 1.6f);
         c.addView(q);
         c.addView(Tj.spacer(this, 6));
         c.addView(Tj.text(this, "إيه الحكم في الكلمة اللي تحتها خط؟ · سورة "
@@ -796,7 +781,6 @@ public class LessonFlowActivity extends BaseActivity {
         }
 
         qFeedback = Tj.text(this, "", 13, Tj.inkSoft(this), Tj.uiBold(this));
-        qFeedback.setLineSpacing(0f, 1.6f);
         c.addView(qFeedback);
         body.addView(c);
     }
