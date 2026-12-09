@@ -223,6 +223,21 @@ public class ReaderActivity extends BaseActivity {
         int n = Content.surahAyat(surah);
         for (int i = 1; i <= n; i++) {
             String a = Content.ayah(surah, i);
+            if (i == 1 && surah != 1 && surah != 9) {
+                String bs = Content.ayah(1, 1);
+                if (a.startsWith(bs)) {
+                    TextView bsm = new TextView(this);
+                    bsm.setText(bs);
+                    bsm.setTextSize(size);
+                    bsm.setTextColor(Tj.ink(this));
+                    bsm.setTypeface(Tj.quran(this));
+                    bsm.setGravity(Gravity.CENTER);
+                    bsm.setTextDirection(View.TEXT_DIRECTION_RTL);
+                    textHolder.addView(bsm);
+                    textHolder.addView(Tj.spacer(this, 10));
+                    a = a.substring(bs.length());
+                }
+            }
             int alen = a.length();
             int[] ws = new int[alen + 1];
             int[] we = new int[alen + 1];
@@ -324,18 +339,6 @@ public class ReaderActivity extends BaseActivity {
             }
             hs.addView(key);
             textHolder.addView(hs);
-        }
-
-        if (surah != 1 && surah != 9) {
-            TextView bsm = new TextView(this);
-            bsm.setText(Content.ayah(1, 1));
-            bsm.setTextSize(size);
-            bsm.setTextColor(Tj.ink(this));
-            bsm.setTypeface(Tj.quran(this));
-            bsm.setGravity(Gravity.CENTER);
-            bsm.setTextDirection(View.TEXT_DIRECTION_RTL);
-            textHolder.addView(bsm);
-            textHolder.addView(Tj.spacer(this, 10));
         }
 
         TextView t = new TextView(this);
