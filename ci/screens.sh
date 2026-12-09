@@ -60,6 +60,8 @@ open .MakharijActivity
 shot 12-makharij 6
 open .ProgressActivity
 shot 13-quiz 6
+open .ProgressActivity --ez demoAnswer true
+shot 14-quiz-answered 6
 open .PlayerActivity
 shot 06-player 6
 open .SettingsActivity
