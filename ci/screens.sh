@@ -41,7 +41,7 @@ adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 
 adb shell pm clear "$P" >/dev/null 2>&1 || true
-open .MainActivity --es onboard ""
+open .MainActivity --es onboard welcome
 shot 20-welcome 6
 open .MainActivity --es onboard level
 shot 21-level 5
