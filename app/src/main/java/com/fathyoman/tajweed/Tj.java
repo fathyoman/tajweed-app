@@ -205,6 +205,23 @@ public class Tj {
     }
 
     /** عدد + اسم بصيغة عربية صحيحة وبأرقام غربية: «درس واحد» / «درسين» / «3 دروس» / «11 درس». */
+    /** يحوّل أي أرقام هندية جوه نص من بيانات لصيغة غربية، ويعزل النطاق LTR. */
+    public static String western(String v) {
+        if (v == null) return "";
+        StringBuilder sb = new StringBuilder(v.length());
+        for (char c : v.toCharArray()) {
+            if (c >= '\u0660' && c <= '\u0669') sb.append((char) ('0' + (c - '\u0660')));
+            else sb.append(c);
+        }
+        return sb.toString();
+    }
+
+    /** نطاق أرقام معزول LTR: «19-20» مايتقلبش جوه جملة عربية. */
+    public static String range(int a, int b) {
+        String v = b > a ? a + "\u2013" + b : String.valueOf(a);
+        return "\u2066" + v + "\u2069";
+    }
+
     public static String count(int n, String singular, String dual, String plural) {
         if (n == 1) return singular + " واحد";
         if (n == 2) return dual;
