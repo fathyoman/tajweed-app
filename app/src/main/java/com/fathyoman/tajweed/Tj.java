@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
@@ -142,8 +143,42 @@ public class Tj {
         t.setTextSize(sizeSp);
         t.setTextColor(color);
         if (tf != null) t.setTypeface(tf);
-        t.setLineSpacing(dp(c, 3), 1f);
+        t.setIncludeFontPadding(false);
+        applyLineHeight(t, sizeSp, tf);
         return t;
+    }
+
+    /** ارتفاع السطر بالـsp لكل مقاس، من سلم الطباعة في مواصفات الواجهة. */
+    private static float lineHeightSp(float sizeSp, Typeface tf) {
+        if (tf != null && tf == fQuran) return sizeSp * 2f;   // سطر الآية
+        int s = Math.round(sizeSp);
+        if (s >= 28) return 36;
+        if (s >= 24) return 34;
+        if (s >= 22) return 32;
+        if (s >= 20) return 28;
+        if (s >= 18) return 26;
+        if (s >= 17) return 28;
+        if (s >= 16) return 24;
+        if (s >= 15) return 22;
+        if (s >= 14) return 22;
+        if (s >= 13) return 20;
+        if (s >= 12) return 16;
+        return Math.round(sizeSp * 1.4f);
+    }
+
+    private static void applyLineHeight(TextView t, float sizeSp, Typeface tf) {
+        float target = lineHeightSp(sizeSp, tf) * t.getResources().getDisplayMetrics().scaledDensity;
+        Paint.FontMetrics fm = t.getPaint().getFontMetrics(null);
+        float natural = fm.descent - fm.ascent;
+        t.setLineSpacing(Math.max(0f, target - natural), 1f);
+    }
+
+    /** عدد + اسم بصيغة عربية صحيحة وبأرقام غربية: «درس واحد» / «درسين» / «3 دروس» / «11 درس». */
+    public static String count(int n, String singular, String dual, String plural) {
+        if (n == 1) return singular + " واحد";
+        if (n == 2) return dual;
+        if (n >= 3 && n <= 10) return n + " " + plural;
+        return n + " " + singular;
     }
 
     public static TextView caption(Context c, String s) {
