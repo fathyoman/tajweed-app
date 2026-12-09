@@ -61,13 +61,12 @@ public class SourcesActivity extends BaseActivity {
             if (variant.length() > 0 && !vs.contains(variant)) vs.add(variant);
         }
         for (java.util.Map.Entry<String, java.util.List<String>> e : byName.entrySet()) {
-            LinearLayout row = Tj.col(this);
-            row.addView(Tj.text(this, "• " + e.getKey(), 13, Tj.ink(this), Tj.ui(this)));
-            if (e.getValue().size() > 0) {
-                TextView v = Tj.text(this, "متاح: " + android.text.TextUtils.join(" و", e.getValue()), 11, Tj.inkSoft(this), Tj.ui(this));
-                v.setPadding(Tj.dp(this, 14), Tj.dp(this, 2), 0, Tj.dp(this, 4));
-                row.addView(v);
-            }
+            String line = "• " + e.getKey();
+            java.util.List<String> vs = e.getValue();
+            boolean showVariants = vs.size() > 1 || (vs.size() == 1 && !"مرتل".equals(vs.get(0)));
+            if (showVariants) line += " · " + android.text.TextUtils.join(" و", vs);
+            TextView row = Tj.text(this, iso(line), 13, Tj.ink(this), Tj.ui(this));
+            row.setPadding(0, Tj.dp(this, 2), 0, Tj.dp(this, 2));
             c.addView(row);
         }
         root.addView(c);
