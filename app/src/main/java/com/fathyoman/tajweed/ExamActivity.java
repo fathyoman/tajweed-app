@@ -104,7 +104,7 @@ public class ExamActivity extends BaseActivity {
         int n = flat.size();
         int stationsCount = 0;
         for (ExamGen.Station st : stations) if (!st.questions.isEmpty()) stationsCount++;
-        c.addView(Tj.text(this, Tj.count(n, "سؤال", "سؤالين", "أسئلة") + " على "
+        c.addView(Tj.text(this, Tj.countAcc(n, "سؤال", "سؤالين", "أسئلة") + " على "
                 + Tj.count(stationsCount, "محطة", "محطتين", "محطات") + ". بدون وقت، وتقدر تسيب أي سؤال.", 13,
                 Tj.ink(this), Tj.ui(this)));
         holder.addView(c);
