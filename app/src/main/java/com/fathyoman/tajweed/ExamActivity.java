@@ -38,6 +38,15 @@ public class ExamActivity extends BaseActivity {
         if (!shown) {
             shown = true;
             start();
+            // اختصار للقطات الشاشة في الـCI بس: demo=q يفتح أول سؤال، demo=result يعرض نتيجة.
+            String demo = getIntent().getStringExtra("demo");
+            if ("q".equals(demo)) {
+                renderQuestion();
+            } else if ("result".equals(demo)) {
+                for (int i = 0; i < answers.size(); i++) answers.set(i, i % 4 == 0 ? 0 : (i % 7 == 0 ? -1 : 1));
+                index = flat.size();
+                renderResult();
+            }
         }
         return scroll(holder);
     }
@@ -370,4 +379,4 @@ public class ExamActivity extends BaseActivity {
         b.setOnClickListener(l);
         return b;
     }
-        }
+}
