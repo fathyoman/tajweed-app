@@ -30,6 +30,8 @@ public class ChaptersActivity extends BaseActivity {
         LinearLayout root = Tj.col(this);
         chips = new HorizontalScrollView(this);
         chips.setHorizontalScrollBarEnabled(false);
+        chips.setClipToPadding(false);
+        chips.setPadding(Tj.dp(this, 4), 0, Tj.dp(this, 4), 0);
         root.addView(chips);
         root.addView(Tj.spacer(this, 12));
 
@@ -42,6 +44,7 @@ public class ChaptersActivity extends BaseActivity {
 
     private void renderChips() {
         LinearLayout row = Tj.row(this);
+        row.setPadding(Tj.dp(this, 12), 0, Tj.dp(this, 12), 0);
         for (final JSONObject ch : Content.chapterList()) {
             boolean on = ch.optString("id").equals(selected);
             int color = Tj.hukm(this, ch.optString("color"));
@@ -66,6 +69,7 @@ public class ChaptersActivity extends BaseActivity {
         }
         chips.removeAllViews();
         chips.addView(row);
+        chips.post(new Runnable() { @Override public void run() { chips.scrollTo(0, 0); } });
     }
 
     private void renderList() {
