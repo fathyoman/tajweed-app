@@ -100,9 +100,8 @@ public abstract class BaseActivity extends Activity {
         nav.setElevation(Tj.dp(this, 8));
         nav.setPadding(0, Tj.dp(this, 4), 0, Tj.dp(this, 4));
         nav.setGravity(Gravity.CENTER);
-        final Class<?>[] targets = {MainActivity.class, ChaptersActivity.class, ReaderActivity.class,
-                PlayerActivity.class, SettingsActivity.class};
-        String[] labels = {"الرئيسية", "الأبواب", "المصحف", "المشغّل", "الإعدادات"};
+        final Class<?>[] targets = {MainActivity.class, ReaderActivity.class, GlossaryActivity.class};
+        String[] labels = {"الرحلة", "المصحف", "الكلمات"};
         for (int i = 0; i < labels.length; i++) {
             final Class<?> target = targets[i];
             final boolean active = tab() == i;
