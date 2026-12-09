@@ -89,7 +89,8 @@ public class LessonFlowActivity extends BaseActivity {
         root.addView(Tj.spacer(this, 14));
 
         body = Tj.col(this);
-        root.addView(body);
+        root.addView(body, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         LinearLayout page = Tj.col(this);
         android.widget.ScrollView sv = new android.widget.ScrollView(this);
@@ -97,9 +98,10 @@ public class LessonFlowActivity extends BaseActivity {
         android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
         LinearLayout pad = Tj.col(this);
         pad.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 8));
-        pad.addView(root);
+        pad.addView(root, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         frame.addView(pad, new android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP));
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.TOP));
         sv.addView(frame, new android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         page.addView(sv, new LinearLayout.LayoutParams(
@@ -149,6 +151,8 @@ public class LessonFlowActivity extends BaseActivity {
         else if (step == 3) stepTry();
         else stepQuiz();
         if (step < STEP_NAMES.length - 1) {
+            View gap = new View(this);
+            body.addView(gap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
             TextView nextHint = Tj.text(this, "الخطوة الجاية: " + STEP_NAMES[step + 1], 12, Tj.inkSoft(this), Tj.ui(this));
             nextHint.setGravity(Gravity.CENTER);
             nextHint.setPadding(0, Tj.dp(this, 18), 0, 0);
