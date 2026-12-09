@@ -154,12 +154,38 @@ public final class Curriculum {
         return null;
     }
 
-    /** أمثلة الدرس الصوتية: {reciters:[{id,name}], examples:[...]} أو null. */
+    /** درس الأمثلة الصوتية من lessons_audio.json (الشكل الجديد: lessons مصفوفة). */
     public static JSONObject audioFor(String lessonId) {
-        if (au == null || lessonId == null) return null;
-        JSONObject ls = au.optJSONObject("lessons");
-        return ls == null ? null : ls.optJSONObject(lessonId);
+        JSONArray arr = au == null ? null : au.optJSONArray("lessons");
+        if (arr == null || lessonId == null) return null;
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null && lessonId.equals(o.optString("lesson_id"))) return o;
+        }
+        return null;
     }
+
+    /** بيانات قارئ من القائمة المتاحة، أو null. */
+    public static JSONObject audioReciter(String reciterId) {
+        JSONArray a = reciterList();
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject r = a.optJSONObject(i);
+            if (r != null && reciterId != null && reciterId.equals(r.optString("reciter_id"))) return r;
+        }
+        return null;
+    }
+
+    /** «محمود خليل الحصري — المصحف المعلّم» — النسبة المطلوبة تحت المشغّل. */
+    public static String reciterLabel(JSONObject r) {
+        if (r == null) return "";
+        String n = r.optString("name_ar");
+        String m = r.optString("mushaf_name_ar");
+        if (n.length() == 0) return m;
+        return m.length() == 0 ? n : n + " — " + m;
+    }
+
+    /** جذر ملف الصوت (فيه licensing و recitation_source) أو null. */
+    public static JSONObject audioRoot() { return au; }
 
     /** مواضع في الفهرس محتاجة مراجعة عالم: ممنوع تُستخدم كأمثلة أو أسئلة. */
     public static boolean isReviewAyah(int surah, int ayah) {
