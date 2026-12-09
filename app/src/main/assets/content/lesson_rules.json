@@ -105,10 +105,35 @@
    "waqf_jawaz",
    "waqf_wasl_awla"
   ],
-  "m8l2": [],
+  "m8l2": [
+   "ishmam_sad"
+  ],
   "m8l3": [],
   "m8l4": [],
   "m8l5": [],
-  "m8l6": []
+  "m8l6": [],
+  "m8l7": [],
+  "m9l1": [],
+  "m9l2": [
+   "tafkhim_istila"
+  ],
+  "m9l3": [],
+  "m9l4": [],
+  "m9l5": [
+   "ghunna_mushaddadah"
+  ],
+  "m9l6": [
+   "noon_idgham_ghunna",
+   "noon_idgham_bila_ghunna",
+   "meem_idgham"
+  ],
+  "m10l1": [
+   "madd_silah_sughra",
+   "madd_silah_kubra"
+  ],
+  "m10l2": [
+   "sakt"
+  ],
+  "m10l3": []
  }
 }
