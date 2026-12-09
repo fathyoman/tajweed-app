@@ -262,10 +262,7 @@ public class MainActivity extends BaseActivity {
             }
         }
 
-        LinearLayout hc = Tj.col(this);
-        hc.addView(Tj.text(this, "مسار الامتحان", 24, Tj.ink(this), Tj.display(this)));
-        holder.addView(hc);
-        holder.addView(Tj.spacer(this, 10));
+        holder.addView(Tj.spacer(this, 4));
 
         int pct = totalInExam == 0 ? 0 : (doneInExam * 100 / totalInExam);
         LinearLayout sum = Tj.col(this);
