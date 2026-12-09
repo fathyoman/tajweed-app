@@ -19,6 +19,7 @@ public final class Curriculum {
     private static JSONObject map;
     private static JSONObject gl;
     private static JSONObject au;
+    private static JSONObject rv;
     private static boolean loaded;
 
     private Curriculum() { }
@@ -29,6 +30,7 @@ public final class Curriculum {
         map = read(c, "content/lesson_rules.json");
         gl = read(c, "content/glossary.json");
         au = read(c, "content/lesson_audio.json");
+        rv = read(c, "content/index_review.json");
         loaded = true;
     }
 
@@ -148,6 +150,17 @@ public final class Curriculum {
         if (au == null || lessonId == null) return null;
         JSONObject ls = au.optJSONObject("lessons");
         return ls == null ? null : ls.optJSONObject(lessonId);
+    }
+
+    /** مواضع في الفهرس محتاجة مراجعة عالم: ممنوع تُستخدم كأمثلة أو أسئلة. */
+    public static boolean isReviewAyah(int surah, int ayah) {
+        JSONArray a = rv == null ? null : rv.optJSONArray("ayat");
+        if (a == null) return false;
+        String key = surah + ":" + ayah;
+        for (int i = 0; i < a.length(); i++) {
+            if (key.equals(a.optString(i))) return true;
+        }
+        return false;
     }
 
     public static JSONArray reciterList() {
