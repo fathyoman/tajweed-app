@@ -17,6 +17,8 @@ public final class Curriculum {
 
     private static JSONObject cur;
     private static JSONObject map;
+    private static JSONObject gl;
+    private static JSONObject au;
     private static boolean loaded;
 
     private Curriculum() { }
@@ -25,6 +27,8 @@ public final class Curriculum {
         if (loaded) return;
         cur = read(c, "content/curriculum.json");
         map = read(c, "content/lesson_rules.json");
+        gl = read(c, "content/glossary.json");
+        au = read(c, "content/lesson_audio.json");
         loaded = true;
     }
 
@@ -47,6 +51,10 @@ public final class Curriculum {
     }
 
     public static JSONArray glossary() {
+        if (gl != null) {
+            JSONArray a = gl.optJSONArray("terms");
+            if (a != null) return a;
+        }
         return cur == null ? new JSONArray() : cur.optJSONArray("glossary");
     }
 
@@ -133,6 +141,18 @@ public final class Curriculum {
             if (t != null && name != null && name.equals(t.optString("term"))) return t;
         }
         return null;
+    }
+
+    /** أمثلة الدرس الصوتية: {reciters:[{id,name}], examples:[...]} أو null. */
+    public static JSONObject audioFor(String lessonId) {
+        if (au == null || lessonId == null) return null;
+        JSONObject ls = au.optJSONObject("lessons");
+        return ls == null ? null : ls.optJSONObject(lessonId);
+    }
+
+    public static JSONArray reciterList() {
+        JSONArray a = au == null ? null : au.optJSONArray("reciters");
+        return a == null ? new JSONArray() : a;
     }
 
     /* ---------- التقدّم ---------- */
