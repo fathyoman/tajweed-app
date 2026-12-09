@@ -76,7 +76,6 @@ public class PlayerActivity extends BaseActivity {
         }
         chipsHolder.removeAllViews();
         chipsHolder.addView(row);
-        chipsHolder.post(new Runnable() { @Override public void run() { chipsHolder.scrollTo(0, 0); } });
 
         JSONObject rec = Content.reciter(reciter);
         if (rec != null) {
