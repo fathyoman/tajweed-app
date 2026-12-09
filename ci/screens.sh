@@ -48,10 +48,14 @@ open .HukmActivity --es rule noon_ikhfa
 shot 03-hukm 5
 open .LessonActivity --es rule noon_ikhfa
 shot 04-lesson 5
-open .ReaderActivity --ei surah 1
+open .ReaderActivity --ei surah 1 --es colorMode off
 shot 05-reader 6
-open .ReaderActivity --ei surah 2
+open .ReaderActivity --ei surah 2 --es colorMode off
 shot 09-reader-baqarah 8
+open .ReaderActivity --ei surah 1 --es colorMode all
+shot 10-reader-color-all 7
+open .ReaderActivity --ei surah 1 --es colorMode lam_jalalah_tarqeeq
+shot 11-reader-color-one 7
 open .PlayerActivity
 shot 06-player 6
 open .SettingsActivity
