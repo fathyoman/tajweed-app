@@ -387,7 +387,10 @@ public class MainActivity extends BaseActivity {
         TextView badge = Tj.text(this, "زيادة من المذكرات — مش في موضوعات المقرر", 10, Tj.inkSoft(this), Tj.ui(this));
         badge.setBackground(Tj.pill(this, Tj.alpha(Tj.inkSoft(this), 0.10f)));
         badge.setPadding(Tj.dp(this, 8), Tj.dp(this, 3), Tj.dp(this, 8), Tj.dp(this, 3));
-        c.addView(badge);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.gravity = Gravity.END;
+        c.addView(badge, blp);
 
         TextView t = Tj.text(this, x.optString("title"), 15, Tj.ink(this), Tj.ui(this));
         t.setPadding(0, Tj.dp(this, 6), 0, 0);
@@ -490,10 +493,11 @@ public class MainActivity extends BaseActivity {
             row.addView(Tj.spacer(this, 1));
         }
 
-        TextView mark = Tj.text(this, done ? "✓" : "○", 16,
+        TextView mark = Tj.text(this, done ? "✓" : "○", 22,
                 done ? Tj.success(this) : Tj.inkSoft(this), Tj.uiBold(this));
         mark.setGravity(Gravity.CENTER);
-        mark.setMinimumWidth(Tj.dp(this, 32));
+        mark.setMinWidth(Tj.dp(this, 24));
+        mark.setMinimumWidth(Tj.dp(this, 24));
         row.addView(mark);
 
         row.setOnClickListener(new View.OnClickListener() {
