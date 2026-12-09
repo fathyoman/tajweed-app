@@ -60,8 +60,8 @@ public class MainActivity extends BaseActivity {
         card.addView(title);
 
         String sub = r == null
-                ? Content.verifiedRules() + " حكمًا متحققًا بمصادره، و" + Content.indexPositions() + " موضعًا في الفهرس"
-                : r.optInt("positions") + " موضعًا في " + r.optInt("ayat") + " آية";
+                ? format(Content.verifiedRules()) + " حكمًا متحققًا بمصادره، و" + format(Content.indexPositions()) + " موضعًا في الفهرس"
+                : format(r.optInt("positions")) + " موضعًا في " + format(r.optInt("ayat")) + " آية";
         TextView subv = Tj.text(this, sub, 12, Tj.alpha(Tj.onPrimary(this), 0.85f), Tj.ui(this));
         card.addView(Tj.spacer(this, 4));
         card.addView(subv);
