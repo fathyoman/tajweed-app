@@ -51,6 +51,10 @@ public class LessonFlowActivity extends BaseActivity {
     private boolean qAnswered;
     private final Random rnd = new Random();
 
+    // حالة الصوت
+    private int exIndex;
+    private String reciterId;
+
     @Override protected String title() { return "الدرس"; }
     @Override protected boolean isInner() { return true; }
 
@@ -74,7 +78,7 @@ public class LessonFlowActivity extends BaseActivity {
         hc.addView(Tj.text(this, "مرحلة " + ReaderActivity.toArabic(so) + " · الدرس "
                 + ReaderActivity.toArabic(lo) + " من " + ReaderActivity.toArabic(inStage),
                 12, Tj.inkSoft(this), Tj.ui(this)));
-        TextView t = Tj.text(this, lesson == null ? "الدرس" : lesson.optString("title"), 22, Tj.ink(this), Tj.display(this));
+        TextView t = Tj.text(this, lesson == null ? "الدرس" : lesson.optString("title_ar"), 22, Tj.ink(this), Tj.display(this));
         t.setLineSpacing(0f, 1.35f);
         hc.addView(t);
         head.addView(hc);
@@ -163,48 +167,143 @@ public class LessonFlowActivity extends BaseActivity {
     private void stepListen() {
         body.addView(Tj.text(this, "اسمع", 13, Tj.primary(this), Tj.uiBold(this)));
         body.addView(Tj.spacer(this, 6));
-        String rule = firstRule();
-        final int[] sample = rule == null ? null : sample(rule);
-        LinearLayout c = card();
-        if (sample != null) {
-            c.addView(Tj.text(this, "مثال تسمعه", 12, Tj.inkSoft(this), Tj.ui(this)));
-            c.addView(Tj.spacer(this, 8));
-            TextView q = new TextView(this);
-            q.setText(mushaf(sample[0], sample[1], rule, null));
-            q.setTextSize(28);
-            q.setTextColor(Tj.ink(this));
-            q.setTypeface(Tj.quran(this));
-            q.setTextDirection(View.TEXT_DIRECTION_RTL);
-            q.setLineSpacing(0f, 1.7f);
-            c.addView(q);
-            c.addView(Tj.spacer(this, 6));
-            c.addView(Tj.text(this, "سورة " + Content.surahName(sample[0]) + " · آية "
-                    + ReaderActivity.toArabic(sample[1]), 11, Tj.inkSoft(this), Tj.ui(this)));
 
-            c.addView(Tj.spacer(this, 10));
-            LinearLayout row = Tj.row(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            TextView play = Tj.text(this, "▶", 16, Tj.onPrimary(this), Tj.uiBold(this));
-            play.setGravity(Gravity.CENTER);
-            play.setBackground(Tj.round(this, Tj.primary(this), 24));
-            row.addView(play, new LinearLayout.LayoutParams(Tj.dp(this, 48), Tj.dp(this, 48)));
-            TextView lbl = Tj.text(this, "سمّع السورة وردّد", 13, Tj.ink(this), Tj.ui(this));
-            lbl.setPadding(Tj.dp(this, 10), 0, 0, 0);
-            row.addView(lbl);
-            row.setOnClickListener(new View.OnClickListener() {
+        JSONObject au = Curriculum.audioFor(lessonId);
+        JSONArray exs = au == null ? null : au.optJSONArray("examples");
+        if (exs == null || exs.length() == 0) {
+            LinearLayout c = card();
+            c.addView(Tj.text(this, "الدرس ده من غير مثال صوتي محدد.", 13, Tj.inkSoft(this), Tj.ui(this)));
+            c.addView(Tj.spacer(this, 6));
+            c.addView(Tj.text(this, "دروس تعريفية ونظرية مالهاش موضع في فهرس الأحكام، فمفيش عليها مثال صوتي.",
+                    12, Tj.inkSoft(this), Tj.ui(this)));
+            body.addView(c);
+            addNext("فهمت، كمّل");
+            return;
+        }
+        if (exIndex >= exs.length()) exIndex = 0;
+        final JSONObject ex = exs.optJSONObject(exIndex);
+
+        LinearLayout c = card();
+        final int surah = ex.optInt("surah"), ayah = ex.optInt("ayah");
+        String text = ex.optString("ayah_text", "");
+        if (text.length() == 0) text = Content.ayah(surah, ayah);
+        SpannableStringBuilder sb = new SpannableStringBuilder(text);
+        // التظليل بـchar_start/char_len من ملف الأمثلة (النطاق قد يمتد بعد آخر الكلمة)
+        int cs = ex.optInt("char_start", -1);
+        int cl = ex.optInt("char_len", 0);
+        if (cs >= 0 && cl > 0 && cs + cl <= text.length()) {
+            sb.setSpan(new UnderlineSpan(), cs, cs + cl, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new ForegroundColorSpan(Tj.accent(this)), cs, cs + cl, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        TextView q = new TextView(this);
+        q.setText(sb, TextView.BufferType.SPANNABLE);
+        q.setTextSize(28);
+        q.setTextColor(Tj.ink(this));
+        q.setTypeface(Tj.quran(this));
+        q.setTextDirection(View.TEXT_DIRECTION_RTL);
+        q.setLineSpacing(0f, 1.75f);
+        c.addView(q);
+        c.addView(Tj.spacer(this, 8));
+        c.addView(Tj.text(this, "سورة " + Content.surahName(surah) + " · آية "
+                + ReaderActivity.toArabic(ayah), 11, Tj.inkSoft(this), Tj.ui(this)));
+        c.addView(Tj.spacer(this, 10));
+
+        final JSONObject audio = ex.optJSONObject("audio");
+        if (reciterId == null || audio == null || !audio.has(reciterId)) reciterId = defaultReciter(audio);
+        final String url = (audio == null || reciterId == null) ? null : audio.optString(reciterId, "");
+        final boolean playing = url != null && url.length() > 0 && url.equals(Audio.playingUrl());
+
+        LinearLayout row = Tj.row(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView play = Tj.text(this, playing ? "■" : "▶", 16, Tj.onPrimary(this), Tj.uiBold(this));
+        play.setGravity(Gravity.CENTER);
+        play.setBackground(Tj.round(this, Tj.primary(this), 24));
+        row.addView(play, new LinearLayout.LayoutParams(Tj.dp(this, 48), Tj.dp(this, 48)));
+        TextView lbl = Tj.text(this, playing ? "وقف" : "شغّل المثال", 14, Tj.ink(this), Tj.uiBold(this));
+        lbl.setPadding(Tj.dp(this, 10), 0, 0, 0);
+        row.addView(lbl);
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (url == null || url.length() == 0) return;
+                if (url.equals(Audio.playingUrl())) {
+                    Audio.stopUrl();
+                } else {
+                    Audio.playUrl(LessonFlowActivity.this, url, new Runnable() {
+                        @Override public void run() { renderStep(); }
+                    });
+                }
+                renderStep();
+            }
+        });
+        c.addView(row);
+        c.addView(Tj.spacer(this, 12));
+
+        c.addView(Tj.text(this, "القارئ — التبديل على نفس الآية والموضع", 12, Tj.inkSoft(this), Tj.ui(this)));
+        c.addView(Tj.spacer(this, 6));
+        JSONArray rec = Curriculum.reciterList();
+        LinearLayout wrap = Tj.col(this);
+        LinearLayout chips = Tj.row(this);
+        int n = 0;
+        for (int i = 0; i < rec.length(); i++) {
+            JSONObject r = rec.optJSONObject(i);
+            if (r == null || audio == null) continue;
+            final String id = r.optString("id");
+            if (!audio.has(id)) continue;
+            boolean on = id.equals(reciterId);
+            TextView chip = Tj.text(this, shortName(r.optString("name")), 12,
+                    on ? Tj.onPrimary(this) : Tj.ink(this), Tj.uiBold(this));
+            chip.setBackground(Tj.pill(this, on ? Tj.primary(this) : Tj.surfAlt(this)));
+            chip.setPadding(Tj.dp(this, 12), Tj.dp(this, 8), Tj.dp(this, 12), Tj.dp(this, 8));
+            chip.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    Intent it = new Intent(LessonFlowActivity.this, PlayerActivity.class);
-                    it.putExtra("surah", sample[0]);
-                    startActivity(it);
+                    reciterId = id;
+                    Audio.stopUrl();
+                    renderStep();
                 }
             });
-            c.addView(row);
-        } else {
-            c.addView(Tj.text(this, "الدرس ده مفاهيمي، اقرأ الشرح في الخطوة الجاية.",
-                    13, Tj.inkSoft(this), Tj.ui(this)));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.leftMargin = Tj.dp(this, 4);
+            lp.rightMargin = Tj.dp(this, 4);
+            chips.addView(chip, lp);
+            if (++n % 2 == 0) { wrap.addView(chips); chips = Tj.row(this); }
+        }
+        wrap.addView(chips);
+        c.addView(wrap);
+
+        if (exs.length() > 1) {
+            c.addView(Tj.spacer(this, 12));
+            TextView nx = Tj.text(this, "مثال تاني · " + ReaderActivity.toArabic(exIndex + 1) + " من "
+                    + ReaderActivity.toArabic(exs.length()), 12, Tj.primary(this), Tj.uiBold(this));
+            nx.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    exIndex = (exIndex + 1) % exs.length();
+                    Audio.stopUrl();
+                    renderStep();
+                }
+            });
+            c.addView(nx);
         }
         body.addView(c);
         addNext("فهمت، كمّل");
+    }
+
+    private String shortName(String name) {
+        int i = name.indexOf("—");
+        return (i > 0 ? name.substring(0, i) : name).trim();
+    }
+
+    private String defaultReciter(JSONObject audio) {
+        if (audio == null) return null;
+        JSONArray rec = Curriculum.reciterList();
+        for (int i = 0; i < rec.length(); i++) {
+            JSONObject r = rec.optJSONObject(i);
+            if (r == null) continue;
+            String id = r.optString("id");
+            if (audio.has(id)) return id;
+        }
+        java.util.Iterator<String> it = audio.keys();
+        return it.hasNext() ? it.next() : null;
     }
 
     /* ---------- ٢) افهم ---------- */
@@ -214,45 +313,55 @@ public class LessonFlowActivity extends BaseActivity {
 
         LinearLayout c = card();
         boolean wrote = false;
-        int shown = 0;
-        for (String rid : rules) {
-            JSONObject r = Content.rule(rid);
-            if (r == null) continue;
-            if (shown >= 3) break;
-            TextView h = Tj.text(this, r.optString("label", rid), 16, Tj.ink(this), Tj.uiBold(this));
-            h.setPadding(0, Tj.dp(this, wrote ? 12 : 0), 0, 0);
-            c.addView(h);
-            String def = r.optString("definition", "");
-            if (def.length() > 0) {
-                TextView d = Tj.text(this, def, 14, Tj.ink(this), Tj.ui(this));
-                d.setLineSpacing(0f, 1.7f);
-                d.setPadding(0, Tj.dp(this, 6), 0, 0);
-                c.addView(d);
-            }
+        String goal = lesson == null ? "" : lesson.optString("goal_ar");
+        if (goal.length() > 0) {
+            c.addView(Tj.text(this, "هدف الدرس", 12, Tj.primary(this), Tj.uiBold(this)));
+            TextView g = Tj.text(this, goal, 14, Tj.ink(this), Tj.ui(this));
+            g.setLineSpacing(0f, 1.7f);
+            g.setPadding(0, Tj.dp(this, 6), 0, 0);
+            c.addView(g);
             wrote = true;
-            shown++;
         }
-        if (!wrote) {
-            JSONArray terms = lesson == null ? null : lesson.optJSONArray("covers_terms");
-            if (terms != null) {
-                for (int i = 0; i < terms.length(); i++) {
-                    JSONObject t = Curriculum.term(terms.optString(i));
-                    if (t == null) continue;
-                    TextView h = Tj.text(this, t.optString("term"), 15, Tj.ink(this), Tj.uiBold(this));
-                    h.setPadding(0, Tj.dp(this, wrote ? 12 : 0), 0, 0);
-                    c.addView(h);
-                    TextView d = Tj.text(this, t.optString("simple_ar"), 14, Tj.ink(this), Tj.ui(this));
-                    d.setLineSpacing(0f, 1.7f);
-                    d.setPadding(0, Tj.dp(this, 4), 0, 0);
-                    c.addView(d);
-                    wrote = true;
-                }
-            }
+        String simple = lesson == null ? "" : lesson.optString("rule_simple");
+        if (simple.length() > 0) {
+            TextView h = Tj.text(this, "الشرح بالبسيط", 12, Tj.primary(this), Tj.uiBold(this));
+            h.setPadding(0, Tj.dp(this, wrote ? 14 : 0), 0, 0);
+            c.addView(h);
+            TextView d = Tj.text(this, simple, 15, Tj.ink(this), Tj.ui(this));
+            d.setLineSpacing(0f, 1.8f);
+            d.setPadding(0, Tj.dp(this, 6), 0, 0);
+            c.addView(d);
+            wrote = true;
+        }
+        String book = lesson == null ? "" : lesson.optString("rule_book");
+        if (book.length() > 0) {
+            TextView h = Tj.text(this, "نص الكتاب", 12, Tj.primary(this), Tj.uiBold(this));
+            h.setPadding(0, Tj.dp(this, wrote ? 14 : 0), 0, 0);
+            c.addView(h);
+            TextView d = Tj.text(this, book, 14, Tj.inkSoft(this), Tj.quran(this));
+            d.setLineSpacing(0f, 1.8f);
+            d.setPadding(0, Tj.dp(this, 6), 0, 0);
+            c.addView(d);
+            wrote = true;
         }
         if (!wrote) c.addView(Tj.text(this, "الشرح هيوصلك مع تحديث المحتوى.", 13, Tj.inkSoft(this), Tj.ui(this)));
         body.addView(c);
 
-        JSONArray terms = lesson == null ? null : lesson.optJSONArray("covers_terms");
+        String mastery = lesson == null ? "" : lesson.optString("mastery");
+        if (mastery.length() > 0) {
+            body.addView(Tj.spacer(this, 12));
+            LinearLayout m = Tj.col(this);
+            m.setBackground(Tj.round(this, Tj.surfAlt(this), 16));
+            m.setPadding(Tj.dp(this, 14), Tj.dp(this, 12), Tj.dp(this, 14), Tj.dp(this, 12));
+            m.addView(Tj.text(this, "علامة الإتقان", 12, Tj.primary(this), Tj.uiBold(this)));
+            TextView mv = Tj.text(this, mastery, 13, Tj.ink(this), Tj.ui(this));
+            mv.setLineSpacing(0f, 1.7f);
+            mv.setPadding(0, Tj.dp(this, 6), 0, 0);
+            m.addView(mv);
+            body.addView(m);
+        }
+
+        JSONArray terms = lesson == null ? null : lesson.optJSONArray("terms");
         if (terms != null && terms.length() > 0) {
             body.addView(Tj.spacer(this, 14));
             body.addView(Tj.text(this, "كلمات في الدرس — اضغط على أي كلمة", 12, Tj.inkSoft(this), Tj.ui(this)));
@@ -262,7 +371,6 @@ public class LessonFlowActivity extends BaseActivity {
             int count = 0;
             for (int i = 0; i < terms.length(); i++) {
                 final String name = terms.optString(i);
-                if (Curriculum.term(name) == null) continue;
                 TextView chip = new TextView(this);
                 SpannableStringBuilder sb = new SpannableStringBuilder(name);
                 sb.setSpan(new UnderlineSpan(), 0, name.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -378,11 +486,37 @@ public class LessonFlowActivity extends BaseActivity {
     private void stepTry() {
         body.addView(Tj.text(this, "جرّب", 13, Tj.primary(this), Tj.uiBold(this)));
         body.addView(Tj.spacer(this, 6));
+
+        JSONObject exr = lesson == null ? null : lesson.optJSONObject("exercise");
+        if (exr != null) {
+            LinearLayout ec = card();
+            boolean any = false;
+            String[] keys = {"listen", "find_in_mushaf", "answer"};
+            String[] heads = {"اسمع", "شوف في المصحف", "جاوب"};
+            for (int i = 0; i < keys.length; i++) {
+                String v = exr.optString(keys[i], "");
+                if (v.length() == 0) continue;
+                TextView h = Tj.text(this, heads[i], 12, Tj.primary(this), Tj.uiBold(this));
+                h.setPadding(0, Tj.dp(this, any ? 12 : 0), 0, 0);
+                ec.addView(h);
+                TextView t = Tj.text(this, v, 14, Tj.ink(this), Tj.ui(this));
+                t.setLineSpacing(0f, 1.7f);
+                t.setPadding(0, Tj.dp(this, 4), 0, 0);
+                ec.addView(t);
+                any = true;
+            }
+            if (any) {
+                body.addView(ec);
+                body.addView(Tj.spacer(this, 12));
+            }
+        }
+
         final String rule = firstRule();
         final int[] sample = rule == null ? null : sample(rule);
         LinearLayout c = card();
         if (sample == null) {
-            c.addView(Tj.text(this, "مفيش تمرين لهذا الدرس.", 13, Tj.inkSoft(this), Tj.ui(this)));
+            c.addView(Tj.text(this, "الدرس ده مالوش مواضع في فهرس التلوين، فالتمرين هو اللي فوق.",
+                    13, Tj.inkSoft(this), Tj.ui(this)));
             body.addView(c);
             addNext("اختبر");
             return;
@@ -422,6 +556,25 @@ public class LessonFlowActivity extends BaseActivity {
     private void stepQuiz() {
         body.addView(Tj.text(this, "اختبر", 13, Tj.primary(this), Tj.uiBold(this)));
         body.addView(Tj.spacer(this, 6));
+
+        if (rules.isEmpty()) {
+            LinearLayout c = card();
+            c.addView(Tj.text(this, "الدرس ده مفاهيمي، مفيش فيه حكم يتلوّن، فمفيش اختبار.", 13, Tj.ink(this), Tj.ui(this)));
+            String mastery = lesson == null ? "" : lesson.optString("mastery");
+            if (mastery.length() > 0) {
+                c.addView(Tj.spacer(this, 10));
+                c.addView(Tj.text(this, "علامة الإتقان: " + mastery, 12, Tj.inkSoft(this), Tj.ui(this)));
+            }
+            c.addView(Tj.spacer(this, 12));
+            c.addView(primaryButton("خلّص وارجع للرحلة", new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Curriculum.markDone(lessonId);
+                    finish();
+                }
+            }));
+            body.addView(c);
+            return;
+        }
 
         if (quizAsked >= quizTotal) {
             LinearLayout c = card();
@@ -464,6 +617,10 @@ public class LessonFlowActivity extends BaseActivity {
             String rule = cand.optString(0);
             if (!rules.isEmpty() && !rules.contains(rule)) continue;
             text = Content.ayah(s, a);
+            if (a == 1 && s != 1 && s != 9) {
+                String bs = Content.ayah(1, 1);
+                if (text.startsWith(bs)) text = text.substring(bs.length()).trim();
+            }
             int[] rng = wordSpan(text, cand.optInt(1));
             if (rng == null || !isWord(text, rng[0], rng[1])) continue;
             pick = cand;
@@ -668,4 +825,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-}
+                                  }
