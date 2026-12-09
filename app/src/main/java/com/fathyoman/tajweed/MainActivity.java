@@ -323,6 +323,14 @@ public class MainActivity extends BaseActivity {
                     if (l != null) card.addView(lessonRow(l));
                 }
             }
+            JSONArray extras = topic.optJSONArray("extras");
+            if (extras != null) {
+                for (int j = 0; j < extras.length(); j++) {
+                    JSONObject x = extras.optJSONObject(j);
+                    if (x == null) continue;
+                    card.addView(extraCard(x));
+                }
+            }
             holder.addView(card);
             holder.addView(Tj.spacer(this, 10));
         }
@@ -338,6 +346,33 @@ public class MainActivity extends BaseActivity {
             }
         });
         holder.addView(all);
+    }
+
+    /** كارت «زيادة من المذكرات» جوه المحطة — مش موضوع في المقرر. */
+    private View extraCard(JSONObject x) {
+        LinearLayout c = Tj.col(this);
+        c.setBackground(Tj.round(this, Tj.surfAlt(this), 14));
+        c.setPadding(Tj.dp(this, 12), Tj.dp(this, 10), Tj.dp(this, 12), Tj.dp(this, 10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Tj.dp(this, 8);
+        c.setLayoutParams(lp);
+
+        TextView badge = Tj.text(this, "زيادة من المذكرات — مش في موضوعات المقرر", 10, Tj.inkSoft(this), Tj.ui(this));
+        badge.setBackground(Tj.pill(this, Tj.alpha(Tj.inkSoft(this), 0.10f)));
+        badge.setPadding(Tj.dp(this, 8), Tj.dp(this, 3), Tj.dp(this, 8), Tj.dp(this, 3));
+        c.addView(badge);
+
+        TextView t = Tj.text(this, x.optString("title"), 15, Tj.ink(this), Tj.ui(this));
+        t.setPadding(0, Tj.dp(this, 6), 0, 0);
+        c.addView(t);
+        String pages = x.optString("pages_ar");
+        if (pages.length() > 0) {
+            TextView p = Tj.text(this, pages, 11, Tj.inkSoft(this), Tj.ui(this));
+            p.setPadding(0, Tj.dp(this, 2), 0, 0);
+            c.addView(p);
+        }
+        return c;
     }
 
     private View stageCard(JSONObject st) {
