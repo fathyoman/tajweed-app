@@ -272,7 +272,7 @@ public class MainActivity extends BaseActivity {
         hc.addView(Tj.text(this, "الامتحان على ٦ موضوعات", 12, Tj.inkSoft(this), Tj.ui(this)));
         hc.addView(Tj.text(this, "مسار الامتحان", 24, Tj.ink(this), Tj.display(this)));
         head.addView(hc, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView done = Tj.text(this, MainActivity.format(doneInExam) + "/" + MainActivity.format(totalInExam),
+        TextView done = Tj.text(this, ReaderActivity.toArabic(doneInExam) + "/" + ReaderActivity.toArabic(totalInExam),
                 12, Tj.primary(this), Tj.uiBold(this));
         done.setBackground(Tj.pill(this, Tj.surfAlt(this)));
         done.setPadding(Tj.dp(this, 10), Tj.dp(this, 6), Tj.dp(this, 10), Tj.dp(this, 6));
@@ -307,11 +307,11 @@ public class MainActivity extends BaseActivity {
             }
             LinearLayout col = Tj.col(this);
             TextView title = Tj.text(this, topic.optString("title"), 17, Tj.ink(this), Tj.uiBold(this));
-            title.setPadding(Tj.dp(this, 10), 0, 0, 0);
+            title.setPadding(0, 0, Tj.dp(this, 10), 0);
             col.addView(title);
-            TextView sub = Tj.text(this, ReaderActivity.toArabic(n) + " دروس · خلصت " + ReaderActivity.toArabic(d),
+            TextView sub = Tj.text(this, ReaderActivity.toArabic(n) + " دروس" + (d > 0 ? " · خلصت " + ReaderActivity.toArabic(d) : ""),
                     12, d >= n && n > 0 ? Tj.success(this) : Tj.inkSoft(this), Tj.ui(this));
-            sub.setPadding(Tj.dp(this, 10), Tj.dp(this, 2), 0, 0);
+            sub.setPadding(0, Tj.dp(this, 2), Tj.dp(this, 10), 0);
             col.addView(sub);
             h.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             card.addView(h);
@@ -401,14 +401,14 @@ public class MainActivity extends BaseActivity {
         head.addView(num, new LinearLayout.LayoutParams(Tj.dp(this, 40), Tj.dp(this, 40)));
 
         LinearLayout col = Tj.col(this);
-        TextView t = Tj.text(this, st.optString("title_short", st.optString("title")),
+        TextView t = Tj.text(this, st.optString("title_short", st.optString("title_ar", st.optString("title"))),
                 16, isCurrent || complete ? Tj.ink(this) : Tj.inkSoft(this), Tj.uiBold(this));
-        t.setPadding(Tj.dp(this, 10), 0, 0, 0);
+        t.setPadding(0, 0, Tj.dp(this, 10), 0);
         col.addView(t);
         int n = Curriculum.lessonsOf(st).length();
         TextView c = Tj.text(this, ReaderActivity.toArabic(n) + " دروس" + (complete ? " · خلصت" : (isCurrent ? " · إنت هنا" : "")),
                 12, isCurrent ? Tj.primary(this) : Tj.inkSoft(this), Tj.ui(this));
-        c.setPadding(Tj.dp(this, 10), Tj.dp(this, 2), 0, 0);
+        c.setPadding(0, Tj.dp(this, 2), Tj.dp(this, 10), 0);
         col.addView(c);
         head.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -445,7 +445,8 @@ public class MainActivity extends BaseActivity {
             row.setBackground(Tj.round(this, Tj.alpha(Tj.primary(this), 0.08f), 12));
         }
 
-        TextView name = Tj.text(this, l.optString("title"), 14, done ? Tj.inkSoft(this) : Tj.ink(this),
+        String nameAr = l.optString("title_ar", l.optString("title"));
+        TextView name = Tj.text(this, nameAr, 14, done ? Tj.inkSoft(this) : Tj.ink(this),
                 here ? Tj.uiBold(this) : Tj.ui(this));
         row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
