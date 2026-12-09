@@ -1,0 +1,9 @@
+{
+  "version": "0.3-rc22",
+  "versionCode": 18,
+  "apk_sha256": "fda2fb9f52623300036be9dd1e54c39483d69ee8545ae452d0dbf4ad25ab711d",
+  "size": 1604073,
+  "reviewed_by": "build workflow run 48406540077",
+  "full_version_ok": false,
+  "apk_url": "https://github.com/fathyoman/tajweed-app/releases/download/review-0.3-rc22/tajweed-0.3-rc22.apk"
+}
