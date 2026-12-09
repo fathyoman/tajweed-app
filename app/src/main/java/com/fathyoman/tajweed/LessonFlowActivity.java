@@ -124,7 +124,7 @@ public class LessonFlowActivity extends BaseActivity {
         }
         JSONObject examTopic = ExamPath.topicOf(lessonId);
         if (examTopic != null) {
-            String pages = Tj.western(examTopic.optString("pages_ar"));
+            String pages = Tj.isoRange(examTopic.optString("pages_ar"));
             if (pages.length() > 0) {
                 TextView pl = Tj.text(this, pages, 11, Tj.inkSoft(this), Tj.ui(this));
                 pl.setPadding(0, Tj.dp(this, 4), 0, 0);
@@ -981,4 +981,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-}
+                    }
