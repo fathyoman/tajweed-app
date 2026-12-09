@@ -46,9 +46,18 @@ shot 20-welcome 6
 open .MainActivity --es onboard level
 shot 21-level 5
 open .MainActivity --es onboard done
-shot 22-map 6
-open .LessonFlowActivity --es lesson m3l4 --ei step 0
-shot 23-lesson-listen 6
+shot 22-exam-map 6
+open .MainActivity --es onboard done --es path full
+shot 22b-full-map 6
+open .TafsirActivity
+shot 22c-tafsir-list 6
+open .TafsirActivity --es topic t1
+shot 22d-tafsir-topic 7
+open .TafsirActivity --es topic t2
+shot 22e-tafsir-ayah 7
+open .MainActivity --es onboard done
+open .LessonFlowActivity --es lesson m4l5 --ei step 0
+shot 23-lesson-listen 7
 open .LessonFlowActivity --es lesson m3l4 --ei step 1
 shot 24-lesson-understand 6
 open .LessonFlowActivity --es lesson m3l4 --ei step 1 --es term "الغنة"
