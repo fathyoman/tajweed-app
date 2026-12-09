@@ -69,7 +69,7 @@ public class MainActivity extends BaseActivity {
         card.addView(Tj.text(this, "ابدأ من الصفر\nوافهم كل حاجة في طريقك", 24, Tj.onPrimary(this), Tj.display(this)));
         card.addView(Tj.spacer(this, 8));
         TextView p = Tj.text(this, Tj.count(Curriculum.stageCount(), "مرحلة", "مرحلتين", "مراحل")
-                + " و" + Tj.count(Curriculum.totalLessons(), "درس", "درسين", "دروس")
+                + " و" + Tj.countAcc(Curriculum.totalLessons(), "درس", "درسين", "دروس")
                 + "، من مخارج الحروف لحد الوقف والابتداء.", 13,
                 Tj.alpha(Tj.onPrimary(this), 0.9f), Tj.ui(this));
         card.addView(p);
@@ -90,10 +90,10 @@ public class MainActivity extends BaseActivity {
         holder.addView(Tj.text(this, "أو اختار مسار", 14, Tj.ink(this), Tj.uiBold(this)));
         holder.addView(Tj.spacer(this, 8));
 
-        holder.addView(pathCard("مسار الامتحان", "6 موضوعات بترتيب مذكرات الدكتور، و23 درس.", false, "exam"));
+        holder.addView(pathCard("مسار الامتحان", "6 موضوعات بترتيب مذكرات الدكتور، و23 درسًا.", false, "exam"));
         holder.addView(Tj.spacer(this, 10));
         holder.addView(pathCard("التجويد من الصفر", Tj.count(Curriculum.stageCount(), "مرحلة", "مرحلتين", "مراحل")
-                + " و" + Tj.count(Curriculum.totalLessons(), "درس", "درسين", "دروس") + "، من المخارج للوقف والابتداء.", false, "full"));
+                + " و" + Tj.countAcc(Curriculum.totalLessons(), "درس", "درسين", "دروس") + "، من المخارج للوقف والابتداء.", false, "full"));
         holder.addView(Tj.spacer(this, 10));
 
         LinearLayout taf = Tj.col(this);
@@ -384,17 +384,17 @@ public class MainActivity extends BaseActivity {
         lp.topMargin = Tj.dp(this, 8);
         c.setLayoutParams(lp);
 
+        TextView t = Tj.text(this, x.optString("title"), 15, Tj.ink(this), Tj.ui(this));
+        c.addView(t);
+
         TextView badge = Tj.text(this, "زيادة من المذكرات — مش في موضوعات المقرر", 10, Tj.inkSoft(this), Tj.ui(this));
         badge.setBackground(Tj.pill(this, Tj.alpha(Tj.inkSoft(this), 0.10f)));
         badge.setPadding(Tj.dp(this, 8), Tj.dp(this, 3), Tj.dp(this, 8), Tj.dp(this, 3));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         blp.gravity = Gravity.END;
+        blp.topMargin = Tj.dp(this, 4);
         c.addView(badge, blp);
-
-        TextView t = Tj.text(this, x.optString("title"), 15, Tj.ink(this), Tj.ui(this));
-        t.setPadding(0, Tj.dp(this, 6), 0, 0);
-        c.addView(t);
         String pages = Tj.isoRange(x.optString("pages_ar"));
         if (pages.length() > 0) {
             TextView p = Tj.text(this, pages, 11, Tj.inkSoft(this), Tj.ui(this));
