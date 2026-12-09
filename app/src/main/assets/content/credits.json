@@ -121,5 +121,20 @@
    "name": "Noto Kufi Arabic",
    "license": "SIL Open Font License 1.1"
   }
- ]
+ ],
+ "audioSources": {
+  "quranFoundation": {
+   "title": "تلاوة دروس التجويد وسورة النور",
+   "name": "Quran Foundation (Quran.com)",
+   "terms": "https://api-docs.quran.foundation/legal/developer-terms/",
+   "termsUpdated": "2026-11-20"
+  },
+  "mp3quran": {
+   "title": "تلاوة السور الكاملة",
+   "name": "MP3Quran.net",
+   "quoteEn": "All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "url": "https://www.mp3quran.net/privacy-en.html"
+  },
+  "note": "المصدرين مستقلين عن بعض، وكل تلاوة منسوبة لمصدرها وقارئها."
+ }
 }
