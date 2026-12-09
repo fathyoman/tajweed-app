@@ -1,0 +1,120 @@
+{
+ "built_at": "2026-12-09",
+ "purpose": "مانيفست صوت لكل سورة لتطبيق التجويد — 6 قراء (3 باقة أساسية + 3 تعليمية)",
+ "convention": {
+  "surah_numbering": "1..114، وأسماء السور من api.alquran.cloud/v1/surah (مطابقة: مجموع الآيات 6236)",
+  "bytes": "الحجم الكامل للملف كما أعلنه الخادم في Content-Range، لا حجم ما نزّلته",
+  "duration": "مقيس بـffprobe عند توفر قياس كامل، وإلا تقدير من الحجم ÷ البِتْرة المقيسة على أول 256 كيلوبايت (خطأ نحو ±10%)",
+  "verified": "http في (200/206) + حجم معقول + ffprobe يتعرف على mp3 (أو توقيع PK للـzip)"
+ },
+ "reciters": [
+  {
+   "id": "husary_murattal",
+   "name": "محمود خليل الحصري",
+   "edition": "حفص عن عاصم — مرتل",
+   "package": "basic",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/",
+   "file": "husary_murattal.json",
+   "container": "mp3",
+   "verified": 114,
+   "failed": 0,
+   "MB": 2355.9
+  },
+  {
+   "id": "minshawy_murattal",
+   "name": "محمد صديق المنشاوي",
+   "edition": "حفص عن عاصم — مرتل",
+   "package": "basic",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/",
+   "file": "minshawy_murattal.json",
+   "container": "mp3",
+   "verified": 114,
+   "failed": 0,
+   "MB": 1593.0
+  },
+  {
+   "id": "hudhaify_murattal",
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "edition": "حفص عن عاصم — مرتل",
+   "package": "basic",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/",
+   "file": "hudhaify_murattal.json",
+   "container": "mp3",
+   "verified": 114,
+   "failed": 0,
+   "MB": 824.2
+  },
+  {
+   "id": "minshawy_teacher",
+   "name": "محمد صديق المنشاوي",
+   "edition": "حفص عن عاصم — المصحف المعلم",
+   "package": "teaching",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/",
+   "file": "minshawy_teacher.json",
+   "container": "mp3",
+   "verified": 114,
+   "failed": 0,
+   "MB": 2861.2
+  },
+  {
+   "id": "suwaid_muallim",
+   "name": "أيمن رشدي سويد",
+   "edition": "حفص عن عاصم — المصحف المعلم",
+   "package": "teaching",
+   "source": "mp3quran.net",
+   "server": "https://server15.mp3quran.net/a-rushdi/Almusshaf-Al-Mo-lim/",
+   "file": "suwaid_muallim.json",
+   "container": "mp3",
+   "verified": 114,
+   "failed": 0,
+   "MB": 2185.8
+  }
+ ],
+ "licenses": {
+  "mp3quran.net": {
+   "statement": "Copyrights: All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "source": "https://www.mp3quran.net/privacy-en.html",
+   "reading": "بيان صريح من الموقع يسمح بالنسخ واستخدام الروابط. لا يذكر شرطاً للنسبة، لكن النسبة مطلوبة أدباً ومهنياً، ولا يثبت ملكية الأداء نفسه."
+  },
+  "everyayah.com": {
+   "statement": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+   "source": "منقول من https://www.quranor.com/sources/ — لم أجد نص الترخيص على موقع everyayah نفسه",
+   "reading": "CC BY-NC 2.5 Canada: نسبة العمل + غير تجاري. أي بيع أو إعلانات في التطبيق تحتاج إذناً. النص منقول من طرف ثالث ولم أجده على موقع everyayah."
+  }
+ },
+ "rate_limit_observation": {
+  "what_i_did": "طلبات Range متوازية (8 في الوقت نفسه) لكل السور الـ114 على نفس النطاق، لستة قراء: 684 طلباً.",
+  "result": "لم يظهر أي 429 أو 403 أو تحويل لحجب. أسرع مصدر أنهى 114 طلباً في 7 ثوان.",
+  "honest_note": "هذا يعني أن التحميل بالسورة عملي عند هذا الحجم. لا يعني عدم وجود حد: لم أختبر آلاف الطلبات ولا التحميل الكامل المتكرر. أنصح بحد أدنى: 4-6 تحميلات متزامنة في التطبيق، وإعادة محاولة مع تراجع تدريجي عند 429."
+ },
+ "recommended_download_design": {
+  "per_surah": "السورة ملف واحد جاهز للتنزيل عند الطلب — وهو ما يسمح به المصدران.",
+  "size_per_surah_example": "البقرة 182 ميجا عند الحصري مرتل، والفاتحة 0.9 ميجا — فالتنزيل بالسورة مناسب، وبالجزء أنسب للخطة المتنقلة."
+ },
+ "unverified_file": "unverified.json",
+ "deferred": [
+  {
+   "id": "husary_muallim",
+   "name": "محمود خليل الحصري",
+   "edition": "المصحف المعلم (آية بآية)",
+   "package": "teaching",
+   "source": "everyayah.com",
+   "server": "https://everyayah.com/data/Husary_Muallim_128kbps/zips/",
+   "file": "husary_muallim.json",
+   "container": "zip",
+   "verified": 114,
+   "failed": 0,
+   "MB": 2626.3,
+   "status": "حقوق غير محققة — مصدره everyayah وحده، مش داخل النسخة المسلّمة"
+  }
+ ],
+ "rights_basis": {
+  "primary": "mp3quran.net — بيان مكتوب صريح: «All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.» (https://www.mp3quran.net/privacy-en.html)",
+  "everyayah": "ترخيص everyayah (CC BY-NC) غير محقق من المصدر الأول — صفحة الترخيص عندهم مش بتفتح، وصفحتهم بتتكلم عن ملفات التوقيتات. فمش معتمد كسند.",
+  "note": "mp3quran لا يثبت ملكية الأداء؛ النسبة لكل قارئ مكتوبة في شاشة المصادر والحقوق."
+ }
+}
