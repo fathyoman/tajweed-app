@@ -213,7 +213,7 @@ public class Tj {
     }
 
     public static int quranSize(Context c) {
-        int s = prefs().getInt("quranSize", 28);
+        int s = prefs().getInt("quranSize", 26);
         return s;
     }
 
