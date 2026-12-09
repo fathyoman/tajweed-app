@@ -302,7 +302,12 @@ public class ReaderActivity extends BaseActivity {
                 View dot = new View(this);
                 dot.setBackground(Tj.round(this, e.getValue(), 4));
                 chip.addView(dot, new LinearLayout.LayoutParams(Tj.dp(this, 8), Tj.dp(this, 8)));
-                TextView label = Tj.text(this, Tj.hukmName(e.getKey()), 11, Tj.inkSoft(this), Tj.ui(this));
+                String chipName = Tj.hukmName(e.getKey());
+                if (chipName.length() == 0) {
+                    String topRule = keyTopRule.get(e.getKey());
+                    chipName = topRule == null ? "أخرى" : ruleLabel(topRule);
+                }
+                TextView label = Tj.text(this, chipName, 11, Tj.inkSoft(this), Tj.ui(this));
                 label.setPadding(Tj.dp(this, 4), 0, 0, 0);
                 chip.addView(label);
                 final String top = keyTopRule.get(e.getKey());
@@ -327,7 +332,7 @@ public class ReaderActivity extends BaseActivity {
         t.setTextColor(Tj.ink(this));
         t.setTypeface(Tj.quran(this));
         t.setTextDirection(View.TEXT_DIRECTION_RTL);
-        t.setLineSpacing(0f, 1.75f);
+        t.setLineSpacing(0f, 1.65f);
         if (Build.VERSION.SDK_INT >= 23) t.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
         if (Build.VERSION.SDK_INT >= 26) t.setJustificationMode(Layout.JUSTIFICATION_MODE_INTER_WORD);
         textHolder.addView(t);
