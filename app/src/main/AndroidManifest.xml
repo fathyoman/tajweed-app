@@ -32,5 +32,6 @@
         <activity android:name=".ProgressActivity" android:exported="true" />
         <activity android:name=".LessonFlowActivity" android:exported="true" />
         <activity android:name=".GlossaryActivity" android:exported="true" />
+        <activity android:name=".SourcesActivity" android:exported="true" />
     </application>
 </manifest>
