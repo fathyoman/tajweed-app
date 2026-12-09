@@ -112,6 +112,15 @@ public class LessonFlowActivity extends BaseActivity {
         pathTag.setBackground(Tj.pill(this, inExam ? Tj.alpha(Tj.primary(this), 0.12f) : Tj.surfAlt(this)));
         pathTag.setPadding(Tj.dp(this, 10), Tj.dp(this, 4), Tj.dp(this, 10), Tj.dp(this, 4));
         body.addView(pathTag);
+        JSONObject examTopic = ExamPath.topicOf(lessonId);
+        if (examTopic != null) {
+            String pages = examTopic.optString("pages_ar");
+            if (pages.length() > 0) {
+                TextView pl = Tj.text(this, pages, 11, Tj.inkSoft(this), Tj.ui(this));
+                pl.setPadding(0, Tj.dp(this, 4), 0, 0);
+                body.addView(pl);
+            }
+        }
         body.addView(Tj.spacer(this, 8));
         drawStepBar();
         if (step == 0) stepListen();
@@ -907,4 +916,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-                                  }
+}
