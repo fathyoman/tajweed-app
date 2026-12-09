@@ -39,7 +39,7 @@ public class MainActivity extends BaseActivity {
         if (holder == null) return;
         holder.removeAllViews();
         String onboard = Tj.prefs().getString("onboard", "");
-        if (onboard.length() == 0) {
+        if (onboard.length() == 0 || "welcome".equals(onboard)) {
             welcome();
         } else if ("level".equals(onboard)) {
             level();
