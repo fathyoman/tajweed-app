@@ -43,17 +43,19 @@ public class TafsirActivity extends BaseActivity {
             card.setPadding(Tj.dp(this, 14), Tj.dp(this, 14), Tj.dp(this, 14), Tj.dp(this, 14));
             card.setMinimumHeight(Tj.dp(this, 64));
 
-            TextView num = Tj.text(this, ReaderActivity.toArabic(o.optInt("order")), 13, Tj.onPrimary(this), Tj.uiBold(this));
+            int ord = o.optInt("order");
+            String ordLabel = ord == 0 ? "م" : ReaderActivity.toArabic(ord);
+            TextView num = Tj.text(this, ordLabel, 13, Tj.onPrimary(this), Tj.uiBold(this));
             num.setGravity(Gravity.CENTER);
             num.setBackground(Tj.round(this, Tj.primary(this), 20));
             card.addView(num, new LinearLayout.LayoutParams(Tj.dp(this, 36), Tj.dp(this, 36)));
 
             LinearLayout col = Tj.col(this);
             TextView title = Tj.text(this, o.optString("title"), 16, Tj.ink(this), Tj.uiBold(this));
-            title.setPadding(Tj.dp(this, 10), 0, 0, 0);
+            title.setPadding(0, 0, Tj.dp(this, 10), 0);
             col.addView(title);
             TextView sum = Tj.text(this, o.optString("summary_ar"), 12, Tj.inkSoft(this), Tj.ui(this));
-            sum.setPadding(Tj.dp(this, 10), Tj.dp(this, 3), 0, 0);
+            sum.setPadding(0, Tj.dp(this, 3), Tj.dp(this, 10), 0);
             col.addView(sum);
             card.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
