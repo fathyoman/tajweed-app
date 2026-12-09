@@ -58,6 +58,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REVIEW_OK: ${{ inputs.reviewed }}
+          VERSION_NAME: ${{ inputs.versionName }}
+          VERSION_CODE: ${{ inputs.versionCode }}
         run: bash ci/review.sh
       - uses: actions/upload-artifact@v4
         with:
