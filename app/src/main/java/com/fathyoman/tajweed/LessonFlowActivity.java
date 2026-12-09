@@ -114,14 +114,17 @@ public class LessonFlowActivity extends BaseActivity {
         if (body == null) return;
         body.removeAllViews();
         boolean inExam = ExamPath.has(lessonId);
-        TextView pathTag = Tj.text(this, inExam ? "داخل الامتحان" : "للإضافة للمنهج الكامل", 11,
-                inExam ? Tj.primary(this) : Tj.inkSoft(this), Tj.uiBold(this));
-        pathTag.setBackground(Tj.pill(this, inExam ? Tj.alpha(Tj.primary(this), 0.12f) : Tj.surfAlt(this)));
-        pathTag.setPadding(Tj.dp(this, 10), Tj.dp(this, 4), Tj.dp(this, 10), Tj.dp(this, 4));
-        body.addView(pathTag);
+        if (inExam) {
+            TextView pathTag = Tj.text(this, "داخل الامتحان", 11, Tj.primary(this), Tj.uiBold(this));
+            pathTag.setBackground(Tj.pill(this, Tj.alpha(Tj.primary(this), 0.12f)));
+            pathTag.setPadding(Tj.dp(this, 10), Tj.dp(this, 4), Tj.dp(this, 10), Tj.dp(this, 4));
+            body.addView(pathTag);
+        } else {
+            body.addView(Tj.text(this, "درس من المنهج الكامل", 11, Tj.inkSoft(this), Tj.ui(this)));
+        }
         JSONObject examTopic = ExamPath.topicOf(lessonId);
         if (examTopic != null) {
-            String pages = examTopic.optString("pages_ar");
+            String pages = Tj.western(examTopic.optString("pages_ar"));
             if (pages.length() > 0) {
                 TextView pl = Tj.text(this, pages, 11, Tj.inkSoft(this), Tj.ui(this));
                 pl.setPadding(0, Tj.dp(this, 4), 0, 0);
