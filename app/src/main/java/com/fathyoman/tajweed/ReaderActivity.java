@@ -1,15 +1,25 @@
 package com.fathyoman.tajweed;
 
 import android.app.AlertDialog;
+import android.graphics.Color;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Typeface;
+import android.os.Build;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.style.BackgroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+
+import org.json.JSONArray;
+
+import java.util.LinkedHashMap;
 
 public class ReaderActivity extends BaseActivity {
 
@@ -77,20 +87,69 @@ public class ReaderActivity extends BaseActivity {
     }
 
     private void render() {
-        headView.setText("سورة " + Content.surahName(surah) + " · " + Content.surahAyat(surah) + " آية");
+        headView.setText("سورة " + Content.surahName(surah) + " · " + MainActivity.format(Content.surahAyat(surah)) + " آية");
         textHolder.removeAllViews();
 
         int size = Tj.quranSize(this);
-        StringBuilder sb = new StringBuilder();
+        SpannableStringBuilder sb = new SpannableStringBuilder();
+        LinkedHashMap<String, Integer> legend = new LinkedHashMap<>();
         int n = Content.surahAyat(surah);
         for (int i = 1; i <= n; i++) {
-            sb.append(Content.ayah(surah, i));
+            String a = Content.ayah(surah, i);
+            int base = sb.length();
+            sb.append(a);
+            JSONArray ps = Content.positions(surah, i);
+            if (ps != null) {
+                for (int j = 0; j < ps.length(); j++) {
+                    JSONArray p = ps.optJSONArray(j);
+                    if (p == null || p.length() < 5) continue;
+                    String rule = p.optString(0);
+                    int st = p.optInt(3);
+                    int len = p.optInt(4);
+                    if (st < 0 || len <= 0 || st + len > a.length()) continue;
+                    String key = Content.colorKey(rule);
+                    int col = Tj.hukm(this, key);
+                    sb.setSpan(new BackgroundColorSpan(Color.argb(64, Color.red(col), Color.green(col), Color.blue(col))),
+                            base + st, base + st + len, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    if (!legend.containsKey(key)) legend.put(key, col);
+                }
+            }
             sb.append(" ﴿").append(toArabic(i)).append("﴾ ");
         }
-        TextView t = Tj.text(this, sb.toString(), size, Tj.ink(this), Tj.quran(this));
-        t.setLineSpacing(Tj.dp(this, 14), 1f);
+
+        TextView t = new TextView(this);
+        t.setText(sb, TextView.BufferType.SPANNABLE);
+        t.setTextSize(size);
+        t.setTextColor(Tj.ink(this));
+        t.setTypeface(Tj.quran(this));
         t.setTextDirection(View.TEXT_DIRECTION_RTL);
+        t.setLineSpacing(0f, 2.1f);
+        if (Build.VERSION.SDK_INT >= 23) t.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
+        if (Build.VERSION.SDK_INT >= 26) t.setJustificationMode(Layout.JUSTIFICATION_MODE_INTER_WORD);
         textHolder.addView(t);
+
+        if (!legend.isEmpty()) {
+            LinearLayout key = Tj.row(this);
+            key.setPadding(0, Tj.dp(this, 10), 0, 0);
+            for (java.util.Map.Entry<String, Integer> e : legend.entrySet()) {
+                LinearLayout chip = Tj.row(this);
+                chip.setGravity(Gravity.CENTER_VERTICAL);
+                chip.setBackground(Tj.card(this));
+                chip.setPadding(Tj.dp(this, 8), Tj.dp(this, 6), Tj.dp(this, 8), Tj.dp(this, 6));
+                View dot = new View(this);
+                dot.setBackground(Tj.round(this, e.getValue(), 4));
+                chip.addView(dot, new LinearLayout.LayoutParams(Tj.dp(this, 8), Tj.dp(this, 8)));
+                TextView label = Tj.text(this, Tj.hukmName(e.getKey()), 11, Tj.inkSoft(this), Tj.ui(this));
+                label.setPadding(Tj.dp(this, 4), 0, 0, 0);
+                chip.addView(label);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.leftMargin = Tj.dp(this, 4);
+                lp.rightMargin = Tj.dp(this, 4);
+                key.addView(chip, lp);
+            }
+            textHolder.addView(key);
+        }
 
         textHolder.addView(Tj.spacer(this, 12));
         LinearLayout foot = Tj.row(this);
