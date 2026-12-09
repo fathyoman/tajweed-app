@@ -54,6 +54,16 @@ if [ ! -f "$A/content/lessons_audio.json" ]; then
   echo "built lessons_audio.json ($(stat -c%s "$A/content/lessons_audio.json") bytes, sha ok)"
 fi
 
+# Surah An-Nur data for the tafsir section (7 lessons + 64 ayat + Quran Foundation
+# links). Same base64-chunk route; only data and URLs, no audio bytes.
+NUR_SHA=774f791b1051f5b297059cb7b2667cac7419d788a31177f3616827a755aa24ca
+if [ ! -f "$A/content/al_nur_audio.json" ]; then
+  cat assetsrc/nur.b64.part* | base64 -d | gunzip > "$A/content/al_nur_audio.json"
+  got=$(sha256sum "$A/content/al_nur_audio.json" | cut -d' ' -f1)
+  [ "$got" = "$NUR_SHA" ] || { echo "SHA MISMATCH al_nur_audio.json: got $got want $NUR_SHA"; exit 1; }
+  echo "built al_nur_audio.json ($(stat -c%s "$A/content/al_nur_audio.json") bytes, sha ok)"
+fi
+
 python3 - "$A/content/positions.json.gz" <<'PY2'
 import gzip, json, sys
 d = json.load(gzip.open(sys.argv[1], 'rt'))
