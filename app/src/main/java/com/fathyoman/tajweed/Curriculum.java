@@ -29,9 +29,18 @@ public final class Curriculum {
         cur = read(c, "content/curriculum.json");
         map = read(c, "content/lesson_rules.json");
         gl = read(c, "content/glossary.json");
-        au = read(c, "content/lesson_audio.json");
-        rv = read(c, "content/index_review.json");
+        au = readQuiet(c, "content/lesson_audio.json");
+        rv = readQuiet(c, "content/index_review.json");
         loaded = true;
+    }
+
+    /** قراءة اختيارية: لو الملف مش موجود (زي الأمثلة الصوتية وهي موقوفة) نرجّع null. */
+    private static JSONObject readQuiet(Context c, String path) {
+        try {
+            return read(c, path);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private static JSONObject read(Context c, String path) {
