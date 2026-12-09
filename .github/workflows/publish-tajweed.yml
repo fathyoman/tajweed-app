@@ -1,0 +1,35 @@
+name: publish-tajweed
+
+# ينشر الـAPK اللي اتبني واتوقّع في tajweed-app (ريل review-<version>) على قناة
+# التحديث app-latest، وبس لو بصمة sha256 طابقت reviews/<version>.json.
+# بيتشغّل في الريبو ده لأن الـGITHUB_TOKEN هنا هو اللي ليه كتابة على القناة.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: version to publish (e.g. 0.1)
+        required: true
+      confirm:
+        description: publish even if full_version_ok is false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  SRC_REPO: fathyoman/tajweed-app
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VER: ${{ inputs.version }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/$SRC_REPO/main/ci/publish.sh" -o /tmp/publish.sh
+          bash /tmp/publish.sh
