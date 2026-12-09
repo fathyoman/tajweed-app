@@ -28,6 +28,8 @@ public class PlayerActivity extends BaseActivity {
 
         chipsHolder = new HorizontalScrollView(this);
         chipsHolder.setHorizontalScrollBarEnabled(false);
+        chipsHolder.setClipToPadding(false);
+        chipsHolder.setPadding(Tj.dp(this, 4), 0, Tj.dp(this, 4), 0);
         root.addView(chipsHolder);
         root.addView(Tj.spacer(this, 8));
 
@@ -45,6 +47,7 @@ public class PlayerActivity extends BaseActivity {
 
     private void renderChips() {
         LinearLayout row = Tj.row(this);
+        row.setPadding(Tj.dp(this, 12), 0, Tj.dp(this, 12), 0);
         JSONArray rs = Content.reciters();
         for (int i = 0; i < rs.length(); i++) {
             final JSONObject r = rs.optJSONObject(i);
@@ -73,6 +76,7 @@ public class PlayerActivity extends BaseActivity {
         }
         chipsHolder.removeAllViews();
         chipsHolder.addView(row);
+        chipsHolder.post(new Runnable() { @Override public void run() { chipsHolder.scrollTo(0, 0); } });
 
         JSONObject rec = Content.reciter(reciter);
         if (rec != null) {
