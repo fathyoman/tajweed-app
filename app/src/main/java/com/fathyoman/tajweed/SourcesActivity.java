@@ -20,6 +20,7 @@ public class SourcesActivity extends BaseActivity {
     @Override protected int tab() { return 4; }
 
     @Override protected View content() {
+        Curriculum.load(this);
         LinearLayout root = Tj.col(this);
 
         root.addView(head("مصدر التلاوات"));
@@ -37,7 +38,7 @@ public class SourcesActivity extends BaseActivity {
         c1h.setTextDirection(View.TEXT_DIRECTION_RTL);
         c.addView(c1h);
         c.addView(Tj.spacer(this, 8));
-        c.addView(par("التلاوات الصوتية في دروس التجويد وسورة النور من Quran Foundation (Quran.com)، بموجب Quran Foundation Developer Terms of Service (آخر تحديث 20 نوفمبر 2026):"));
+        c.addView(par("التلاوات الصوتية في دروس التجويد وسورة النور من Quran Foundation على موقع Quran.com، بموجب شروط استخدام المطوّرين، آخر تحديث 20 نوفمبر 2026:"));
         c.addView(Tj.spacer(this, 6));
         c.addView(linkText(TERMS, TERMS));
         c.addView(Tj.spacer(this, 12));
@@ -61,7 +62,7 @@ public class SourcesActivity extends BaseActivity {
         c2h.setTextDirection(View.TEXT_DIRECTION_RTL);
         m.addView(c2h);
         m.addView(Tj.spacer(this, 8));
-        m.addView(par("تلاوة السور الكاملة في المشغّل من MP3Quran.net، وبيانهم المنشور على موقعهم:"));
+        m.addView(par("تلاوة السور الكاملة في المشغّل من موقع MP3Quran.net، وده بيانهم المنشور على موقعهم:"));
         m.addView(Tj.spacer(this, 6));
         TextView q = Tj.text(this, mq == null ? "" : mq.optString("quoteEn"), 12, Tj.inkSoft(this), Tj.ui(this));
         q.setTextDirection(View.TEXT_DIRECTION_LTR);
