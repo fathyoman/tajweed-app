@@ -76,7 +76,7 @@ public class MainActivity extends BaseActivity {
         holder.addView(card);
 
         holder.addView(Tj.spacer(this, 20));
-        holder.addView(Tj.text(this, "هتذاكر إزاي؟", 15, Tj.ink(this), Tj.uiBold(this)));
+        holder.addView(Tj.text(this, "تختار تبدأ منين؟", 15, Tj.ink(this), Tj.uiBold(this)));
         holder.addView(Tj.spacer(this, 10));
 
         LinearLayout exam = pathCard("مسار الامتحان",
@@ -84,10 +84,28 @@ public class MainActivity extends BaseActivity {
                 true, "exam");
         holder.addView(exam);
         holder.addView(Tj.spacer(this, 10));
-        LinearLayout full = pathCard("المنهج الكامل",
-                "١٠ مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من المخارج للوقف والابتداء، للفهم بعد الامتحان.",
+        LinearLayout full = pathCard("التجويد من الصفر",
+                ReaderActivity.toArabic(Curriculum.stageCount()) + " مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من المخارج للوقف والابتداء. كل درس زي ما هو، مفيش حاجة متشالة.",
                 false, "full");
         holder.addView(full);
+
+        holder.addView(Tj.spacer(this, 10));
+        LinearLayout taf = Tj.col(this);
+        taf.setBackground(Tj.round(this, Tj.surface(this), 18));
+        taf.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
+        taf.setMinimumHeight(Tj.dp(this, 76));
+        taf.addView(Tj.text(this, "التفسير — سورة النور", 18, Tj.ink(this), Tj.uiBold(this)));
+        TextView td = Tj.text(this, "مدخل التفسير و" + ReaderActivity.toArabic(7) + " موضوعات في سورة النور، بنص الآيات وشرح الدكتور.",
+                12, Tj.inkSoft(this), Tj.ui(this));
+        td.setLineSpacing(0f, 1.6f);
+        td.setPadding(0, Tj.dp(this, 6), 0, 0);
+        taf.addView(td);
+        taf.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, TafsirActivity.class));
+            }
+        });
+        holder.addView(taf);
 
         holder.addView(Tj.spacer(this, 12));
         TextView note = Tj.text(this, "مفيش تسجيل ولا حساب. تقدّمك محفوظ على جهازك.", 12, Tj.inkSoft(this), Tj.ui(this));
