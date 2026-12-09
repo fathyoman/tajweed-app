@@ -17,21 +17,22 @@ shot() {
   echo "shot $1 $(sha256sum "$S/$1.png" | cut -c1-12)"
 }
 open() {
+  act="$1"; shift
   adb shell am force-stop "$P" >/dev/null 2>&1 || true
   sleep 3
   adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
   adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
   for try in 1 2 3; do
-    out=$(adb shell am start -W -n "$P/$1" ${2:-} 2>&1 || true)
+    out=$(adb shell am start -W -n "$P/$act" "$@" 2>&1 || true)
     case "$out" in *"Status: ok"*) break ;; esac
-    echo "retry $try for $1: $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-120)"
+    echo "retry $try for $act: $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-140)"
     sleep 3
   done
   sleep 3
   resumed=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E "mResumedActivity|topResumedActivity" || true)
   case "$resumed" in
-    *"$P/$1"*) echo "on screen: $1" ;;
-    *) echo "NOT ON SCREEN: $1 -> $resumed"; echo "fail:$1" >> "$S/noton.txt" ;;
+    *"$P/$act"*) echo "on screen: $act" ;;
+    *) echo "NOT ON SCREEN: $act -> $resumed"; echo "fail:$act" >> "$S/noton.txt" ;;
   esac
 }
 
