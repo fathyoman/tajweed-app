@@ -34,7 +34,7 @@ public class GlossaryActivity extends BaseActivity {
         JSONArray g = Curriculum.glossary();
         holder.addView(Tj.text(this, "قاموس الكلمات", 24, Tj.ink(this), Tj.display(this)));
         holder.addView(Tj.spacer(this, 4));
-        holder.addView(Tj.text(this, "كل كلمة تحتها خط منقّط في الدروس موجودة هنا بشرح بسيط.",
+        holder.addView(Tj.text(this, Curriculum.glossary().length() + " مصطلح من المنهج. كل كلمة تحتها خط منقّط في الدروس موجودة هنا.",
                 12, Tj.inkSoft(this), Tj.ui(this)));
         holder.addView(Tj.spacer(this, 14));
 
@@ -59,7 +59,12 @@ public class GlossaryActivity extends BaseActivity {
             term.setTypeface(Tj.uiBold(this));
             card.addView(term);
 
-            TextView simple = Tj.text(this, t.optString("simple_ar"), 13, Tj.inkSoft(this), Tj.ui(this));
+            String def = t.optString("simple_ar");
+            if (def.length() == 0) {
+                org.json.JSONObject l = Curriculum.lesson(t.optString("lesson"));
+                def = "الشرح لسه مش مضاف · من درس: " + (l == null ? "" : l.optString("title_ar"));
+            }
+            TextView simple = Tj.text(this, def, 13, Tj.inkSoft(this), Tj.ui(this));
             simple.setLineSpacing(0f, 1.6f);
             simple.setPadding(0, Tj.dp(this, 4), 0, 0);
             simple.setMaxLines(2);
