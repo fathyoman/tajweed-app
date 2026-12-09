@@ -293,6 +293,11 @@ public class LessonFlowActivity extends BaseActivity {
         addNext("شوف في المصحف");
     }
 
+    private String titleOf(String lessonId) {
+        org.json.JSONObject l = Curriculum.lesson(lessonId);
+        return l == null ? "" : l.optString("title_ar");
+    }
+
     void showTerm(String name) {
         JSONObject t = Curriculum.term(name);
         if (t == null) return;
@@ -300,7 +305,12 @@ public class LessonFlowActivity extends BaseActivity {
         c.setPadding(Tj.dp(this, 20), Tj.dp(this, 18), Tj.dp(this, 20), Tj.dp(this, 10));
         c.addView(Tj.text(this, t.optString("term"), 22, Tj.ink(this), Tj.display(this)));
         c.addView(Tj.spacer(this, 10));
-        TextView simple = Tj.text(this, t.optString("simple_ar"), 16, Tj.ink(this), Tj.ui(this));
+        String def = t.optString("simple_ar");
+        if (def.length() == 0) {
+            def = "الشرح المكتوب للمصطلح ده لسه مش مضاف. المصطلح من درس «"
+                    + titleOf(t.optString("lesson")) + "»، وهيتضاف مع مراجعة الشيخ.";
+        }
+        TextView simple = Tj.text(this, def, 16, Tj.ink(this), Tj.ui(this));
         simple.setLineSpacing(0f, 1.7f);
         c.addView(simple);
         String formal = t.optString("formal_ar", "");
@@ -658,4 +668,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-        }
+}
