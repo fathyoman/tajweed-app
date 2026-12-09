@@ -60,6 +60,8 @@ shot 22f-tafsir-audio-only 8
 open .MainActivity --es onboard done
 open .LessonFlowActivity --es lesson m4l5 --ei step 0
 shot 23-lesson-listen 7
+open .LessonFlowActivity --es lesson m3l3 --ei step 0
+shot 23b-lesson-download 8
 open .LessonFlowActivity --es lesson m3l4 --ei step 1
 shot 24-lesson-understand 6
 open .LessonFlowActivity --es lesson m3l4 --ei step 1 --es term "الغنة"
@@ -78,6 +80,8 @@ open .ReaderActivity --ei surah 2 --es colorMode off
 shot 31-reader-plain 7
 open .PlayerActivity
 shot 06-player 6
+open .SourcesActivity
+shot 32-sources 6
 open .SettingsActivity
 shot 07-settings 5
 adb shell cmd uimode night yes
