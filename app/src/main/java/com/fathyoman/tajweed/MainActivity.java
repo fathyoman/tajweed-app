@@ -23,6 +23,7 @@ public class MainActivity extends BaseActivity {
 
     @Override protected View content() {
         Curriculum.load(this);
+        ExamPath.load(this);
         if (getIntent().hasExtra("onboard")) {
             Tj.prefs().edit().putString("onboard", getIntent().getStringExtra("onboard")).apply();
         }
@@ -68,26 +69,49 @@ public class MainActivity extends BaseActivity {
         h.setLineSpacing(0f, 1.35f);
         card.addView(h);
         card.addView(Tj.spacer(this, 12));
-        TextView p = Tj.text(this, "٨ مراحل و" + Curriculum.totalLessons() + " درسًا، من مخارج الحروف لحد الوقف والابتداء. كل درس ٥ خطوات قصيرة: اسمع، افهم، شوف في المصحف، جرّب، اختبر.",
+        TextView p = Tj.text(this, ReaderActivity.toArabic(Curriculum.stageCount()) + " مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من مخارج الحروف لحد الوقف والابتداء. كل درس ٥ خطوات قصيرة: اسمع، افهم، شوف في المصحف، جرّب، اختبر.",
                 13, Tj.alpha(Tj.onPrimary(this), 0.9f), Tj.ui(this));
         p.setLineSpacing(0f, 1.6f);
         card.addView(p);
         holder.addView(card);
 
         holder.addView(Tj.spacer(this, 20));
-        TextView start = Tj.text(this, "ابدأ من الصفر", 18, Tj.onPrimary(this), Tj.uiBold(this));
-        start.setGravity(Gravity.CENTER);
-        start.setBackground(Tj.round(this, Tj.primary(this), 16));
-        start.setMinimumHeight(Tj.dp(this, 56));
-        start.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { go("level"); }
-        });
-        holder.addView(start);
+        holder.addView(Tj.text(this, "هتذاكر إزاي؟", 15, Tj.ink(this), Tj.uiBold(this)));
+        holder.addView(Tj.spacer(this, 10));
+
+        LinearLayout exam = pathCard("مسار الامتحان",
+                "٦ موضوعات بس، بترتيب مذكرات الدكتور: " + ReaderActivity.toArabic(ExamPath.examLessonCount()) + " درسًا. ده اللي هيتسأل فيه.",
+                true, "exam");
+        holder.addView(exam);
+        holder.addView(Tj.spacer(this, 10));
+        LinearLayout full = pathCard("المنهج الكامل",
+                "١٠ مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من المخارج للوقف والابتداء، للفهم بعد الامتحان.",
+                false, "full");
+        holder.addView(full);
 
         holder.addView(Tj.spacer(this, 12));
         TextView note = Tj.text(this, "مفيش تسجيل ولا حساب. تقدّمك محفوظ على جهازك.", 12, Tj.inkSoft(this), Tj.ui(this));
         note.setGravity(Gravity.CENTER);
         holder.addView(note);
+    }
+
+    private LinearLayout pathCard(String title, String desc, boolean primary, final String path) {
+        LinearLayout card = Tj.col(this);
+        card.setBackground(primary ? Tj.round(this, Tj.primary(this), 18) : Tj.round(this, Tj.surface(this), 18));
+        card.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
+        card.setMinimumHeight(Tj.dp(this, 76));
+        card.addView(Tj.text(this, title, 18, primary ? Tj.onPrimary(this) : Tj.ink(this), Tj.uiBold(this)));
+        TextView d = Tj.text(this, desc, 12, primary ? Tj.alpha(Tj.onPrimary(this), 0.85f) : Tj.inkSoft(this), Tj.ui(this));
+        d.setLineSpacing(0f, 1.6f);
+        d.setPadding(0, Tj.dp(this, 6), 0, 0);
+        card.addView(d);
+        card.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Tj.prefs().edit().putString("path", path).apply();
+                go("level");
+            }
+        });
+        return card;
     }
 
     /* ---------- ٢) سؤال المستوى ---------- */
@@ -133,6 +157,10 @@ public class MainActivity extends BaseActivity {
 
     /* ---------- ٣) خريطة الرحلة ---------- */
     private void map() {
+        if ("exam".equals(Tj.prefs().getString("path", "exam"))) {
+            examMap();
+            return;
+        }
         int total = Curriculum.stageCount();
         String next = Curriculum.nextLesson();
         int stageOrder = next == null ? total : Curriculum.stageOrderOf(next);
@@ -199,6 +227,96 @@ public class MainActivity extends BaseActivity {
             holder.addView(Tj.spacer(this, 6));
             holder.addView(f);
         }
+    }
+
+
+    /* ---------- خريطة مسار الامتحان: ٦ محطات ---------- */
+    private void examMap() {
+        JSONArray t = ExamPath.topics();
+        int doneInExam = 0;
+        int totalInExam = 0;
+        for (int i = 0; i < t.length(); i++) {
+            JSONObject topic = t.optJSONObject(i);
+            JSONArray ls = topic == null ? null : topic.optJSONArray("lesson_ids");
+            if (ls == null) continue;
+            for (int j = 0; j < ls.length(); j++) {
+                totalInExam++;
+                if (Curriculum.isDone(ls.optString(j))) doneInExam++;
+            }
+        }
+
+        LinearLayout head = Tj.row(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout hc = Tj.col(this);
+        hc.addView(Tj.text(this, "الامتحان على ٦ موضوعات", 12, Tj.inkSoft(this), Tj.ui(this)));
+        hc.addView(Tj.text(this, "مسار الامتحان", 24, Tj.ink(this), Tj.display(this)));
+        head.addView(hc, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView done = Tj.text(this, MainActivity.format(doneInExam) + "/" + MainActivity.format(totalInExam),
+                12, Tj.primary(this), Tj.uiBold(this));
+        done.setBackground(Tj.pill(this, Tj.surfAlt(this)));
+        done.setPadding(Tj.dp(this, 10), Tj.dp(this, 6), Tj.dp(this, 10), Tj.dp(this, 6));
+        head.addView(done);
+        holder.addView(head);
+
+        holder.addView(Tj.spacer(this, 12));
+        TextView note = Tj.text(this, ExamPath.note(), 12, Tj.inkSoft(this), Tj.ui(this));
+        note.setLineSpacing(0f, 1.6f);
+        holder.addView(note);
+        holder.addView(Tj.spacer(this, 14));
+
+        for (int i = 0; i < t.length(); i++) {
+            final JSONObject topic = t.optJSONObject(i);
+            if (topic == null) continue;
+            LinearLayout card = Tj.col(this);
+            card.setBackground(Tj.round(this, Tj.surface(this), 20));
+            card.setPadding(Tj.dp(this, 14), Tj.dp(this, 12), Tj.dp(this, 14), Tj.dp(this, 12));
+
+            LinearLayout h = Tj.row(this);
+            h.setGravity(Gravity.CENTER_VERTICAL);
+            TextView num = Tj.text(this, ReaderActivity.toArabic(topic.optInt("order")), 13, Tj.onPrimary(this), Tj.uiBold(this));
+            num.setGravity(Gravity.CENTER);
+            num.setBackground(Tj.round(this, Tj.primary(this), 22));
+            h.addView(num, new LinearLayout.LayoutParams(Tj.dp(this, 40), Tj.dp(this, 40)));
+
+            JSONArray ls = topic.optJSONArray("lesson_ids");
+            int n = ls == null ? 0 : ls.length();
+            int d = 0;
+            if (ls != null) {
+                for (int j = 0; j < n; j++) if (Curriculum.isDone(ls.optString(j))) d++;
+            }
+            LinearLayout col = Tj.col(this);
+            TextView title = Tj.text(this, topic.optString("title"), 17, Tj.ink(this), Tj.uiBold(this));
+            title.setPadding(Tj.dp(this, 10), 0, 0, 0);
+            col.addView(title);
+            TextView sub = Tj.text(this, ReaderActivity.toArabic(n) + " دروس · خلصت " + ReaderActivity.toArabic(d),
+                    12, d >= n && n > 0 ? Tj.success(this) : Tj.inkSoft(this), Tj.ui(this));
+            sub.setPadding(Tj.dp(this, 10), Tj.dp(this, 2), 0, 0);
+            col.addView(sub);
+            h.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            card.addView(h);
+
+            if (ls != null) {
+                card.addView(Tj.spacer(this, 8));
+                for (int j = 0; j < ls.length(); j++) {
+                    JSONObject l = Curriculum.lesson(ls.optString(j));
+                    if (l != null) card.addView(lessonRow(l));
+                }
+            }
+            holder.addView(card);
+            holder.addView(Tj.spacer(this, 10));
+        }
+
+        holder.addView(Tj.spacer(this, 6));
+        TextView all = Tj.text(this, "المنهج الكامل (١٠ مراحل) موجود في تبويب «المصحف» ← أو من هنا", 12, Tj.primary(this), Tj.ui(this));
+        all.setGravity(Gravity.CENTER);
+        all.setPadding(0, Tj.dp(this, 10), 0, Tj.dp(this, 10));
+        all.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Tj.prefs().edit().putString("path", "full").apply();
+                render();
+            }
+        });
+        holder.addView(all);
     }
 
     private View stageCard(JSONObject st) {
@@ -280,6 +398,14 @@ public class MainActivity extends BaseActivity {
             tag.setPadding(Tj.dp(this, 8), 0, Tj.dp(this, 8), 0);
             row.addView(tag);
         }
+
+        String tagText = ExamPath.tagFor(id);
+        boolean inExam = ExamPath.has(id);
+        TextView tag = Tj.text(this, tagText, 10, inExam ? Tj.primary(this) : Tj.inkSoft(this), Tj.ui(this));
+        tag.setPadding(Tj.dp(this, 6), Tj.dp(this, 2), Tj.dp(this, 6), Tj.dp(this, 2));
+        tag.setBackground(Tj.pill(this, inExam ? Tj.alpha(Tj.primary(this), 0.12f) : Tj.surfAlt(this)));
+        row.addView(tag);
+        row.addView(Tj.spacer(this, 1));
 
         TextView mark = Tj.text(this, done ? "✓" : "○", 16,
                 done ? Tj.success(this) : Tj.inkSoft(this), Tj.uiBold(this));
