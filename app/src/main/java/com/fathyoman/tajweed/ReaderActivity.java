@@ -9,7 +9,7 @@ import android.os.Build;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
-import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -109,7 +109,7 @@ public class ReaderActivity extends BaseActivity {
                     if (st < 0 || len <= 0 || st + len > a.length()) continue;
                     String key = Content.colorKey(rule);
                     int col = Tj.hukm(this, key);
-                    sb.setSpan(new BackgroundColorSpan(Color.argb(64, Color.red(col), Color.green(col), Color.blue(col))),
+                    sb.setSpan(new ForegroundColorSpan(col),
                             base + st, base + st + len, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                     if (!legend.containsKey(key)) legend.put(key, col);
                 }
