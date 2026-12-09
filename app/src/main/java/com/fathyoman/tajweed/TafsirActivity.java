@@ -44,12 +44,6 @@ public class TafsirActivity extends BaseActivity {
     /* ---------- القائمة ---------- */
     private void list(LinearLayout root) {
         root.addView(Tj.spacer(this, 12));
-        root.addView(Tj.text(this, "التفسير — سورة النور", 24, Tj.ink(this), Tj.display(this)));
-        root.addView(Tj.spacer(this, 8));
-        TextView note = Tj.text(this, "العناوين والترتيب وأرقام الصفحات من مذكرات الدكتور. الشرح هيوصل من المذكرات، ومفيش شرح بنكتبه من عندنا.",
-                12, Tj.inkSoft(this), Tj.ui(this));
-        note.setLineSpacing(0f, 1.6f);
-        root.addView(note);
         root.addView(Tj.spacer(this, 16));
 
         JSONObject mad = Tafsir.madkhal();
@@ -62,7 +56,7 @@ public class TafsirActivity extends BaseActivity {
         }
 
         JSONArray lessons = Tafsir.lessons();
-        root.addView(sectionTitle("ثانيًا: سورة النور — " + ReaderActivity.toArabic(lessons.length()) + " دروس"));
+        root.addView(sectionTitle("ثانيًا: سورة النور — " + Tj.count(lessons.length(), "درس", "درسين", "دروس")));
         root.addView(Tj.spacer(this, 8));
         for (int i = 0; i < lessons.length(); i++) {
             JSONObject l = lessons.optJSONObject(i);
@@ -88,7 +82,6 @@ public class TafsirActivity extends BaseActivity {
         c.addView(t);
         TextView d = Tj.text(this, "المذكرات بتخلص عند الآية ٣٤. الآيات اللي بعدها متاحة للتلاوة بس، من غير شرح، ومكتوب عليها كده صريح.",
                 12, Tj.inkSoft(this), Tj.ui(this));
-        d.setLineSpacing(0f, 1.6f);
         d.setPadding(0, Tj.dp(this, 4), 0, 0);
         c.addView(d);
         c.setOnClickListener(new View.OnClickListener() {
@@ -117,7 +110,6 @@ public class TafsirActivity extends BaseActivity {
         LinearLayout col = Tj.col(this);
         TextView t = Tj.text(this, title, 15, Tj.ink(this), Tj.uiBold(this));
         t.setPadding(0, 0, Tj.dp(this, 10), 0);
-        t.setLineSpacing(0f, 1.4f);
         col.addView(t);
         if (sub != null && sub.length() > 0) {
             TextView s = Tj.text(this, sub, 11, Tj.inkSoft(this), Tj.ui(this));
@@ -152,7 +144,6 @@ public class TafsirActivity extends BaseActivity {
         c.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
         TextView p = Tj.text(this, "الشرح التفصيلي للمدخل هيوصل من مذكرات الدكتور: معنى التفسير والتأويل والفرق بينهما، نشأة علم التفسير، الحاجة إليه وفائدته وحكم دراسته وشرفه، وشروط المفسر.",
                 13, Tj.inkSoft(this), Tj.ui(this));
-        p.setLineSpacing(0f, 1.8f);
         c.addView(p);
         root.addView(c);
         root.addView(Tj.spacer(this, 18));
@@ -189,8 +180,7 @@ public class TafsirActivity extends BaseActivity {
         LinearLayout note = Tj.col(this);
         note.setBackground(Tj.card(this));
         note.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
-        TextView np = Tj.text(this, "شرح الموضوع من مذكرات الدكتور هيوصل، ومش بنكتب شرح من عندنا.", 13, Tj.inkSoft(this), Tj.ui(this));
-        np.setLineSpacing(0f, 1.8f);
+        TextView np = Tj.text(this, "شرح الموضوع من مذكرات الدكتور هيتضاف هنا.", 14, Tj.inkSoft(this), Tj.ui(this));
         note.addView(np);
         root.addView(note);
         root.addView(Tj.spacer(this, 18));
@@ -224,7 +214,6 @@ public class TafsirActivity extends BaseActivity {
         c.setPadding(Tj.dp(this, 14), Tj.dp(this, 12), Tj.dp(this, 14), Tj.dp(this, 12));
 
         TextView line = Tj.text(this, "تلاوة: " + Tafsir.label(r), 12, Tj.ink(this), Tj.uiBold(this));
-        line.setLineSpacing(0f, 1.5f);
         c.addView(line);
 
         TextView change = Tj.text(this, "غيّر القارئ", 12, Tj.primary(this), Tj.ui(this));
@@ -275,7 +264,6 @@ public class TafsirActivity extends BaseActivity {
         q.setTextColor(Tj.ink(this));
         q.setTypeface(Tj.quran(this));
         q.setTextDirection(View.TEXT_DIRECTION_RTL);
-        q.setLineSpacing(0f, 1.9f);
         c.addView(q);
 
         LinearLayout row = Tj.row(this);
