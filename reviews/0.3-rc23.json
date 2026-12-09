@@ -1,0 +1,9 @@
+{
+  "version": "0.3-rc23",
+  "versionCode": 19,
+  "apk_sha256": "7e7f461c9a762d71fc78cceb8b85cc51134d8ff765aa00e1e2a103ccc7f2d302",
+  "size": 1604073,
+  "reviewed_by": "build workflow run 48407623054",
+  "full_version_ok": false,
+  "apk_url": "https://github.com/fathyoman/tajweed-app/releases/download/review-0.3-rc23/tajweed-0.3-rc23.apk"
+}
