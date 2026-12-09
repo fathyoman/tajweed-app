@@ -23,11 +23,16 @@ open() {
   adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
   for try in 1 2 3; do
     out=$(adb shell am start -W -n "$P/$1" ${2:-} 2>&1 || true)
-    case "$out" in *"Status: ok"*) return 0 ;; esac
+    case "$out" in *"Status: ok"*) break ;; esac
     echo "retry $try for $1: $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-120)"
     sleep 3
   done
-  echo "warn: could not open $1"
+  sleep 3
+  resumed=$(adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E "mResumedActivity|topResumedActivity" || true)
+  case "$resumed" in
+    *"$P/$1"*) echo "on screen: $1" ;;
+    *) echo "NOT ON SCREEN: $1 -> $resumed"; echo "fail:$1" >> "$S/noton.txt" ;;
+  esac
 }
 
 adb shell settings put global window_animation_scale 0
@@ -62,6 +67,7 @@ grep -E "com\\.fathyoman\\.tajweed" "$S/logcat.txt" | tail -30 || true
 
 echo "== shot fingerprints"
 sha256sum "$S"/*.png
+if [ -f "$S/noton.txt" ]; then echo "FAIL: these screens never reached the foreground:"; cat "$S/noton.txt"; exit 1; fi
 dups=$(sha256sum "$S"/*.png | awk '{print $1}' | sort | uniq -d | wc -l)
 if [ "$dups" != "0" ]; then
   echo "FAIL: $dups pair(s) of screenshots are identical — a screen did not open"
