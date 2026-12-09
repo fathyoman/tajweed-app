@@ -47,6 +47,7 @@ public class PlayerActivity extends BaseActivity {
 
     private void renderChips() {
         LinearLayout row = Tj.row(this);
+        final TextView[] selHolder = new TextView[1];
         row.setPadding(Tj.dp(this, 12), 0, Tj.dp(this, 12), 0);
         JSONArray rs = Content.reciters();
         for (int i = 0; i < rs.length(); i++) {
@@ -65,6 +66,7 @@ public class PlayerActivity extends BaseActivity {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.leftMargin = Tj.dp(this, 4);
             lp.rightMargin = Tj.dp(this, 4);
+            if (on) selHolder[0] = chip;
             chip.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     reciter = r.optString("id");
@@ -76,6 +78,13 @@ public class PlayerActivity extends BaseActivity {
         }
         chipsHolder.removeAllViews();
         chipsHolder.addView(row);
+        chipsHolder.post(new Runnable() {
+            @Override public void run() {
+                if (selHolder[0] == null) return;
+                int x = selHolder[0].getLeft() - Tj.dp(PlayerActivity.this, 12);
+                chipsHolder.scrollTo(Math.max(0, x), 0);
+            }
+        });
 
         JSONObject rec = Content.reciter(reciter);
         if (rec != null) {
