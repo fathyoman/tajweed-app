@@ -27,6 +27,9 @@ public class MainActivity extends BaseActivity {
         if (getIntent().hasExtra("onboard")) {
             Tj.prefs().edit().putString("onboard", getIntent().getStringExtra("onboard")).apply();
         }
+        if (getIntent().hasExtra("path")) {
+            Tj.prefs().edit().putString("path", getIntent().getStringExtra("path")).apply();
+        }
         holder = Tj.col(this);
         return scroll(holder);
     }
