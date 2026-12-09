@@ -224,8 +224,8 @@ public class LessonFlowActivity extends BaseActivity {
         JSONObject audioInfo = Curriculum.audioFor(lessonId);
         JSONArray audioEx = audioInfo == null ? null : audioInfo.optJSONArray("examples");
         String audioLine = audioEx != null && audioEx.length() > 0
-                ? "الصوت: " + Tj.count(audioEx.length(), "مثال", "مثالين", "أمثلة") + " متاح في خطوة «اسمع»."
-                : "مفيش تسجيل صوتي للدرس ده لحد الآن.";
+                ? "الصوت: " + Tj.count(audioEx.length(), "مثال", "مثالين", "أمثلة") + " في خطوة اسمع"
+                : "مفيش تسجيل للدرس ده لحد الآن.";
         TextView al = Tj.text(this, audioLine, 12, Tj.inkSoft(this), Tj.ui(this));
         al.setGravity(Gravity.CENTER);
         al.setPadding(0, Tj.dp(this, 14), 0, 0);
