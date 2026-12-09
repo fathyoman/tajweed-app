@@ -18,7 +18,11 @@ public class MainActivity extends BaseActivity {
 
     private LinearLayout holder;
 
-    @Override protected String title() { return "رحلتك"; }
+    @Override protected String title() {
+        android.content.SharedPreferences p = Tj.prefs();
+        String path = p == null ? "exam" : p.getString("path", "exam");
+        return "exam".equals(path) ? "مسار الامتحان" : "رحلتك";
+    }
     @Override protected int tab() { return 0; }
 
     @Override protected View content() {
@@ -297,8 +301,13 @@ public class MainActivity extends BaseActivity {
         bar.setBackground(Tj.round(this, Tj.surfAlt(this), 999));
         View fill = new View(this);
         fill.setBackground(Tj.round(this, Tj.primary(this), 999));
-        bar.addView(fill, new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(pct, 2) / 100f));
-        bar.addView(new View(this), new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(100 - pct, 2) / 100f));
+        if (pct > 0) {
+            bar.addView(fill, new LinearLayout.LayoutParams(0, Tj.dp(this, 8), pct / 100f));
+            bar.addView(new View(this), new LinearLayout.LayoutParams(0, Tj.dp(this, 8), (100 - pct) / 100f));
+        } else {
+            bar.addView(new View(this), new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Tj.dp(this, 8)));
+        }
         sum.addView(bar);
         holder.addView(sum);
         holder.addView(Tj.spacer(this, 16));
@@ -384,17 +393,15 @@ public class MainActivity extends BaseActivity {
         lp.topMargin = Tj.dp(this, 8);
         c.setLayoutParams(lp);
 
+        LinearLayout trow = Tj.row(this);
+        trow.setGravity(Gravity.CENTER_VERTICAL);
         TextView t = Tj.text(this, x.optString("title"), 15, Tj.ink(this), Tj.ui(this));
-        c.addView(t);
-
-        TextView badge = Tj.text(this, "زيادة من المذكرات — مش في موضوعات المقرر", 10, Tj.inkSoft(this), Tj.ui(this));
+        trow.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView badge = Tj.text(this, "زيادة", 11, Tj.inkSoft(this), Tj.ui(this));
         badge.setBackground(Tj.pill(this, Tj.alpha(Tj.inkSoft(this), 0.10f)));
-        badge.setPadding(Tj.dp(this, 8), Tj.dp(this, 3), Tj.dp(this, 8), Tj.dp(this, 3));
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.gravity = Gravity.END;
-        blp.topMargin = Tj.dp(this, 4);
-        c.addView(badge, blp);
+        badge.setPadding(Tj.dp(this, 8), Tj.dp(this, 2), Tj.dp(this, 8), Tj.dp(this, 2));
+        trow.addView(badge);
+        c.addView(trow);
         String pages = Tj.isoRange(x.optString("pages_ar"));
         if (pages.length() > 0) {
             TextView p = Tj.text(this, pages, 11, Tj.inkSoft(this), Tj.ui(this));
