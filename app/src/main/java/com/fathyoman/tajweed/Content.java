@@ -18,6 +18,7 @@ import java.util.zip.GZIPInputStream;
 public class Content {
 
     private static Context app;
+    private static JSONObject positionsCache;
     private static JSONObject audioUrlsCache;
     private static JSONObject chapters, rules, credits, meta, audioIndex, makharij, lamJalalah;
     private static final Map<String, JSONObject> ruleById = new LinkedHashMap<>();
@@ -128,6 +129,30 @@ public class Content {
         } catch (NumberFormatException e) {
             return "";
         }
+    }
+
+    /** Positions index for one ayah: [[rule, word, letter, charStart, charLen], ...].
+     *  charStart/charLen are offsets into the ayah text after the basmala, exactly as delivered. */
+    public static JSONArray positions(int surah, int ayah) {
+        if (positionsCache == null) {
+            try {
+                InputStream in = new GZIPInputStream(app.getAssets().open("content/positions.json.gz"), 65536);
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                byte[] buf = new byte[65536];
+                int n;
+                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                in.close();
+                positionsCache = new JSONObject(new String(bo.toByteArray(), "UTF-8"));
+            } catch (Exception e) {
+                positionsCache = new JSONObject();
+            }
+        }
+        return positionsCache.optJSONArray(surah + ":" + ayah);
+    }
+
+    public static int positionsTotal() {
+        positions(1, 1);
+        return positionsCache.length();
     }
 
     /* ---------- rules / chapters ---------- */
