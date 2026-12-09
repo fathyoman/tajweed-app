@@ -44,6 +44,16 @@ if [ ! -f "$A/content/positions.json.gz" ]; then
   [ "$got" = "$POS_SHA" ] || { echo "SHA MISMATCH positions.json.gz: got $got want $POS_SHA"; exit 1; }
   echo "built positions.json.gz ($(stat -c%s "$A/content/positions.json.gz") bytes, sha ok)"
 fi
+# Lessons audio map (Quran Foundation links + reciter attribution) is carried the
+# same way: base64 chunk(s) in assetsrc/, rebuilt here. No audio bytes, only URLs.
+AUDIO_SHA=e9ea57e2bc05dc419f50683521bba45348270d5d844da08ad797dc20be251327
+if [ ! -f "$A/content/lessons_audio.json" ]; then
+  cat assetsrc/audio.b64.part* | base64 -d | gunzip > "$A/content/lessons_audio.json"
+  got=$(sha256sum "$A/content/lessons_audio.json" | cut -d' ' -f1)
+  [ "$got" = "$AUDIO_SHA" ] || { echo "SHA MISMATCH lessons_audio.json: got $got want $AUDIO_SHA"; exit 1; }
+  echo "built lessons_audio.json ($(stat -c%s "$A/content/lessons_audio.json") bytes, sha ok)"
+fi
+
 python3 - "$A/content/positions.json.gz" <<'PY2'
 import gzip, json, sys
 d = json.load(gzip.open(sys.argv[1], 'rt'))
