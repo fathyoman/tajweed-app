@@ -109,6 +109,14 @@ public class LessonFlowActivity extends BaseActivity {
         bottomBar = Tj.col(this);
         bottomBar.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 10));
         bottomBar.setBackground(Tj.round(this, Tj.paper(this), 0));
+        bottomBar.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets insets) {
+                int nav = insets.getSystemWindowInsetBottom();
+                v.setPadding(Tj.dp(LessonFlowActivity.this, 16), Tj.dp(LessonFlowActivity.this, 8),
+                        Tj.dp(LessonFlowActivity.this, 16), Tj.dp(LessonFlowActivity.this, 10) + nav);
+                return insets;
+            }
+        });
         page.addView(bottomBar);
 
         if (getIntent().hasExtra("step")) step = Math.max(0, Math.min(4, getIntent().getIntExtra("step", 0)));
@@ -153,10 +161,6 @@ public class LessonFlowActivity extends BaseActivity {
         if (step < STEP_NAMES.length - 1) {
             View gap = new View(this);
             body.addView(gap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-            TextView nextHint = Tj.text(this, "الخطوة الجاية: " + STEP_NAMES[step + 1], 12, Tj.inkSoft(this), Tj.ui(this));
-            nextHint.setGravity(Gravity.CENTER);
-            nextHint.setPadding(0, Tj.dp(this, 18), 0, 0);
-            body.addView(nextHint);
         }
     }
 
@@ -170,6 +174,10 @@ public class LessonFlowActivity extends BaseActivity {
                     on ? Tj.uiBold(this) : Tj.ui(this));
             nm.setGravity(Gravity.CENTER);
             nm.setSingleLine(true);
+            nm.setMaxLines(1);
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                nm.setAutoSizeTextTypeUniformWithConfiguration(8, 10, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            }
             cell.addView(nm);
             View seg = new View(this);
             seg.setBackground(Tj.round(this, on ? Tj.primary(this) : Tj.surfAlt(this), 6));
@@ -559,10 +567,19 @@ public class LessonFlowActivity extends BaseActivity {
         String audioLine = audioEx != null && audioEx.length() > 0
                 ? "الصوت: " + Tj.count(audioEx.length(), "مثال", "مثالين", "أمثلة") + " في خطوة اسمع"
                 : "مفيش تسجيل للدرس ده لحد الآن.";
-        TextView al = Tj.text(this, audioLine, 12, Tj.inkSoft(this), Tj.ui(this));
-        al.setGravity(Gravity.CENTER);
-        al.setPadding(0, Tj.dp(this, 14), 0, 0);
-        body.addView(al);
+        LinearLayout arow = Tj.row(this);
+        arow.setGravity(Gravity.CENTER);
+        arow.setPadding(0, Tj.dp(this, 12), 0, 0);
+        TextView info = Tj.text(this, "i", 9, Tj.inkSoft(this), Tj.uiBold(this));
+        info.setGravity(Gravity.CENTER);
+        info.setBackground(Tj.round(this, Tj.alpha(Tj.inkSoft(this), 0.12f), 20));
+        arow.addView(info, new LinearLayout.LayoutParams(Tj.dp(this, 14), Tj.dp(this, 14)));
+        TextView al = Tj.text(this, audioLine, 11, Tj.alpha(Tj.inkSoft(this), 0.9f), Tj.ui(this));
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        alp.leftMargin = Tj.dp(this, 6);
+        arow.addView(al, alp);
+        body.addView(arow);
 
 
         JSONArray terms = lesson == null ? null : lesson.optJSONArray("terms");
