@@ -1,0 +1,230 @@
+{
+ "meta": {
+  "title": "القراء المرشحون للباقة الأساسية والتعليمية",
+  "criteria": [
+   "وضوح المخارج وضبطها",
+   "ثبات مقدار الغنن والمدود",
+   "إيقاع متمهل يصلح للتعليم",
+   "جودة التسجيل ونظافته",
+   "اتساق الأداء على طول المصحف",
+   "توفر نسخة معلم أو نسخة آية بآية",
+   "وضوح حالة الحقوق"
+  ],
+  "not_a_criterion": "الشهرة أو جمال الصوت",
+  "measured_at": "2026-12-09",
+  "note": "كل رقم حجم أو مدة هنا مقيس بـ ffprobe أو من فهرسة الدليل سطراً سطراً، لا منقول من موقع."
+ },
+ "basic_package": {
+  "pick": [
+   "husary_murattal",
+   "minshawy_murattal",
+   "hudhaify_murattal"
+  ],
+  "reasoning": "ثلاثة أصوات متمايزة تعليمياً: الحصري مرجع الضبط، المنشاوي أوضح في السمع، الحذيفي أنقى تسجيلاً وأصغر حجماً. كلهم مرتل لا مجود، لأن التطريب يغطي الحكم.",
+  "total_size": {
+   "husary_64k": "1172.7 MB",
+   "minshawy_128k": "1588.5 MB",
+   "hudhaify_64k": "815.1 MB"
+  }
+ },
+ "teaching_package": {
+  "pick": [
+   "husary_muallim",
+   "suwaid_muallim",
+   "minshawy_teacher"
+  ],
+  "reasoning": "ثلاثة مصاحف معلمة: الحصري والمنشاوي للمخارج والترديد، وسويد لأنه مرجع الكتاب المعتمد في التطبيق.",
+  "total_size": {
+   "husary_muallim": "2625.4 MB",
+   "suwaid_teaching": "2185 MB",
+   "minshawy_teacher": "2999.3 MB"
+  }
+ },
+ "reciters": [
+  {
+   "id": "husary_murattal",
+   "name": "محمود خليل الحصري",
+   "edition": "مرتل (حفص)",
+   "role": "basic",
+   "why": [
+    "أدق مرجع صوتي تعليمي في القرن العشرين: كان مقرئاً بمعهد القراءات ومشرفاً على تسجيلات الإذاعة المصرية",
+    "الأداء مجرّد من الزخرفة اللحنية تقريباً، فالحكم يُسمع وحده ولا يغطيه التطريب",
+    "المخارج مضبوطة ومحسوبة، ومقدار الغنن والمدود منتظم في كل المصحف، وهذا أهم من جمال الصوت في التعليم",
+    "قياس الإيقاع: سورة البقرة 3 س 19 د (ffprobe على ملف mp3quran) — أبطأ من المرتل المعتاد بنحو الضعف، وهو ما يصلح للتعليم"
+   ],
+   "audio": {
+    "everyayah": [
+     "Husary_64kbps",
+     "Husary_128kbps"
+    ],
+    "mp3quran": [
+     "husary_r1"
+    ]
+   },
+   "license": {
+    "holder": "EveryAyah.com",
+    "license": "CC BY-NC 2.5 Canada (snapshot 2015)",
+    "quote": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+    "verified_where": "منقول حرفياً في https://www.quranor.com/sources/ (آخر تحقق 22 نوفمبر 2026)",
+    "status": "غير محقق على موقع everyayah نفسه: صفحات everyayah.com التي فتحتها لا تعرض نص الترخيص، فالنقل بواسطة طرف ثالث",
+    "implication": "الاستخدام غير التجاري مسموح مع نسبة العمل؛ التطبيق المدفوع أو الذي فيه إعلانات يحتاج إذناً كتابياً"
+   },
+   "risk": "التسجيل من إنتاج إذاعة القرآن الكريم المصرية (ت 1980). حقوق التسجيل الأصلي قد تكون لجهة أخرى غير الموقع الناشر، ويجب التحقق قبل التطبيق التجاري."
+  },
+  {
+   "id": "minshawy_murattal",
+   "name": "محمد صديق المنشاوي",
+   "edition": "مرتل (حفص)",
+   "role": "basic",
+   "why": [
+    "أوضح الحروف في السمع: إظهار وإخفاء واضحان بلا مبالغة، ويُستخدم في كثير من برامج تحفيظ الأطفال لهذا السبب",
+    "إيقاع أبطأ من المتوسط مع جودة تسجيل أنظف من تسجيلات الإذاعة القديمة",
+    "صوت واحد ثابت الأداء، لا يتغير مستواه بين الأجزاء، وهذا مهم للاتساق التعليمي"
+   ],
+   "audio": {
+    "everyayah": [
+     "Minshawy_Murattal_128kbps"
+    ]
+   },
+   "license": {
+    "holder": "EveryAyah.com",
+    "license": "CC BY-NC 2.5 Canada (snapshot 2015)",
+    "quote": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+    "verified_where": "منقول حرفياً في https://www.quranor.com/sources/ (آخر تحقق 22 نوفمبر 2026)",
+    "status": "غير محقق على موقع everyayah نفسه: صفحات everyayah.com التي فتحتها لا تعرض نص الترخيص، فالنقل بواسطة طرف ثالث",
+    "implication": "الاستخدام غير التجاري مسموح مع نسبة العمل؛ التطبيق المدفوع أو الذي فيه إعلانات يحتاج إذناً كتابياً"
+   },
+   "risk": "التسجيلات مملوكة أصلاً لجهات إنتاج (تسجيل 1387هـ/1967م في بعض النسخ)؛ النسبة للموقع الناشر لا تكفي وحدها كسند حقوقي."
+  },
+  {
+   "id": "hudhaify_murattal",
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "edition": "مرتل (حفص)",
+   "role": "basic",
+   "why": [
+    "أوضح تسجيل حديث من الثلاثة: نظافة صوت عالية تنفع للاستماع بالسماعات وتحليل المخارج",
+    "ترتيل متمهل منضبط، والغنة والمدود متساوية المقدار",
+    "أصغر باقة أساسية: 815 ميجابايت عند 64 كيلوبت، أي ثلث حجم الحصري تقريباً"
+   ],
+   "audio": {
+    "everyayah": [
+     "Hudhaify_64kbps"
+    ]
+   },
+   "license": {
+    "holder": "EveryAyah.com",
+    "license": "CC BY-NC 2.5 Canada (snapshot 2015)",
+    "quote": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+    "verified_where": "منقول حرفياً في https://www.quranor.com/sources/ (آخر تحقق 22 نوفمبر 2026)",
+    "status": "غير محقق على موقع everyayah نفسه: صفحات everyayah.com التي فتحتها لا تعرض نص الترخيص، فالنقل بواسطة طرف ثالث",
+    "implication": "الاستخدام غير التجاري مسموح مع نسبة العمل؛ التطبيق المدفوع أو الذي فيه إعلانات يحتاج إذناً كتابياً"
+   },
+   "risk": "تسجيل حديث نسبياً؛ حقوقه على الأرجح لجهة الإنتاج (المسجد النبوي/جهة النشر) وليست للقارئ نفسه. يحتاج إذناً."
+  },
+  {
+   "id": "husary_muallim",
+   "name": "محمود خليل الحصري — المصحف المعلم",
+   "edition": "معلم (يقرأ ثم يعيد للطالب)",
+   "role": "teaching",
+   "why": [
+    "الشكل الأمثل للتعليم: يقرأ الشيخ الآية ثم يعيدها بصوت منخفض ليقرأ الطالب خلفه",
+    "يعلّم بالترتيب نفسه الذي يعلّمه الفهرس: آية آية، لا مقطعاً طويلاً",
+    "بصمة الملف مطابقة لبصمة الناشر المنشورة (md5) — تحقق سلامة كامل للعينة"
+   ],
+   "audio": {
+    "everyayah": [
+     "Husary_Muallim_128kbps"
+    ]
+   },
+   "license": {
+    "holder": "EveryAyah.com",
+    "license": "CC BY-NC 2.5 Canada (snapshot 2015)",
+    "quote": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+    "verified_where": "منقول حرفياً في https://www.quranor.com/sources/ (آخر تحقق 22 نوفمبر 2026)",
+    "status": "غير محقق على موقع everyayah نفسه: صفحات everyayah.com التي فتحتها لا تعرض نص الترخيص، فالنقل بواسطة طرف ثالث",
+    "implication": "الاستخدام غير التجاري مسموح مع نسبة العمل؛ التطبيق المدفوع أو الذي فيه إعلانات يحتاج إذناً كتابياً"
+   },
+   "risk": "نفس ملاحظة حقوق التسجيل الأصلي."
+  },
+  {
+   "id": "minshawy_teacher",
+   "name": "محمد صديق المنشاوي — المصحف المعلم",
+   "edition": "معلم",
+   "role": "teaching",
+   "why": [
+    "أداء معلم واضح جداً، والفواصل بين القراءة والإعادة مناسبة للتقليد",
+    "بصمة العينة مطابقة لبصمة الناشر (md5)"
+   ],
+   "audio": {
+    "everyayah": [
+     "Minshawy_Teacher_128kbps"
+    ]
+   },
+   "license": {
+    "holder": "EveryAyah.com",
+    "license": "CC BY-NC 2.5 Canada (snapshot 2015)",
+    "quote": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+    "verified_where": "منقول حرفياً في https://www.quranor.com/sources/ (آخر تحقق 22 نوفمبر 2026)",
+    "status": "غير محقق على موقع everyayah نفسه: صفحات everyayah.com التي فتحتها لا تعرض نص الترخيص، فالنقل بواسطة طرف ثالث",
+    "implication": "الاستخدام غير التجاري مسموح مع نسبة العمل؛ التطبيق المدفوع أو الذي فيه إعلانات يحتاج إذناً كتابياً"
+   },
+   "risk": "نفس ملاحظة حقوق التسجيل الأصلي."
+  },
+  {
+   "id": "suwaid_muallim",
+   "name": "أيمن رشدي سويد — المصحف المعلم",
+   "edition": "معلم (حفص)",
+   "role": "teaching",
+   "why": [
+    "صاحب كتاب «التجويد المصور» الذي ستبنى عليه نصوص التطبيق؛ صوته هو مرجع الكتاب نفسه، فلا يحدث تعارض بين النص والصوت",
+    "الأداء تعليمي صريح: تمهّل واضح في المخارج، وتكرار منظّم",
+    "متاح على mp3quran ببيان حقوق صريح من الموقع نفسه"
+   ],
+   "audio": {
+    "everyayah": [
+     "Ayman_Sowaid_64kbps"
+    ],
+    "mp3quran": [
+     "suwaid_teaching"
+    ]
+   },
+   "license": {
+    "holder": "mp3quran.net",
+    "license": "بيان حقوق موقع mp3quran.net",
+    "quote": "All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+    "verified_where": "https://www.mp3quran.net/privacy-en.html — قرأته مباشرة من الموقع",
+    "status": "متحقق من صفحة الموقع نفسها",
+    "implication": "بيان الموقع لا يحل محل حق القارئ أو حق الجهة المنتجة للتسجيل؛ يُنصح بإذن مكتوب قبل التطبيق التجاري"
+   },
+   "risk": "التسجيل حديث ومنشور على mp3quran؛ بيان الموقع يسمح بالنسخ، لكن نسبة التسجيل للشيخ/المنتج تستحق إذناً مباشراً، وهو أسهل من غيره لأن الجهة حيّة ومعروفة."
+  }
+ ],
+ "licenses": {
+  "everyayah": {
+   "holder": "EveryAyah.com",
+   "license": "CC BY-NC 2.5 Canada (snapshot 2015)",
+   "quote": "This work is licensed under a Creative Commons Attribution-Noncommercial 2.5 Canada License. Feel free to link directly to our site (www.everyayah.com) or mirror the files on your own server if you like.",
+   "verified_where": "منقول حرفياً في https://www.quranor.com/sources/ (آخر تحقق 22 نوفمبر 2026)",
+   "status": "غير محقق على موقع everyayah نفسه: صفحات everyayah.com التي فتحتها لا تعرض نص الترخيص، فالنقل بواسطة طرف ثالث",
+   "implication": "الاستخدام غير التجاري مسموح مع نسبة العمل؛ التطبيق المدفوع أو الذي فيه إعلانات يحتاج إذناً كتابياً"
+  },
+  "mp3quran": {
+   "holder": "mp3quran.net",
+   "license": "بيان حقوق موقع mp3quran.net",
+   "quote": "All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "verified_where": "https://www.mp3quran.net/privacy-en.html — قرأته مباشرة من الموقع",
+   "status": "متحقق من صفحة الموقع نفسها",
+   "implication": "بيان الموقع لا يحل محل حق القارئ أو حق الجهة المنتجة للتسجيل؛ يُنصح بإذن مكتوب قبل التطبيق التجاري"
+  }
+ },
+ "size_math": {
+  "method": "الحجم = مدة التسجيل × البِتْرة. المدة مأخوذة من الحجم المقيس ÷ البِتْرة المقيسة.",
+  "husary_duration_hours": 41.6,
+  "reencode_estimates_MB": {
+   "opus_32k": 585.0,
+   "opus_24k": 439.0,
+   "opus_16k": 292.0
+  },
+  "note": "تقديرات حسابية لا قياسات: تحويل الترميز يغيّر الحجم بنسبة البِتْرة، والتقدير يفترض مدة ثابتة."
+ }
+}
