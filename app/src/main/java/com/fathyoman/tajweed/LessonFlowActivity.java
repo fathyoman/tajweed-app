@@ -451,7 +451,7 @@ public class LessonFlowActivity extends BaseActivity {
             TextView h = Tj.text(this, "نص الكتاب", 12, Tj.primary(this), Tj.uiBold(this));
             h.setPadding(0, Tj.dp(this, wrote ? 14 : 0), 0, 0);
             c.addView(h);
-            TextView d = Tj.text(this, book, 14, Tj.inkSoft(this), Tj.quran(this));
+            TextView d = Tj.text(this, book, 14, Tj.inkSoft(this), Tj.ui(this));
             d.setLineSpacing(0f, 1.8f);
             d.setPadding(0, Tj.dp(this, 6), 0, 0);
             c.addView(d);
