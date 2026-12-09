@@ -229,6 +229,12 @@ public class Tj {
         return "\u2066" + v + "\u2069";
     }
 
+    /** زي count بس بصيغة «59 درسًا» للجمع الكثير. */
+    public static String countAcc(int n, String singular, String dual, String plural) {
+        if (n >= 11) return n + " " + singular + "\u064b\u0627";
+        return count(n, singular, dual, plural);
+    }
+
     public static String count(int n, String singular, String dual, String plural) {
         if (n == 1) return singular + " واحد";
         if (n == 2) return dual;
