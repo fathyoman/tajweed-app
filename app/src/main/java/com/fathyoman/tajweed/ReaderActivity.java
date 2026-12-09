@@ -39,7 +39,7 @@ public class ReaderActivity extends BaseActivity {
     private TextView colorBtn;
 
     @Override protected String title() { return "المصحف"; }
-    @Override protected int tab() { return 2; }
+    @Override protected int tab() { return 1; }
 
     private String mode() {
         String m = Tj.prefs().getString(PREF_COLOR, OFF);
