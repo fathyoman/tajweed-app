@@ -19,6 +19,7 @@ public final class Curriculum {
     private static JSONObject map;
     private static JSONObject gl;
     private static JSONObject au;
+    private static JSONObject auNew;
     private static JSONObject rv;
     private static boolean loaded;
 
@@ -30,6 +31,7 @@ public final class Curriculum {
         map = read(c, "content/lesson_rules.json");
         gl = read(c, "content/glossary.json");
         au = readQuiet(c, "content/lesson_audio.json");
+        auNew = readQuiet(c, "content/lessons_audio.json");
         rv = readQuiet(c, "content/index_review.json");
         loaded = true;
     }
@@ -199,7 +201,8 @@ public final class Curriculum {
     }
 
     public static JSONArray reciterList() {
-        JSONArray a = au == null ? null : au.optJSONArray("reciters");
+        JSONObject src = auNew != null ? auNew : au;
+        JSONArray a = src == null ? null : src.optJSONArray("reciters");
         return a == null ? new JSONArray() : a;
     }
 
