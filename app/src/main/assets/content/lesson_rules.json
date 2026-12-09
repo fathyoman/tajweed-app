@@ -1,5 +1,5 @@
 {
- "note": "ربط الدروس بمعرّفات أحكام الفهرس (positions.json). الدرس المفاهيمي مالوش أحكام.",
+ "note": "ربط الدروس بمعرّفات أحكام الفهرس (positions.json) كما وردت في ملف المنهج. الدرس المفاهيمي مالوش أحكام.",
  "lessonRules": {
   "m1l1": [],
   "m1l2": [],
@@ -14,41 +14,24 @@
   "m3l1": [],
   "m3l2": [],
   "m3l3": [
-   "qalqalah_sughra",
-   "qalqalah_kubra"
+   "qalqalah_kubra",
+   "qalqalah_sughra"
   ],
   "m3l4": [
    "ghunna_mushaddadah"
   ],
   "m3l5": [],
-  "m4l1": [
-   "tafkhim_istila"
-  ],
+  "m4l1": [],
   "m4l2": [
    "tafkhim_istila"
   ],
   "m4l3": [],
-  "m4l4": [
-   "madd_tabeei"
-  ],
+  "m4l4": [],
   "m4l5": [
    "lam_jalalah_tafkhim",
    "lam_jalalah_tarqeeq"
   ],
-  "m4l6": [
-   "ra_tafkhim",
-   "ra_tarqeeq"
-  ],
-  "m4l7": [
-   "tafkhim_istila"
-  ],
-  "m5l1": [
-   "noon_izhar",
-   "noon_idgham_ghunna",
-   "noon_idgham_bila_ghunna",
-   "noon_iqlab",
-   "noon_ikhfa"
-  ],
+  "m5l1": [],
   "m5l2": [
    "noon_izhar"
   ],
@@ -65,19 +48,16 @@
    "noon_ikhfa"
   ],
   "m5l7": [
-   "meem_ikhfa",
    "meem_idgham",
-   "meem_izhar",
-   "ghunna_mushaddadah"
+   "meem_ikhfa",
+   "meem_izhar"
   ],
   "m6l1": [
    "lam_qamariyya",
    "lam_shamsiyya"
   ],
-  "m6l2": [],
   "m6l3": [],
   "m6l4": [],
-  "m6l5": [],
   "m7l1": [],
   "m7l2": [
    "madd_tabeei"
@@ -91,49 +71,49 @@
   "m7l5": [
    "madd_arid_lilsukun"
   ],
+  "m7l7": [
+   "madd_lazim_harfi",
+   "madd_lazim_kalimi"
+  ],
+  "m8l0": [
+   "waqf_jawaz",
+   "waqf_la",
+   "waqf_lazim",
+   "waqf_muanaqa",
+   "waqf_waqf_awla",
+   "waqf_wasl_awla"
+  ],
+  "m8l1": [],
+  "m8l7": [],
+  "m8l5": [],
+  "m9l1": [],
+  "m9l2": [],
+  "m4l6": [
+   "ra_tafkhim",
+   "ra_tarqeeq"
+  ],
+  "m4l7": [],
+  "m9l3": [],
+  "m9l4": [],
+  "m9l5": [],
+  "m6l2": [],
+  "m9l6": [],
+  "m6l5": [],
+  "m7l8": [],
   "m7l6": [
    "madd_badal"
   ],
-  "m7l7": [
-   "madd_lazim_kalimi",
-   "madd_lazim_harfi"
-  ],
-  "m7l8": [],
-  "m8l1": [
-   "waqf_la",
-   "waqf_waqf_awla",
-   "waqf_jawaz",
-   "waqf_wasl_awla"
-  ],
-  "m8l2": [
-   "ishmam_sad"
-  ],
-  "m8l3": [],
-  "m8l4": [],
-  "m8l5": [],
-  "m8l6": [],
-  "m8l7": [],
-  "m9l1": [],
-  "m9l2": [
-   "tafkhim_istila"
-  ],
-  "m9l3": [],
-  "m9l4": [],
-  "m9l5": [
-   "ghunna_mushaddadah"
-  ],
-  "m9l6": [
-   "noon_idgham_ghunna",
-   "noon_idgham_bila_ghunna",
-   "meem_idgham"
-  ],
   "m10l1": [
-   "madd_silah_sughra",
-   "madd_silah_kubra"
+   "madd_silah_kubra",
+   "madd_silah_sughra"
   ],
+  "m8l2": [],
+  "m8l6": [],
   "m10l2": [
    "sakt"
   ],
+  "m8l3": [],
+  "m8l4": [],
   "m10l3": []
  }
 }
