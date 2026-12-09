@@ -33,5 +33,6 @@
         <activity android:name=".LessonFlowActivity" android:exported="true" />
         <activity android:name=".GlossaryActivity" android:exported="true" />
         <activity android:name=".SourcesActivity" android:exported="true" />
+        <activity android:name=".TafsirActivity" android:exported="true" />
     </application>
 </manifest>
