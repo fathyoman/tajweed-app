@@ -275,7 +275,6 @@ public class MainActivity extends BaseActivity {
         sumTop.setGravity(Gravity.CENTER_VERTICAL);
         TextView sumCount = Tj.text(this, doneInExam + " من " + totalInExam + " درس", 20, Tj.ink(this), Tj.uiBold(this));
         sumTop.addView(sumCount, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        sumTop.addView(Tj.text(this, pct + "%", 14, Tj.primary(this), Tj.uiBold(this)));
         sum.addView(sumTop);
         TextView sumMeta = Tj.text(this, "6 موضوعات بترتيب المذكرات", 14, Tj.inkSoft(this), Tj.ui(this));
         sumMeta.setPadding(0, Tj.dp(this, 2), 0, Tj.dp(this, 10));
@@ -287,7 +286,7 @@ public class MainActivity extends BaseActivity {
         bar.addView(fill, new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(pct, 2) / 100f));
         bar.addView(new View(this), new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(100 - pct, 2) / 100f));
         sum.addView(bar);
-        TextView sumNote = Tj.text(this, ExamPath.note(), 13, Tj.inkSoft(this), Tj.ui(this));
+        TextView sumNote = Tj.text(this, "6 موضوعات بترتيب مذكرات الدكتور.", 13, Tj.inkSoft(this), Tj.ui(this));
         sumNote.setPadding(0, Tj.dp(this, 10), 0, 0);
         sum.addView(sumNote);
         holder.addView(sum);
@@ -464,13 +463,13 @@ public class MainActivity extends BaseActivity {
             row.addView(tag);
         }
 
-        String tagText = ExamPath.tagFor(id);
-        boolean inExam = ExamPath.has(id);
-        TextView tag = Tj.text(this, tagText, 10, inExam ? Tj.primary(this) : Tj.inkSoft(this), Tj.ui(this));
-        tag.setPadding(Tj.dp(this, 6), Tj.dp(this, 2), Tj.dp(this, 6), Tj.dp(this, 2));
-        tag.setBackground(Tj.pill(this, inExam ? Tj.alpha(Tj.primary(this), 0.12f) : Tj.surfAlt(this)));
-        row.addView(tag);
-        row.addView(Tj.spacer(this, 1));
+        if (!ExamPath.has(id)) {
+            TextView tag = Tj.text(this, "زيادة", 11, Tj.inkSoft(this), Tj.ui(this));
+            tag.setPadding(Tj.dp(this, 8), Tj.dp(this, 2), Tj.dp(this, 8), Tj.dp(this, 2));
+            tag.setBackground(Tj.pill(this, Tj.surfAlt(this)));
+            row.addView(tag);
+            row.addView(Tj.spacer(this, 1));
+        }
 
         TextView mark = Tj.text(this, done ? "✓" : "○", 16,
                 done ? Tj.success(this) : Tj.inkSoft(this), Tj.uiBold(this));
