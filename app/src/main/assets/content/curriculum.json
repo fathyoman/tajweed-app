@@ -1,0 +1,1032 @@
+{
+ "version": 1,
+ "language": "ar-EG",
+ "note": "المنهج مرتب كما أقرّه فتحي: المخارج أولًا (الجزرية وهداية القاري) ثم أبواب تحفة الأطفال. ruleFamily والـcovers_terms وصفية فقط، ولازم وكيل المصنع يربطها بمعرّفات rules.json الفعلية. عناوين الدروس بعد المرحلتين 1 و2 اقتراح يحتاج مراجعة.",
+ "sources": {
+  "تحفة الأطفال": "الجمزوري، ٦١ بيتًا، ٨ أبواب",
+  "المقدمة الجزرية": "ابن الجزري",
+  "هداية القاري": "المرصفي، ٢٠ بابًا"
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "تمهيد: نتعرّف على التجويد",
+   "title_short": "نتعرّف على التجويد",
+   "order": 1,
+   "source": "المقدمة الجزرية: باب التجويد؛ هداية القاري: أبواب ١٧–١٨",
+   "lessons": [
+    {
+     "id": "s1-l1",
+     "title": "ما هو التجويد وحكمه",
+     "order": 1,
+     "ruleFamily": "tajweed.definition",
+     "covers_terms": [
+      "تجويد",
+      "تلاوة",
+      "ترتيل"
+     ],
+     "prerequisites": [],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s1-l2",
+     "title": "الخطأ في القراءة: اللحن الجلي والخفي",
+     "order": 2,
+     "ruleFamily": "tajweed.lahn",
+     "covers_terms": [
+      "لحن جلي",
+      "لحن خفي"
+     ],
+     "prerequisites": [
+      "s1-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s1-l3",
+     "title": "الاستعاذة والبسملة",
+     "order": 3,
+     "ruleFamily": "tajweed.isti3adha_basmala",
+     "covers_terms": [
+      "استعاذة",
+      "بسملة"
+     ],
+     "prerequisites": [
+      "s1-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "المخارج: الحروف بتطلع منين؟",
+   "title_short": "الحروف بتطلع منين؟",
+   "order": 2,
+   "source": "المقدمة الجزرية: باب المخارج (١٧ مخرجًا على اختيار ابن الجزري)؛ هداية القاري: باب ١",
+   "lessons": [
+    {
+     "id": "s2-l1",
+     "title": "الأماكن الخمسة الكبيرة",
+     "order": 1,
+     "ruleFamily": "makharij.overview",
+     "covers_terms": [
+      "مخرج",
+      "الجوف",
+      "الحلق",
+      "اللسان",
+      "الشفتان",
+      "الخيشوم"
+     ],
+     "prerequisites": [
+      "s1-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s2-l2",
+     "title": "الجوف: حروف المد",
+     "order": 2,
+     "ruleFamily": "makharij.jawf",
+     "covers_terms": [
+      "الجوف",
+      "حروف المد"
+     ],
+     "prerequisites": [
+      "s2-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s2-l3",
+     "title": "الحلق: ء هـ ع ح غ خ",
+     "order": 3,
+     "ruleFamily": "makharij.halq",
+     "covers_terms": [
+      "الحلق",
+      "أقصى الحلق",
+      "وسط الحلق",
+      "أدنى الحلق"
+     ],
+     "prerequisites": [
+      "s2-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s2-l4",
+     "title": "اللسان",
+     "order": 4,
+     "ruleFamily": "makharij.lisan",
+     "covers_terms": [
+      "اللسان",
+      "مخرج"
+     ],
+     "prerequisites": [
+      "s2-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s2-l5",
+     "title": "الشفتين والخيشوم",
+     "order": 5,
+     "ruleFamily": "makharij.shafatan_khayshum",
+     "covers_terms": [
+      "الشفتان",
+      "الخيشوم",
+      "غنّة"
+     ],
+     "prerequisites": [
+      "s2-l4"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "النون الساكنة والتنوين",
+   "title_short": "النون الساكنة والتنوين",
+   "order": 3,
+   "source": "تحفة الأطفال: باب ١؛ هداية القاري: باب ٥",
+   "lessons": [
+    {
+     "id": "s3-l1",
+     "title": "إيه هي النون الساكنة والتنوين؟",
+     "order": 1,
+     "ruleFamily": "noon_sakinah_tanween.intro",
+     "covers_terms": [
+      "نون ساكنة",
+      "تنوين"
+     ],
+     "prerequisites": [
+      "s2-l5"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s3-l2",
+     "title": "الإظهار",
+     "order": 2,
+     "ruleFamily": "noon_sakinah_tanween.izhar",
+     "covers_terms": [
+      "إظهار",
+      "حروف الحلق"
+     ],
+     "prerequisites": [
+      "s3-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s3-l3",
+     "title": "الإدغام",
+     "order": 3,
+     "ruleFamily": "noon_sakinah_tanween.idgham",
+     "covers_terms": [
+      "إدغام بغنّة",
+      "إدغام بغير غنّة",
+      "يرملون"
+     ],
+     "prerequisites": [
+      "s3-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s3-l4",
+     "title": "الإقلاب",
+     "order": 4,
+     "ruleFamily": "noon_sakinah_tanween.iqlab",
+     "covers_terms": [
+      "إقلاب"
+     ],
+     "prerequisites": [
+      "s3-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s3-l5",
+     "title": "الإخفاء",
+     "order": 5,
+     "ruleFamily": "noon_sakinah_tanween.ikhfa",
+     "covers_terms": [
+      "إخفاء",
+      "غنّة"
+     ],
+     "prerequisites": [
+      "s3-l4"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s3-l6",
+     "title": "مراجعة واختبار المرحلة",
+     "order": 6,
+     "ruleFamily": "noon_sakinah_tanween.review",
+     "covers_terms": [
+      "النون الساكنة",
+      "التنوين"
+     ],
+     "prerequisites": [
+      "s3-l5"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "الميم الساكنة والغنّة",
+   "title_short": "الميم الساكنة والغنّة",
+   "order": 4,
+   "source": "تحفة الأطفال: أبواب ٢–٣؛ هداية القاري: أبواب ٦–٧",
+   "lessons": [
+    {
+     "id": "s4-l1",
+     "title": "الغنّة: النون والميم المشدّدتين",
+     "order": 1,
+     "ruleFamily": "ghunna.mushaddad",
+     "covers_terms": [
+      "غنّة",
+      "نون مشددة",
+      "ميم مشددة"
+     ],
+     "prerequisites": [
+      "s3-l6"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s4-l2",
+     "title": "الإخفاء الشفوي",
+     "order": 2,
+     "ruleFamily": "meem_sakinah.ikhfa_shafawi",
+     "covers_terms": [
+      "إخفاء شفوي"
+     ],
+     "prerequisites": [
+      "s4-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s4-l3",
+     "title": "الإدغام الشفوي",
+     "order": 3,
+     "ruleFamily": "meem_sakinah.idgham_shafawi",
+     "covers_terms": [
+      "إدغام شفوي",
+      "إدغام المثلين الصغير"
+     ],
+     "prerequisites": [
+      "s4-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s4-l4",
+     "title": "الإظهار الشفوي",
+     "order": 4,
+     "ruleFamily": "meem_sakinah.izhar_shafawi",
+     "covers_terms": [
+      "إظهار شفوي"
+     ],
+     "prerequisites": [
+      "s4-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "اللام وتقابل الحروف",
+   "title_short": "اللام وتقابل الحروف",
+   "order": 5,
+   "source": "تحفة الأطفال: أبواب ٤–٥؛ هداية القاري: أبواب ٨–١٠",
+   "lessons": [
+    {
+     "id": "s5-l1",
+     "title": "لام «أل» ولام الفعل",
+     "order": 1,
+     "ruleFamily": "lam.al_and_fi3l",
+     "covers_terms": [
+      "لام قمرية",
+      "لام شمسية",
+      "لام الفعل"
+     ],
+     "prerequisites": [
+      "s4-l4"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s5-l2",
+     "title": "المثلان",
+     "order": 2,
+     "ruleFamily": "mutaqaribat.mithlan",
+     "covers_terms": [
+      "متماثلان",
+      "إدغام"
+     ],
+     "prerequisites": [
+      "s5-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s5-l3",
+     "title": "المتقاربان والمتجانسان",
+     "order": 3,
+     "ruleFamily": "mutaqaribat.mutaqaribayn_mutajanisayn",
+     "covers_terms": [
+      "متقاربان",
+      "متجانسان"
+     ],
+     "prerequisites": [
+      "s5-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "المدود",
+   "title_short": "المدود",
+   "order": 6,
+   "source": "تحفة الأطفال: أبواب ٦–٨؛ هداية القاري: باب ١١",
+   "lessons": [
+    {
+     "id": "s6-l1",
+     "title": "المد الأصلي (الطبيعي)",
+     "order": 1,
+     "ruleFamily": "madd.asli",
+     "covers_terms": [
+      "مد أصلي",
+      "حروف المد"
+     ],
+     "prerequisites": [
+      "s5-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s6-l2",
+     "title": "المد الفرعي وأسبابه",
+     "order": 2,
+     "ruleFamily": "madd.far3i_causes",
+     "covers_terms": [
+      "مد فرعي",
+      "همز",
+      "سكون"
+     ],
+     "prerequisites": [
+      "s6-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s6-l3",
+     "title": "المد الواجب والجائز",
+     "order": 3,
+     "ruleFamily": "madd.wajib_jaiz",
+     "covers_terms": [
+      "مد متصل",
+      "مد منفصل",
+      "مد عارض للسكون",
+      "مد لين"
+     ],
+     "prerequisites": [
+      "s6-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s6-l4",
+     "title": "المد اللازم الكلمي",
+     "order": 4,
+     "ruleFamily": "madd.lazim_kalimi",
+     "covers_terms": [
+      "مد لازم كلمي",
+      "مثقل",
+      "مخفف"
+     ],
+     "prerequisites": [
+      "s6-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s6-l5",
+     "title": "المد اللازم الحرفي",
+     "order": 5,
+     "ruleFamily": "madd.lazim_harfi",
+     "covers_terms": [
+      "مد لازم حرفي",
+      "فواتح السور"
+     ],
+     "prerequisites": [
+      "s6-l4"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s6-l6",
+     "title": "مراجعة واختبار المدود",
+     "order": 6,
+     "ruleFamily": "madd.review",
+     "covers_terms": [
+      "المدود"
+     ],
+     "prerequisites": [
+      "s6-l5"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "الصفات والتفخيم والترقيق",
+   "title_short": "الصفات والتفخيم والترقيق",
+   "order": 7,
+   "source": "المقدمة الجزرية: أبواب الصفات والترقيق والتفخيم؛ هداية القاري: أبواب ٢–٤",
+   "lessons": [
+    {
+     "id": "s7-l1",
+     "title": "صفات الحروف ذوات الأضداد",
+     "order": 1,
+     "ruleFamily": "sifat.with_opposites",
+     "covers_terms": [
+      "صفة",
+      "جهر",
+      "همس",
+      "شدة",
+      "رخاوة",
+      "استعلاء",
+      "استفال",
+      "إطباق",
+      "انفتاح"
+     ],
+     "prerequisites": [
+      "s6-l6"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s7-l2",
+     "title": "الصفات اللي ما لها ضد",
+     "order": 2,
+     "ruleFamily": "sifat.without_opposites",
+     "covers_terms": [
+      "قلقلة",
+      "صفير",
+      "لين",
+      "انحراف",
+      "تكرير",
+      "تفشي",
+      "استطالة",
+      "غنّة"
+     ],
+     "prerequisites": [
+      "s7-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s7-l3",
+     "title": "التفخيم والترقيق",
+     "order": 3,
+     "ruleFamily": "tafkheem_tarqeeq.overview",
+     "covers_terms": [
+      "تفخيم",
+      "ترقيق"
+     ],
+     "prerequisites": [
+      "s7-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s7-l4",
+     "title": "الراء: متى تفخّم ومتى ترقّق",
+     "order": 4,
+     "ruleFamily": "tafkheem_tarqeeq.ra",
+     "covers_terms": [
+      "راء"
+     ],
+     "prerequisites": [
+      "s7-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s7-l5",
+     "title": "لام لفظ الجلالة",
+     "order": 5,
+     "ruleFamily": "tafkheem_tarqeeq.lam_jalala",
+     "covers_terms": [
+      "لام الجلالة"
+     ],
+     "prerequisites": [
+      "s7-l4"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s7-l6",
+     "title": "الضاد والظاء",
+     "order": 6,
+     "ruleFamily": "dad_za.distinction",
+     "covers_terms": [
+      "ضاد",
+      "ظاء"
+     ],
+     "prerequisites": [
+      "s7-l5"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "الوقف والابتداء",
+   "title_short": "الوقف والابتداء",
+   "order": 8,
+   "source": "المقدمة الجزرية: باب الوقف والابتداء؛ هداية القاري: باب ١٢",
+   "lessons": [
+    {
+     "id": "s8-l1",
+     "title": "الوقف: معناه وأقسامه",
+     "order": 1,
+     "ruleFamily": "waqf.types",
+     "covers_terms": [
+      "وقف",
+      "وقف تام",
+      "وقف كاف",
+      "وقف حسن",
+      "وقف قبيح"
+     ],
+     "prerequisites": [
+      "s7-l6"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s8-l2",
+     "title": "الابتداء وعلامات الوقف في المصحف",
+     "order": 2,
+     "ruleFamily": "waqf.ibtida_marks",
+     "covers_terms": [
+      "ابتداء",
+      "علامات الوقف"
+     ],
+     "prerequisites": [
+      "s8-l1"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s8-l3",
+     "title": "السكت والقطع",
+     "order": 3,
+     "ruleFamily": "waqf.sakt_qat3",
+     "covers_terms": [
+      "سكت",
+      "قطع"
+     ],
+     "prerequisites": [
+      "s8-l2"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    },
+    {
+     "id": "s8-l4",
+     "title": "مراجعة عامة واختبار نهائي",
+     "order": 4,
+     "ruleFamily": "review.final",
+     "covers_terms": [
+      "كل المراحل"
+     ],
+     "prerequisites": [
+      "s8-l3"
+     ],
+     "steps": [
+      "listen",
+      "understand",
+      "mushaf",
+      "try",
+      "quiz"
+     ]
+    }
+   ]
+  }
+ ],
+ "future_stages": [
+  {
+   "id": "s9",
+   "title": "متقدم",
+   "order": 9,
+   "status": "future",
+   "topics": [
+    "المقطوع والموصول",
+    "التاءات المبسوطة",
+    "همزة الوصل",
+    "الوقف على أواخر الكلم: الروم والإشمام"
+   ],
+   "source": "المقدمة الجزرية + هداية القاري"
+  }
+ ],
+ "lessons_total": 37,
+ "glossary": [
+  {
+   "term": "نون ساكنة",
+   "simple_ar": "نون من غير حركة، زي النون في «مِنْ».",
+   "formal_ar": "النون التي لا حركة عليها ولا شدّة، تثبت في الوصل والوقف",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "تنوين",
+   "simple_ar": "نون خفيفة بتيجي في آخر الاسم وبتتنطق بس من غير ما تتكتب نون: ـً ـٌ ـٍ.",
+   "formal_ar": "نون ساكنة زائدة تلحق آخر الاسم لفظًا لا خطًّا",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "غنّة",
+   "simple_ar": "صوت حلو بيطلع من الأنف.",
+   "formal_ar": "صوت لذيذ يخرج من الخيشوم لا عمل للسان فيه",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "مخرج",
+   "simple_ar": "المكان اللي الحرف بيطلع منه: الحلق أو اللسان أو الشفايف.",
+   "formal_ar": "موضع خروج الحرف وتمييزه عن غيره",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "صفة",
+   "simple_ar": "طريقة نطق الحرف، زي قوّته أو رقّته.",
+   "formal_ar": "الكيفية العارضة للحرف عند النطق به في مخرجه",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "تجويد",
+   "simple_ar": "إنك تنطق كل حرف صح وتدّيه حقه.",
+   "formal_ar": "إعطاء كل حرف حقه ومستحقه",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "اللحن الجلي",
+   "simple_ar": "غلطة واضحة بتغيّر الكلمة أو معناها، وأي حد يسمعها.",
+   "formal_ar": "خطأ ظاهر يخل بالألفاظ ويعرفه كل أحد",
+   "source": "هداية القاري",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "اللحن الخفي",
+   "simple_ar": "غلطة بسيطة في الأداء، مش بتغيّر الكلمة، وبيعرفها أهل الاختصاص.",
+   "formal_ar": "خطأ يخل بالعرف ولا يعرفه إلا المتخصصون",
+   "source": "هداية القاري",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "إظهار",
+   "simple_ar": "تنطق النون واضحة من غير غنّة زيادة.",
+   "formal_ar": "إخراج الحرف من مخرجه من غير غنّة في الحرف المظهَر",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "إدغام",
+   "simple_ar": "تدخّل النون في الحرف اللي بعدها فيتنطقوا حرف واحد.",
+   "formal_ar": "إدخال حرف ساكن في حرف متحرك بحيث يصيران حرفًا واحدًا مشددًا",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "إقلاب",
+   "simple_ar": "النون الساكنة قبل الباء بتتحوّل ميم مخفية بغنّة.",
+   "formal_ar": "قلب النون الساكنة أو التنوين ميمًا مخفاة عند الباء",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "إخفاء",
+   "simple_ar": "تنطق النون بغنّة خفيفة بين الوضوح والدمج من غير ما اللسان يلمس مكانها.",
+   "formal_ar": "النطق بحرف ساكن عارٍ عن التشديد بصفة بين الإظهار والإدغام مع بقاء الغنة",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "حروف الحلق",
+   "simple_ar": "ست حروف: ء هـ ع ح غ خ.",
+   "formal_ar": "الهمزة والهاء والعين والحاء والغين والخاء",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "حروف المد",
+   "simple_ar": "ثلاث حروف بتتمدّ: الألف والواو والياء.",
+   "formal_ar": "الألف والواو الساكنة المضموم ما قبلها والياء الساكنة المكسور ما قبلها",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "مد أصلي",
+   "simple_ar": "المد الطبيعي: بتمدّ الحرف حركتين بس.",
+   "formal_ar": "المد الذي لا تقوم ذات حرف المد بدونه ولا يتوقف على سبب",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "مد فرعي",
+   "simple_ar": "مد أطول من الطبيعي بسبب همزة أو سكون بعد حرف المد.",
+   "formal_ar": "المد الزائد على الطبيعي بسبب همز أو سكون",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "حركتان",
+   "simple_ar": "مقدار المد الطبيعي: زي ما تقول «واحد، اتنين» بسرعة.",
+   "formal_ar": "مقدار زمن المد الأصلي",
+   "source": "تحفة الأطفال",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "شدّة",
+   "simple_ar": "علامة فوق الحرف معناها الحرف متكرر مرتين، الأولى ساكنة والتانية متحركة.",
+   "formal_ar": "الحرف المشدد حرفان أولهما ساكن وثانيهما متحرك",
+   "source": "هداية القاري",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "قلقلة",
+   "simple_ar": "نبضة صغيرة بتطلع لما الحرف ساكن: ق ط ب ج د.",
+   "formal_ar": "اضطراب الصوت عند النطق بالحرف الساكن حتى يسمع له نبرة قوية",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "تفخيم",
+   "simple_ar": "تنطق الحرف تقيل وملي في الفم.",
+   "formal_ar": "تسمين الحرف وتغليظه عند النطق",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "ترقيق",
+   "simple_ar": "تنطق الحرف رفيع وخفيف.",
+   "formal_ar": "نحول الحرف ودقّته عند النطق",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "وقف",
+   "simple_ar": "إنك تسكت عند آخر كلمة وتاخد نَفَس.",
+   "formal_ar": "قطع الصوت عن الكلمة زمنًا يتنفس فيه القارئ عادة",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "ابتداء",
+   "simple_ar": "إنك تبدأ القراءة من بعد الوقف.",
+   "formal_ar": "الشروع في القراءة بعد قطع أو وقف",
+   "source": "المقدمة الجزرية",
+   "review_status": "needs_scholar_review"
+  },
+  {
+   "term": "سكت",
+   "simple_ar": "وقفة قصيرة من غير ما تاخد نَفَس.",
+   "formal_ar": "قطع الصوت زمنًا أقل من زمن الوقف عادة من غير تنفس",
+   "source": "هداية القاري",
+   "review_status": "needs_scholar_review"
+  }
+ ]
+}
