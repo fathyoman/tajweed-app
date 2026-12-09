@@ -91,6 +91,14 @@ public class LessonFlowActivity extends BaseActivity {
         body = Tj.col(this);
         root.addView(body);
 
+        LinearLayout page = Tj.col(this);
+        page.addView(scroll(root), new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        bottomBar = Tj.col(this);
+        bottomBar.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 10));
+        bottomBar.setBackground(Tj.round(this, Tj.paper(this), 0));
+        page.addView(bottomBar);
+
         if (getIntent().hasExtra("step")) step = Math.max(0, Math.min(4, getIntent().getIntExtra("step", 0)));
         renderStep();
         final String demoTerm = getIntent().getStringExtra("term");
@@ -99,13 +107,6 @@ public class LessonFlowActivity extends BaseActivity {
                 @Override public void run() { showTerm(demoTerm); }
             });
         }
-        LinearLayout page = Tj.col(this);
-        page.addView(scroll(root), new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        bottomBar = Tj.col(this);
-        bottomBar.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 10));
-        bottomBar.setBackground(Tj.round(this, Tj.paper(this), 0));
-        page.addView(bottomBar);
         return page;
     }
 
@@ -218,7 +219,7 @@ public class LessonFlowActivity extends BaseActivity {
         TermSpan(String name) { this.name = name; }
         @Override public void onClick(View w) { showTerm(name); }
         @Override public void updateDrawState(TextPaint ds) {
-            ds.setColor(Tj.accent(LessonFlowActivity.this));
+            ds.setColor(Tj.primary(LessonFlowActivity.this));
             ds.setUnderlineText(true);
             ds.setFakeBoldText(false);
         }
@@ -496,7 +497,7 @@ public class LessonFlowActivity extends BaseActivity {
             TextView h = Tj.text(this, "نص الكتاب", 12, Tj.primary(this), Tj.uiBold(this));
             h.setPadding(0, Tj.dp(this, wrote ? 14 : 0), 0, 0);
             c.addView(h);
-            TextView d = Tj.text(this, "", Tj.T_READ, Tj.inkSoft(this), Tj.quran(this));
+            TextView d = Tj.text(this, "", Tj.T_READ, Tj.inkSoft(this), Tj.ui(this));
             d.setText(withTerms(book));
             d.setMovementMethod(LinkMovementMethod.getInstance());
             d.setPadding(0, Tj.dp(this, 6), 0, 0);
