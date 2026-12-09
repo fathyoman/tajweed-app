@@ -326,6 +326,18 @@ public class ReaderActivity extends BaseActivity {
             textHolder.addView(hs);
         }
 
+        if (surah != 1 && surah != 9) {
+            TextView bsm = new TextView(this);
+            bsm.setText(Content.ayah(1, 1));
+            bsm.setTextSize(size);
+            bsm.setTextColor(Tj.ink(this));
+            bsm.setTypeface(Tj.quran(this));
+            bsm.setGravity(Gravity.CENTER);
+            bsm.setTextDirection(View.TEXT_DIRECTION_RTL);
+            textHolder.addView(bsm);
+            textHolder.addView(Tj.spacer(this, 10));
+        }
+
         TextView t = new TextView(this);
         t.setText(sb, TextView.BufferType.SPANNABLE);
         t.setTextSize(size);
@@ -334,7 +346,7 @@ public class ReaderActivity extends BaseActivity {
         t.setTextDirection(View.TEXT_DIRECTION_RTL);
         t.setLineSpacing(0f, 1.65f);
         if (Build.VERSION.SDK_INT >= 23) t.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
-        if (Build.VERSION.SDK_INT >= 26) t.setJustificationMode(Layout.JUSTIFICATION_MODE_INTER_WORD);
+        t.setGravity(Gravity.RIGHT);
         textHolder.addView(t);
 
         textHolder.addView(Tj.spacer(this, 12));
