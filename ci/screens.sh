@@ -58,6 +58,8 @@ open .ReaderActivity --ei surah 1 --es colorMode lam_jalalah_tarqeeq
 shot 11-reader-color-one 7
 open .MakharijActivity
 shot 12-makharij 6
+open .ProgressActivity
+shot 13-quiz 6
 open .PlayerActivity
 shot 06-player 6
 open .SettingsActivity
