@@ -366,7 +366,7 @@ public class MainActivity extends BaseActivity {
         TextView t = Tj.text(this, x.optString("title"), 15, Tj.ink(this), Tj.ui(this));
         t.setPadding(0, Tj.dp(this, 6), 0, 0);
         c.addView(t);
-        String pages = x.optString("pages_ar");
+        String pages = Tj.western(x.optString("pages_ar"));
         if (pages.length() > 0) {
             TextView p = Tj.text(this, pages, 11, Tj.inkSoft(this), Tj.ui(this));
             p.setPadding(0, Tj.dp(this, 2), 0, 0);
