@@ -51,10 +51,12 @@ open .MainActivity --es onboard done --es path full
 shot 22b-full-map 6
 open .TafsirActivity
 shot 22c-tafsir-list 6
-open .TafsirActivity --es topic t1
-shot 22d-tafsir-topic 7
-open .TafsirActivity --es topic t2
-shot 22e-tafsir-ayah 7
+open .TafsirActivity --es topic t0
+shot 22d-tafsir-madkhal 7
+open .TafsirActivity --es topic nur_t1
+shot 22e-tafsir-topic1 8
+open .TafsirActivity --es topic nur_audio_only
+shot 22f-tafsir-audio-only 8
 open .MainActivity --es onboard done
 open .LessonFlowActivity --es lesson m4l5 --ei step 0
 shot 23-lesson-listen 7
