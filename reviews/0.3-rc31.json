@@ -1,0 +1,9 @@
+{
+  "version": "0.3-rc31",
+  "versionCode": 27,
+  "apk_sha256": "99c953791e711312c85fa1edec50ed817eefc58074eec359f3bd818480908bff",
+  "size": 1612265,
+  "reviewed_by": "build workflow run 48425439296",
+  "full_version_ok": false,
+  "apk_url": "https://github.com/fathyoman/tajweed-app/releases/download/review-0.3-rc31/tajweed-0.3-rc31.apk"
+}
