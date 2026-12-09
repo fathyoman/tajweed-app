@@ -25,25 +25,20 @@ public class SourcesActivity extends BaseActivity {
         root.addView(head("مصدر التلاوات"));
         root.addView(Tj.spacer(this, 8));
 
+        JSONObject cr = Content.credits();
+        JSONObject src = cr == null ? null : cr.optJSONObject("audioSources");
+        JSONObject mq = src == null ? null : src.optJSONObject("mp3quran");
+
+        // 1) Quran Foundation: دروس التجويد وسورة النور
         LinearLayout c = Tj.col(this);
         c.setBackground(Tj.card(this));
         c.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
-
-        c.addView(par("التلاوات الصوتية في هذا التطبيق من Quran Foundation (Quran.com)، بموجب Quran Foundation Developer Terms of Service (آخر تحديث 20 نوفمبر 2026):"));
+        c.addView(Tj.text(this, "١. تلاوة دروس التجويد وسورة النور — Quran Foundation", 13, Tj.ink(this), Tj.uiBold(this)));
+        c.addView(Tj.spacer(this, 8));
+        c.addView(par("التلاوات الصوتية في دروس التجويد وسورة النور من Quran Foundation (Quran.com)، بموجب Quran Foundation Developer Terms of Service (آخر تحديث 20 نوفمبر 2026):"));
         c.addView(Tj.spacer(this, 6));
-        TextView link = Tj.text(this, TERMS, 12, Tj.primary(this), Tj.ui(this));
-        link.setAutoLinkMask(Linkify.WEB_URLS);
-        link.setMovementMethod(LinkMovementMethod.getInstance());
-        link.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(TERMS)));
-                } catch (Exception ignored) { }
-            }
-        });
-        c.addView(link);
-
-        c.addView(Tj.spacer(this, 14));
+        c.addView(linkText(TERMS, TERMS));
+        c.addView(Tj.spacer(this, 12));
         c.addView(Tj.text(this, "القراء المتاحون:", 13, Tj.ink(this), Tj.uiBold(this)));
         c.addView(Tj.spacer(this, 6));
         JSONArray recs = Curriculum.reciterList();
@@ -54,12 +49,50 @@ public class SourcesActivity extends BaseActivity {
             line.setLineSpacing(0f, 1.5f);
             c.addView(line);
         }
-
-        c.addView(Tj.spacer(this, 14));
-        c.addView(par("التسجيلات ملك أصحابها من القراء ومنتجيها، وليست ملك التطبيق، ولا يُقصد بها الإضرار بأي حق."));
-        c.addView(Tj.spacer(this, 6));
-        c.addView(par("هذا التطبيق مجاني، بلا إعلانات، وبلا بيع."));
         root.addView(c);
+
+        // 2) MP3Quran.net: السور الكاملة
+        root.addView(Tj.spacer(this, 12));
+        LinearLayout m = Tj.col(this);
+        m.setBackground(Tj.card(this));
+        m.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
+        m.addView(Tj.text(this, "٢. تلاوة السور الكاملة — MP3Quran.net", 13, Tj.ink(this), Tj.uiBold(this)));
+        m.addView(Tj.spacer(this, 8));
+        m.addView(par("تلاوة السور الكاملة في المشغّل من MP3Quran.net، وبيانهم المنشور على موقعهم:"));
+        m.addView(Tj.spacer(this, 6));
+        TextView q = Tj.text(this, mq == null ? "" : mq.optString("quoteEn"), 12, Tj.inkSoft(this), Tj.ui(this));
+        q.setTextDirection(View.TEXT_DIRECTION_LTR);
+        q.setGravity(android.view.Gravity.START);
+        q.setLineSpacing(0f, 1.6f);
+        m.addView(q);
+        m.addView(Tj.spacer(this, 6));
+        String mqUrl = mq == null ? "" : mq.optString("url");
+        m.addView(linkText(mqUrl, mqUrl));
+        m.addView(Tj.spacer(this, 12));
+        m.addView(Tj.text(this, "القراء المتاحون:", 13, Tj.ink(this), Tj.uiBold(this)));
+        m.addView(Tj.spacer(this, 6));
+        JSONArray full = Content.reciters();
+        for (int i = 0; i < full.length(); i++) {
+            JSONObject r = full.optJSONObject(i);
+            if (r == null) continue;
+            String ed = r.optString("edition");
+            TextView line = Tj.text(this, "• " + r.optString("name") + (ed.length() == 0 ? "" : " — " + ed), 13, Tj.ink(this), Tj.ui(this));
+            line.setLineSpacing(0f, 1.5f);
+            m.addView(line);
+        }
+        root.addView(m);
+
+        root.addView(Tj.spacer(this, 12));
+        root.addView(par(src == null ? "" : src.optString("note")));
+
+        root.addView(Tj.spacer(this, 12));
+        LinearLayout own = Tj.col(this);
+        own.setBackground(Tj.card(this));
+        own.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
+        own.addView(par("التسجيلات ملك أصحابها من القراء ومنتجيها، وليست ملك التطبيق، ولا يُقصد بها الإضرار بأي حق."));
+        own.addView(Tj.spacer(this, 6));
+        own.addView(par("هذا التطبيق مجاني، بلا إعلانات، وبلا بيع."));
+        root.addView(own);
 
         root.addView(Tj.spacer(this, 16));
         root.addView(head("عن التطبيق"));
@@ -96,6 +129,21 @@ public class SourcesActivity extends BaseActivity {
         root.addView(d);
 
         return scroll(root);
+    }
+
+    private TextView linkText(final String label, final String url) {
+        TextView link = Tj.text(this, label, 12, Tj.primary(this), Tj.ui(this));
+        link.setAutoLinkMask(Linkify.WEB_URLS);
+        link.setMovementMethod(LinkMovementMethod.getInstance());
+        link.setTextDirection(View.TEXT_DIRECTION_LTR);
+        link.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignored) { }
+            }
+        });
+        return link;
     }
 
     private TextView head(String s) { return Tj.text(this, s, 13, Tj.primary(this), Tj.uiBold(this)); }
