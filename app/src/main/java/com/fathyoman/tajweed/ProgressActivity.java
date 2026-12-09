@@ -3,8 +3,9 @@ package com.fathyoman.tajweed;
 import android.graphics.Typeface;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
-import android.text.style.BackgroundColorSpan;
+import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -175,7 +176,7 @@ public class ProgressActivity extends BaseActivity {
         card.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
         card.addView(Tj.text(this, "اختبار سريع", 18, Tj.ink(this), Tj.display(this)));
         card.addView(Tj.spacer(this, 4));
-        card.addView(Tj.text(this, "إيه الحكم في الكلمة المظللة؟", 12, Tj.inkSoft(this), Tj.ui(this)));
+        card.addView(Tj.text(this, "إيه الحكم في الكلمة اللي تحتها خط؟", 12, Tj.inkSoft(this), Tj.ui(this)));
         card.addView(Tj.spacer(this, 12));
 
         if (ps == null) {
@@ -192,8 +193,10 @@ public class ProgressActivity extends BaseActivity {
         SpannableStringBuilder sb = new SpannableStringBuilder(ayahText);
         int[] span = wordSpan(ayahText, qWord);
         if (span != null && span[1] > span[0]) {
-            sb.setSpan(new BackgroundColorSpan(Tj.alpha(Tj.primary(this), 0.18f)),
-                    span[0], span[1], Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new ForegroundColorSpan(Tj.accent(this)), span[0], span[1],
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new UnderlineSpan(), span[0], span[1],
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
             sb.setSpan(new StyleSpan(Typeface.BOLD), span[0], span[1],
                     Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
@@ -285,4 +288,4 @@ public class ProgressActivity extends BaseActivity {
         }
         return null;
     }
-}
+    }
