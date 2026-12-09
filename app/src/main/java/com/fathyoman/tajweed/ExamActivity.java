@@ -26,6 +26,9 @@ public class ExamActivity extends BaseActivity {
     private int index = 0;
     private long seed;
     private boolean shown = false;
+    private long endsAt = 0;                  // 0 = مفيش مؤقت
+    private android.os.Handler ticker;
+    private TextView timerView;
 
     @Override protected String title() { return "الاختبار التجريبي"; }
 
@@ -89,6 +92,52 @@ public class ExamActivity extends BaseActivity {
         }
     }
 
+    /* ---------- المؤقت الاختياري (15 دقيقة) ---------- */
+
+    private boolean timerOn() {
+        return Tj.prefs() != null && Tj.prefs().getBoolean("examTimer", false);
+    }
+
+    private void startTimer() {
+        stopTimer();
+        if (!timerOn()) { endsAt = 0; return; }
+        endsAt = System.currentTimeMillis() + 15L * 60L * 1000L;
+        ticker = new android.os.Handler(android.os.Looper.getMainLooper());
+        ticker.post(new Runnable() {
+            @Override public void run() {
+                if (endsAt == 0) return;
+                long left = endsAt - System.currentTimeMillis();
+                if (left <= 0) {
+                    endsAt = 0;
+                    index = flat.size();
+                    renderResult();
+                    return;
+                }
+                if (timerView != null) timerView.setText(clock(left));
+                if (ticker != null) ticker.postDelayed(this, 1000);
+            }
+        });
+    }
+
+    private void stopTimer() {
+        endsAt = 0;
+        if (ticker != null) {
+            ticker.removeCallbacksAndMessages(null);
+            ticker = null;
+        }
+    }
+
+    private static String clock(long ms) {
+        long total = Math.max(0, ms / 1000);
+        long m = total / 60, sec = total % 60;
+        return m + ":" + (sec < 10 ? "0" + sec : "" + sec);
+    }
+
+    @Override protected void onDestroy() {
+        stopTimer();
+        super.onDestroy();
+    }
+
     /* ---------- شاشة أول الاختبار ---------- */
 
     private void renderIntro() {
@@ -110,8 +159,23 @@ public class ExamActivity extends BaseActivity {
         holder.addView(c);
         holder.addView(Tj.spacer(this, 12));
         holder.addView(primary("ابدأ الاختبار", new View.OnClickListener() {
-            @Override public void onClick(View v) { renderQuestion(); }
+            @Override public void onClick(View v) { startTimer(); renderQuestion(); }
         }));
+        holder.addView(Tj.spacer(this, 10));
+        final boolean on = timerOn();
+        TextView tgl = Tj.text(this, (on ? "✓ " : "") + "مؤقت 15 دقيقة", 13,
+                on ? Tj.onPrimary(this) : Tj.inkSoft(this), on ? Tj.uiBold(this) : Tj.ui(this));
+        tgl.setGravity(Gravity.CENTER);
+        tgl.setBackground(on ? Tj.pill(this, Tj.primary(this)) : Tj.round(this, Tj.surfAlt(this), 999));
+        tgl.setPadding(Tj.dp(this, 14), Tj.dp(this, 10), Tj.dp(this, 14), Tj.dp(this, 10));
+        tgl.setMinimumHeight(Tj.dp(this, 44));
+        tgl.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Tj.prefs().edit().putBoolean("examTimer", !on).apply();
+                renderIntro();
+            }
+        });
+        holder.addView(tgl);
 
         List<ExamGen.Station> skipped = new ArrayList<>();
         for (ExamGen.Station st : stations) if (!st.enough) skipped.add(st);
@@ -146,6 +210,11 @@ public class ExamActivity extends BaseActivity {
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         clp.rightMargin = Tj.dp(this, 8);
         head.addView(counter, clp);
+        timerView = null;
+        if (endsAt > 0) {
+            timerView = Tj.text(this, clock(endsAt - System.currentTimeMillis()), 12, Tj.primary(this), Tj.uiBold(this));
+            head.addView(timerView);
+        }
         holder.addView(head);
         holder.addView(Tj.spacer(this, 10));
 
@@ -228,6 +297,7 @@ public class ExamActivity extends BaseActivity {
     /* ---------- النتيجة ---------- */
 
     private void renderResult() {
+        stopTimer();
         holder.removeAllViews();
         LinearLayout head = Tj.col(this);
         head.addView(Tj.text(this, "النتيجة", 24, Tj.ink(this), Tj.display(this)));
