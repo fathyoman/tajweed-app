@@ -99,7 +99,7 @@ public class LessonFlowActivity extends BaseActivity {
         pad.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 8));
         pad.addView(root);
         frame.addView(pad, new android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL));
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP));
         sv.addView(frame, new android.widget.FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         page.addView(sv, new LinearLayout.LayoutParams(
@@ -148,6 +148,12 @@ public class LessonFlowActivity extends BaseActivity {
         else if (step == 2) stepMushaf();
         else if (step == 3) stepTry();
         else stepQuiz();
+        if (step < STEP_NAMES.length - 1) {
+            TextView nextHint = Tj.text(this, "الخطوة الجاية: " + STEP_NAMES[step + 1], 12, Tj.inkSoft(this), Tj.ui(this));
+            nextHint.setGravity(Gravity.CENTER);
+            nextHint.setPadding(0, Tj.dp(this, 18), 0, 0);
+            body.addView(nextHint);
+        }
     }
 
     private void drawStepBar() {
