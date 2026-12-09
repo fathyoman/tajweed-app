@@ -40,35 +40,38 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 
-open .MainActivity
-shot 01-home 6
-open .ChaptersActivity
-shot 02-index 5
-open .HukmActivity --es rule noon_ikhfa
-shot 03-hukm 5
-open .LessonActivity --es rule noon_ikhfa
-shot 04-lesson 5
-open .ReaderActivity --ei surah 1 --es colorMode off
-shot 05-reader 6
+adb shell pm clear "$P" >/dev/null 2>&1 || true
+open .MainActivity --es onboard ""
+shot 20-welcome 6
+open .MainActivity --es onboard level
+shot 21-level 5
+open .MainActivity --es onboard done
+shot 22-map 6
+open .LessonFlowActivity --es lesson s2-l3 --ei step 0
+shot 23-lesson-listen 6
+open .LessonFlowActivity --es lesson s2-l3 --ei step 1
+shot 24-lesson-understand 6
+open .LessonFlowActivity --es lesson s2-l3 --ei step 1 --es term "مخرج"
+shot 25-term-sheet 7
+open .LessonFlowActivity --es lesson s2-l3 --ei step 2
+shot 26-lesson-mushaf 6
+open .LessonFlowActivity --es lesson s2-l3 --ei step 3
+shot 27-lesson-try 6
+open .LessonFlowActivity --es lesson s3-l5 --ei step 4
+shot 28-quiz 6
+open .GlossaryActivity
+shot 29-glossary 6
+open .ReaderActivity --ei surah 1 --es colorMode noon_ikhfa
+shot 30-reader-color 7
 open .ReaderActivity --ei surah 2 --es colorMode off
-shot 09-reader-baqarah 8
-open .ReaderActivity --ei surah 1 --es colorMode all
-shot 10-reader-color-all 7
-open .ReaderActivity --ei surah 1 --es colorMode lam_jalalah_tarqeeq
-shot 11-reader-color-one 7
-open .MakharijActivity
-shot 12-makharij 6
-open .ProgressActivity
-shot 13-quiz 6
-open .ProgressActivity --ez demoAnswer true
-shot 14-quiz-answered 6
+shot 31-reader-plain 7
 open .PlayerActivity
 shot 06-player 6
 open .SettingsActivity
 shot 07-settings 5
 adb shell cmd uimode night yes
-open .MainActivity
-shot 08-home-dark 6
+open .MainActivity --es onboard done
+shot 08-map-dark 6
 adb shell cmd uimode night no
 
 adb logcat -d > "$S/logcat.txt" || true
