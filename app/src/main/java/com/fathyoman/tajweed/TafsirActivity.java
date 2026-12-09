@@ -51,7 +51,7 @@ public class TafsirActivity extends BaseActivity {
             root.addView(sectionTitle("أولًا: المدخل"));
             root.addView(Tj.spacer(this, 8));
             root.addView(topicCard("م", mad.optString("title"),
-                    Tafsir.pagesAr(mad).length() > 0 ? Tafsir.pagesAr(mad) : mad.optString("pages_ar"), "t0"));
+                    Tafsir.pagesAr(mad).length() > 0 ? Tafsir.pagesAr(mad) : Tj.western(mad.optString("pages_ar")), "t0"));
             root.addView(Tj.spacer(this, 16));
         }
 
@@ -137,7 +137,7 @@ public class TafsirActivity extends BaseActivity {
         root.addView(Tj.text(this, "المدخل", 12, Tj.inkSoft(this), Tj.ui(this)));
         root.addView(Tj.text(this, o.optString("title"), 24, Tj.ink(this), Tj.display(this)));
         root.addView(Tj.spacer(this, 6));
-        root.addView(Tj.text(this, Tafsir.pagesAr(o).length() > 0 ? Tafsir.pagesAr(o) : o.optString("pages_ar"),
+        root.addView(Tj.text(this, Tafsir.pagesAr(o).length() > 0 ? Tafsir.pagesAr(o) : Tj.western(o.optString("pages_ar")),
                 11, Tj.inkSoft(this), Tj.ui(this)));
         root.addView(Tj.spacer(this, 14));
 
