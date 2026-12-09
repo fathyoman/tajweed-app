@@ -44,6 +44,7 @@ public class ChaptersActivity extends BaseActivity {
 
     private void renderChips() {
         LinearLayout row = Tj.row(this);
+        final TextView[] selHolder = new TextView[1];
         row.setPadding(Tj.dp(this, 12), 0, Tj.dp(this, 12), 0);
         for (final JSONObject ch : Content.chapterList()) {
             boolean on = ch.optString("id").equals(selected);
@@ -58,6 +59,7 @@ public class ChaptersActivity extends BaseActivity {
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.leftMargin = Tj.dp(this, 4);
             lp.rightMargin = Tj.dp(this, 4);
+            if (on) selHolder[0] = chip;
             chip.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     selected = ch.optString("id");
@@ -69,6 +71,13 @@ public class ChaptersActivity extends BaseActivity {
         }
         chips.removeAllViews();
         chips.addView(row);
+        chips.post(new Runnable() {
+            @Override public void run() {
+                if (selHolder[0] == null) return;
+                int x = selHolder[0].getLeft() - Tj.dp(ChaptersActivity.this, 12);
+                chips.scrollTo(Math.max(0, x), 0);
+            }
+        });
     }
 
     private void renderList() {
