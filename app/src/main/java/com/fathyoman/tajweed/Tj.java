@@ -92,7 +92,7 @@ public class Tj {
 
     /* ---------- type ---------- */
     public static Typeface quran(Context c) {
-        if (fQuran == null) fQuran = Typeface.createFromAsset(c.getAssets(), "fonts/AmiriQuran-Regular.ttf");
+        if (fQuran == null) fQuran = Typeface.createFromAsset(c.getAssets(), "fonts/UthmanicHafs.ttf");
         return fQuran;
     }
     public static Typeface display(Context c) {
