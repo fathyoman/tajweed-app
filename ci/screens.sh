@@ -5,9 +5,11 @@ set -euo pipefail
 P=com.fathyoman.tajweed
 S="$GITHUB_WORKSPACE/shots"
 mkdir -p "$S"
+adb wait-for-device
+adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
 adb install -r "$GITHUB_WORKSPACE/apk/tajweed.apk"
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$S/$1.png"; echo "shot $1"; }
-open() { adb shell am start -n "$P/$1" ${2:-} >/dev/null; }
+open() { adb shell am start -W -n "$P/$1" ${2:-} >/dev/null || echo "warn: could not open $1"; }
 
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
