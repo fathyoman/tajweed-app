@@ -5,162 +5,298 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.List;
 
+/** الرحلة: ترحيب أول مرة، سؤال المستوى، وخريطة المراحل والدروس. */
 public class MainActivity extends BaseActivity {
 
-    @Override protected String title() { return "أحكام التجويد"; }
+    private LinearLayout holder;
+
+    @Override protected String title() { return "رحلتك"; }
     @Override protected int tab() { return 0; }
 
     @Override protected View content() {
-        LinearLayout root = Tj.col(this);
+        Curriculum.load(this);
+        if (getIntent().hasExtra("onboard")) {
+            Tj.prefs().edit().putString("onboard", getIntent().getStringExtra("onboard")).apply();
+        }
+        holder = Tj.col(this);
+        return scroll(holder);
+    }
 
-        root.addView(hero());
-        root.addView(Tj.spacer(this, 12));
-        root.addView(stats());
-        root.addView(Tj.spacer(this, 12));
-        root.addView(makharijCard());
-        root.addView(Tj.spacer(this, 12));
-        root.addView(progressCard());
-        root.addView(Tj.spacer(this, 20));
+    @Override protected void onResume() {
+        super.onResume();
+        render();
+    }
+
+    private void render() {
+        if (holder == null) return;
+        holder.removeAllViews();
+        String onboard = Tj.prefs().getString("onboard", "");
+        if (onboard.length() == 0) {
+            welcome();
+        } else if ("level".equals(onboard)) {
+            level();
+        } else {
+            map();
+        }
+    }
+
+    private void go(String state) {
+        Tj.prefs().edit().putString("onboard", state).apply();
+        render();
+    }
+
+    /* ---------- ١) ترحيب بزرار واحد ---------- */
+    private void welcome() {
+        holder.addView(Tj.spacer(this, 24));
+        LinearLayout card = Tj.col(this);
+        card.setBackground(Tj.round(this, Tj.primary(this), 22));
+        card.setPadding(Tj.dp(this, 20), Tj.dp(this, 24), Tj.dp(this, 20), Tj.dp(this, 24));
+
+        TextView kicker = Tj.text(this, "أحكام التجويد", 13,
+                Tj.alpha(Tj.onPrimary(this), 0.75f), Tj.ui(this));
+        card.addView(kicker);
+        card.addView(Tj.spacer(this, 10));
+        TextView h = Tj.text(this, "ابدأ من الصفر\nوافهم كل حاجة في طريقك", 26, Tj.onPrimary(this), Tj.display(this));
+        h.setLineSpacing(0f, 1.35f);
+        card.addView(h);
+        card.addView(Tj.spacer(this, 12));
+        TextView p = Tj.text(this, "٨ مراحل و" + Curriculum.totalLessons() + " درسًا، من مخارج الحروف لحد الوقف والابتداء. كل درس ٥ خطوات قصيرة: اسمع، افهم، شوف في المصحف، جرّب، اختبر.",
+                13, Tj.alpha(Tj.onPrimary(this), 0.9f), Tj.ui(this));
+        p.setLineSpacing(0f, 1.6f);
+        card.addView(p);
+        holder.addView(card);
+
+        holder.addView(Tj.spacer(this, 20));
+        TextView start = Tj.text(this, "ابدأ من الصفر", 18, Tj.onPrimary(this), Tj.uiBold(this));
+        start.setGravity(Gravity.CENTER);
+        start.setBackground(Tj.round(this, Tj.primary(this), 16));
+        start.setMinimumHeight(Tj.dp(this, 56));
+        start.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { go("level"); }
+        });
+        holder.addView(start);
+
+        holder.addView(Tj.spacer(this, 12));
+        TextView note = Tj.text(this, "مفيش تسجيل ولا حساب. تقدّمك محفوظ على جهازك.", 12, Tj.inkSoft(this), Tj.ui(this));
+        note.setGravity(Gravity.CENTER);
+        holder.addView(note);
+    }
+
+    /* ---------- ٢) سؤال المستوى ---------- */
+    private void level() {
+        holder.addView(Tj.spacer(this, 16));
+        holder.addView(Tj.text(this, "قبل ما نبدأ", 24, Tj.ink(this), Tj.display(this)));
+        holder.addView(Tj.spacer(this, 6));
+        holder.addView(Tj.text(this, "اختر اللي يشبهك، ونقترح عليك نقطة البداية. كل المراحل هتفضل مفتوحة.",
+                13, Tj.inkSoft(this), Tj.ui(this)));
+        holder.addView(Tj.spacer(this, 16));
+
+        String[][] opts = {
+                {"new", "مبتدئ تمامًا", "مش عارف يعني إيه تجويد، وأبدأ من أول حرف."},
+                {"basic", "أعرف الأساسيات", "قريت قبل كده عن النون والميم، وعايز أنظم معلوماتي."},
+                {"review", "أراجع وأتقن", "عارف الأحكام، ومحتاج أراجع التفخيم والترقيق والمدود."}
+        };
+        for (final String[] o : opts) {
+            LinearLayout card = Tj.col(this);
+            card.setBackground(Tj.round(this, Tj.surface(this), 18));
+            card.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
+            card.setMinimumHeight(Tj.dp(this, 64));
+            card.addView(Tj.text(this, o[1], 16, Tj.ink(this), Tj.uiBold(this)));
+            TextView d = Tj.text(this, o[2], 12, Tj.inkSoft(this), Tj.ui(this));
+            d.setPadding(0, Tj.dp(this, 4), 0, 0);
+            card.addView(d);
+            card.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { pickLevel(o[0]); }
+            });
+            holder.addView(card);
+            holder.addView(Tj.spacer(this, 12));
+        }
+    }
+
+    private void pickLevel(String level) {
+        String start;
+        if ("basic".equals(level)) start = "s3-l1";
+        else if ("review".equals(level)) start = "s7-l3";
+        else start = "s1-l1";
+        Tj.prefs().edit().putString("level", level).putString("startLesson", start)
+                .putString("onboard", "done").apply();
+        render();
+    }
+
+    /* ---------- ٣) خريطة الرحلة ---------- */
+    private void map() {
+        int total = Curriculum.stageCount();
+        String next = Curriculum.nextLesson();
+        int stageOrder = next == null ? total : Curriculum.stageOrderOf(next);
 
         LinearLayout head = Tj.row(this);
-        TextView h = Tj.h2(this, "الأبواب");
-        head.addView(h, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView all = Tj.text(this, "الفهرس", 12, Tj.primary(this), Tj.uiBold(this));
-        all.setPadding(Tj.dp(this, 8), Tj.dp(this, 8), 0, Tj.dp(this, 8));
-        all.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, ChaptersActivity.class)); }
-        });
-        head.addView(all);
-        root.addView(head);
-        root.addView(Tj.spacer(this, 8));
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout hc = Tj.col(this);
+        hc.addView(Tj.text(this, "رحلتك", 12, Tj.inkSoft(this), Tj.ui(this)));
+        hc.addView(Tj.text(this, "مرحلة " + ReaderActivity.toArabic(stageOrder) + " من " + ReaderActivity.toArabic(total),
+                24, Tj.ink(this), Tj.display(this)));
+        head.addView(hc, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        for (final JSONObject ch : Content.chapterList()) {
-            root.addView(chapterCard(ch));
-            root.addView(Tj.spacer(this, 12));
+        TextView done = Tj.text(this, MainActivity.format(Curriculum.doneCount()) + "/" + MainActivity.format(Curriculum.totalLessons()),
+                12, Tj.primary(this), Tj.uiBold(this));
+        done.setBackground(Tj.pill(this, Tj.surfAlt(this)));
+        done.setPadding(Tj.dp(this, 10), Tj.dp(this, 6), Tj.dp(this, 10), Tj.dp(this, 6));
+        head.addView(done);
+        holder.addView(head);
+        holder.addView(Tj.spacer(this, 12));
+
+        // كارت الدرس الجاي
+        JSONObject nl = next == null ? null : Curriculum.lesson(next);
+        if (nl != null) {
+            LinearLayout card = Tj.row(this);
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setBackground(Tj.round(this, Tj.primary(this), 20));
+            card.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
+            card.setMinimumHeight(Tj.dp(this, 88));
+
+            TextView play = Tj.text(this, "▶", 18, Tj.primary(this), Tj.uiBold(this));
+            play.setGravity(Gravity.CENTER);
+            play.setBackground(Tj.round(this, Tj.onPrimary(this), 26));
+            card.addView(play, new LinearLayout.LayoutParams(Tj.dp(this, 52), Tj.dp(this, 52)));
+
+            LinearLayout col = Tj.col(this);
+            TextView k = Tj.text(this, "الدرس الجاي", 12, Tj.alpha(Tj.onPrimary(this), 0.8f), Tj.ui(this));
+            k.setPadding(Tj.dp(this, 12), 0, 0, 0);
+            col.addView(k);
+            TextView t = Tj.text(this, nl.optString("title"), 19, Tj.onPrimary(this), Tj.display(this));
+            t.setPadding(Tj.dp(this, 12), Tj.dp(this, 2), 0, 0);
+            col.addView(t);
+            card.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            final String lid = next;
+            card.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { openLesson(lid); }
+            });
+            holder.addView(card);
+            holder.addView(Tj.spacer(this, 14));
         }
-        return scroll(root);
+
+        // المراحل
+        for (int i = 0; i < total; i++) {
+            JSONObject st = Curriculum.stageAt(i);
+            if (st == null) continue;
+            holder.addView(stageCard(st));
+            holder.addView(Tj.spacer(this, 10));
+        }
+
+        int rest = total - (next == null ? total : stageOrder);
+        if (rest > 0) {
+            TextView f = Tj.text(this, "بعدها " + ReaderActivity.toArabic(rest) + " مراحل لحد الوقف والابتداء", 12, Tj.inkSoft(this), Tj.ui(this));
+            f.setGravity(Gravity.CENTER);
+            holder.addView(Tj.spacer(this, 6));
+            holder.addView(f);
+        }
     }
 
-    private View hero() {
-        String last = Tj.prefs().getString("lastRule", null);
-        JSONObject r = last == null ? null : Content.rule(last);
+    private View stageCard(JSONObject st) {
+        int pct = Curriculum.stageProgress(st);
+        String next = Curriculum.nextLesson();
+        int stageOrder = next == null ? 0 : Curriculum.stageOrderOf(next);
+        boolean isCurrent = st.optInt("order") == stageOrder;
+        boolean complete = pct >= 100;
+
         LinearLayout card = Tj.col(this);
-        card.setBackground(Tj.round(this, Tj.primary(this), 18));
-        card.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
+        card.setBackground(Tj.round(this, Tj.surface(this), 20));
+        card.setPadding(Tj.dp(this, 14), Tj.dp(this, 12), Tj.dp(this, 14), Tj.dp(this, 12));
+        if (isCurrent) {
+            // شريط لوني على الجنب للمرحلة الحالية
+            card.setBackground(Tj.round(this, Tj.surface(this), 20));
+        }
 
-        TextView kicker = Tj.text(this, r == null ? "ابدأ من هنا" : "كمّل من حيث وقفت",
-                12, Tj.alpha(Tj.onPrimary(this), 0.75f), Tj.ui(this));
-        card.addView(kicker);
-        card.addView(Tj.spacer(this, 6));
+        LinearLayout head = Tj.row(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
 
-        String t = r == null ? "خمسة أبواب في تجويد التلاوة" : r.optString("label");
-        TextView title = Tj.text(this, t, 24, Tj.onPrimary(this), Tj.display(this));
-        card.addView(title);
+        TextView num = Tj.text(this, ReaderActivity.toArabic(st.optInt("order")),
+                13, complete ? Tj.onPrimary(this) : (isCurrent ? Tj.onPrimary(this) : Tj.gold(this)),
+                Tj.uiBold(this));
+        num.setGravity(Gravity.CENTER);
+        num.setBackground(Tj.round(this, complete ? Tj.success(this) : (isCurrent ? Tj.primary(this) : Tj.surfAlt(this)), 22));
+        head.addView(num, new LinearLayout.LayoutParams(Tj.dp(this, 40), Tj.dp(this, 40)));
 
-        String sub = r == null
-                ? format(Content.verifiedRules()) + " حكمًا متحققًا بمصادره، و" + format(Content.indexPositions()) + " موضعًا في الفهرس"
-                : format(r.optInt("positions")) + " موضعًا في " + format(r.optInt("ayat")) + " آية";
-        TextView subv = Tj.text(this, sub, 12, Tj.alpha(Tj.onPrimary(this), 0.85f), Tj.ui(this));
-        card.addView(Tj.spacer(this, 4));
-        card.addView(subv);
-
-        card.addView(Tj.spacer(this, 14));
-        TextView btn = Tj.text(this, r == null ? "افتح فهرس الأبواب" : "افتح الدرس", 15,
-                Tj.primary(this), Tj.uiBold(this));
-        btn.setGravity(Gravity.CENTER);
-        btn.setBackground(Tj.round(this, Tj.onPrimary(this), 14));
-        btn.setMinimumHeight(Tj.dp(this, 48));
-        btn.setPadding(Tj.dp(this, 16), Tj.dp(this, 12), Tj.dp(this, 16), Tj.dp(this, 12));
-        btn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                String id = Tj.prefs().getString("lastRule", null);
-                if (id == null) {
-                    startActivity(new Intent(MainActivity.this, ChaptersActivity.class));
-                } else {
-                    Intent it = new Intent(MainActivity.this, LessonActivity.class);
-                    it.putExtra("rule", id);
-                    startActivity(it);
-                }
-            }
-        });
-        card.addView(btn);
-        return card;
-    }
-
-    private View progressCard() {
-        LinearLayout card = Tj.row(this);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackground(Tj.round(this, Tj.surface(this), 18));
-        card.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
-        card.setMinimumHeight(Tj.dp(this, 56));
         LinearLayout col = Tj.col(this);
-        col.addView(Tj.text(this, "التقدّم والاختبار", 16, Tj.ink(this), Tj.uiBold(this)));
-        col.addView(Tj.text(this, "اختبر نفسك في مواضع الفهرس", 12, Tj.inkSoft(this), Tj.ui(this)));
-        card.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        card.addView(Tj.text(this, "‹", 24, Tj.primary(this), Tj.uiBold(this)));
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, ProgressActivity.class));
+        TextView t = Tj.text(this, st.optString("title_short", st.optString("title")),
+                16, isCurrent || complete ? Tj.ink(this) : Tj.inkSoft(this), Tj.uiBold(this));
+        t.setPadding(Tj.dp(this, 10), 0, 0, 0);
+        col.addView(t);
+        int n = Curriculum.lessonsOf(st).length();
+        TextView c = Tj.text(this, ReaderActivity.toArabic(n) + " دروس" + (complete ? " · خلصت" : (isCurrent ? " · إنت هنا" : "")),
+                12, isCurrent ? Tj.primary(this) : Tj.inkSoft(this), Tj.ui(this));
+        c.setPadding(Tj.dp(this, 10), Tj.dp(this, 2), 0, 0);
+        col.addView(c);
+        head.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView mark = Tj.text(this, complete ? "✓" : (isCurrent ? "…" : ""), 16,
+                complete ? Tj.success(this) : Tj.inkSoft(this), Tj.uiBold(this));
+        head.addView(mark);
+        card.addView(head);
+
+        if (isCurrent) {
+            card.addView(Tj.spacer(this, 10));
+            View line = new View(this);
+            line.setBackgroundColor(Tj.alpha(Tj.inkSoft(this), 0.15f));
+            card.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+            JSONArray ls = Curriculum.lessonsOf(st);
+            for (int j = 0; j < ls.length(); j++) {
+                JSONObject l = ls.optJSONObject(j);
+                if (l == null) continue;
+                card.addView(lessonRow(l));
             }
-        });
+        }
         return card;
     }
 
-    private View makharijCard() {
-        LinearLayout card = Tj.row(this);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackground(Tj.round(this, Tj.surface(this), 18));
-        card.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
-        card.setMinimumHeight(Tj.dp(this, 56));
-        LinearLayout col = Tj.col(this);
-        col.addView(Tj.text(this, "مخارج الحروف", 16, Tj.ink(this), Tj.uiBold(this)));
-        col.addView(Tj.text(this, "خمسة مواضع عامة وسبعة عشر مخرجًا", 12, Tj.inkSoft(this), Tj.ui(this)));
-        card.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        card.addView(Tj.text(this, "‹", 24, Tj.primary(this), Tj.uiBold(this)));
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, MakharijActivity.class));
-            }
-        });
-        return card;
-    }
+    private View lessonRow(JSONObject l) {
+        final String id = l.optString("id");
+        boolean done = Curriculum.isDone(id);
+        boolean here = id.equals(Curriculum.nextLesson());
 
-    private View stats() {
         LinearLayout row = Tj.row(this);
-        row.setGravity(Gravity.CENTER);
-        row.addView(stat("الأبواب", String.valueOf(Content.chapterList().size())), weight());
-        row.addView(Tj.spacer(this, 1));
-        row.addView(stat("أحكام متحققة", String.valueOf(Content.verifiedRules())), weight());
-        row.addView(Tj.spacer(this, 1));
-        row.addView(stat("مواضع الفهرس", format(Content.indexPositions())), weight());
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(Tj.dp(this, 6), Tj.dp(this, 12), Tj.dp(this, 6), Tj.dp(this, 12));
+        row.setMinimumHeight(Tj.dp(this, 48));
+        if (here) {
+            row.setBackground(Tj.round(this, Tj.alpha(Tj.primary(this), 0.08f), 12));
+        }
+
+        TextView name = Tj.text(this, l.optString("title"), 14, done ? Tj.inkSoft(this) : Tj.ink(this),
+                here ? Tj.uiBold(this) : Tj.ui(this));
+        row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        if (here) {
+            TextView tag = Tj.text(this, "إنت هنا", 11, Tj.primary(this), Tj.uiBold(this));
+            tag.setPadding(Tj.dp(this, 8), 0, Tj.dp(this, 8), 0);
+            row.addView(tag);
+        }
+
+        TextView mark = Tj.text(this, done ? "✓" : "○", 16,
+                done ? Tj.success(this) : Tj.inkSoft(this), Tj.uiBold(this));
+        mark.setGravity(Gravity.CENTER);
+        mark.setMinimumWidth(Tj.dp(this, 32));
+        row.addView(mark);
+
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openLesson(id); }
+        });
         return row;
     }
 
-    private LinearLayout.LayoutParams weight() {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        p.leftMargin = Tj.dp(this, 4);
-        p.rightMargin = Tj.dp(this, 4);
-        return p;
-    }
-
-    private View stat(String label, String value) {
-        LinearLayout c = Tj.col(this);
-        c.setGravity(Gravity.CENTER);
-        c.setBackground(Tj.card(this));
-        c.setPadding(Tj.dp(this, 8), Tj.dp(this, 12), Tj.dp(this, 8), Tj.dp(this, 12));
-        TextView v = Tj.text(this, value, 20, Tj.ink(this), Tj.display(this));
-        v.setGravity(Gravity.CENTER);
-        TextView l = Tj.text(this, label, 12, Tj.inkSoft(this), Tj.ui(this));
-        l.setGravity(Gravity.CENTER);
-        c.addView(v);
-        c.addView(l);
-        return c;
+    private void openLesson(String id) {
+        Intent it = new Intent(this, LessonFlowActivity.class);
+        it.putExtra("lesson", id);
+        startActivity(it);
     }
 
     static String format(int n) {
@@ -172,47 +308,5 @@ public class MainActivity extends BaseActivity {
             if (++c % 3 == 0 && i > 0) sb.append('٬');
         }
         return sb.reverse().toString();
-    }
-
-    private View chapterCard(final JSONObject ch) {
-        int color = Tj.hukm(this, ch.optString("color"));
-        LinearLayout card = Tj.stripeCard(this, color);
-        LinearLayout in = Tj.inner(card);
-
-        LinearLayout top = Tj.row(this);
-        TextView t = Tj.text(this, ch.optString("title"), 20, Tj.ink(this), Tj.uiBold(this));
-        top.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView count = Tj.text(this, Content.rulesOf(ch).size() + " أحكام", 12, Tj.inkSoft(this), Tj.ui(this));
-        top.addView(count);
-        in.addView(top);
-
-        List<JSONObject> rules = Content.rulesOf(ch);
-        if (rules.isEmpty()) {
-            in.addView(Tj.spacer(this, 6));
-            in.addView(Tj.text(this, "قيد التحقق — لم يُعتمد بعد في الفهرس", 12, Tj.inkSoft(this), Tj.ui(this)));
-        } else {
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < rules.size(); i++) {
-                if (i > 0) sb.append(" · ");
-                sb.append(rules.get(i).optString("label"));
-            }
-            in.addView(Tj.spacer(this, 6));
-            TextView list = Tj.text(this, sb.toString(), 12, Tj.inkSoft(this), Tj.ui(this));
-            list.setMaxLines(3);
-            in.addView(list);
-            in.addView(Tj.spacer(this, 8));
-            TextView pos = Tj.text(this, format(Content.chapterPositions(ch)) + " موضعًا في الفهرس",
-                    12, color, Tj.uiBold(this));
-            in.addView(pos);
-        }
-
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent it = new Intent(MainActivity.this, ChaptersActivity.class);
-                it.putExtra("chapter", ch.optString("id"));
-                startActivity(it);
-            }
-        });
-        return card;
     }
 }
