@@ -27,8 +27,7 @@ public class MakharijActivity extends BaseActivity {
         LinearLayout card = Tj.col(this);
         card.setBackground(Tj.round(this, Tj.surface(this), 18));
         card.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
-        TextView t1 = Tj.text(this, meta == null ? "مخارج الحروف" : meta.optString("title", "مخارج الحروف"),
-                18, Tj.ink(this), Tj.display(this));
+        TextView t1 = Tj.text(this, "مخارج الحروف", 18, Tj.ink(this), Tj.display(this));
         card.addView(t1);
         String basis = meta == null ? "" : meta.optString("basis", "");
         if (basis.length() > 0) {
@@ -89,7 +88,7 @@ public class MakharijActivity extends BaseActivity {
         head.setGravity(Gravity.CENTER_VERTICAL);
         TextView name = Tj.text(this, g.optString("name", ""), 18, Tj.ink(this), Tj.display(this));
         head.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView letters = Tj.text(this, join(g.optJSONArray("letters")), 22, Tj.primary(this), Tj.quran(this));
+        TextView letters = Tj.text(this, join(g.optJSONArray("letters")), 18, Tj.primary(this), Tj.uiBold(this));
         head.addView(letters);
         card.addView(head);
 
