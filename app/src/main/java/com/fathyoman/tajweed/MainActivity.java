@@ -263,21 +263,17 @@ public class MainActivity extends BaseActivity {
         }
 
         LinearLayout hc = Tj.col(this);
-        hc.addView(Tj.text(this, "مسار الامتحان", 28, Tj.ink(this), Tj.display(this)));
+        hc.addView(Tj.text(this, "مسار الامتحان", 24, Tj.ink(this), Tj.display(this)));
         holder.addView(hc);
-        holder.addView(Tj.spacer(this, 16));
+        holder.addView(Tj.spacer(this, 10));
 
         int pct = totalInExam == 0 ? 0 : (doneInExam * 100 / totalInExam);
         LinearLayout sum = Tj.col(this);
         sum.setBackground(Tj.card(this));
         sum.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
-        LinearLayout sumTop = Tj.row(this);
-        sumTop.setGravity(Gravity.CENTER_VERTICAL);
-        TextView sumCount = Tj.text(this, doneInExam + " من " + totalInExam + " درس", 20, Tj.ink(this), Tj.uiBold(this));
-        sumTop.addView(sumCount, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        sum.addView(sumTop);
-        TextView sumMeta = Tj.text(this, "6 موضوعات بترتيب المذكرات", 14, Tj.inkSoft(this), Tj.ui(this));
-        sumMeta.setPadding(0, Tj.dp(this, 2), 0, Tj.dp(this, 10));
+        TextView sumMeta = Tj.text(this, "6 موضوعات بترتيب مذكرات الدكتور، و"
+                + Tj.count(totalInExam, "درس", "درسين", "دروس") + " في المسار.", 14, Tj.inkSoft(this), Tj.ui(this));
+        sumMeta.setPadding(0, 0, 0, Tj.dp(this, 10));
         sum.addView(sumMeta);
         LinearLayout bar = Tj.row(this);
         bar.setBackground(Tj.round(this, Tj.surfAlt(this), 999));
@@ -286,9 +282,6 @@ public class MainActivity extends BaseActivity {
         bar.addView(fill, new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(pct, 2) / 100f));
         bar.addView(new View(this), new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(100 - pct, 2) / 100f));
         sum.addView(bar);
-        TextView sumNote = Tj.text(this, "6 موضوعات بترتيب مذكرات الدكتور.", 13, Tj.inkSoft(this), Tj.ui(this));
-        sumNote.setPadding(0, Tj.dp(this, 10), 0, 0);
-        sum.addView(sumNote);
         holder.addView(sum);
         holder.addView(Tj.spacer(this, 16));
 
