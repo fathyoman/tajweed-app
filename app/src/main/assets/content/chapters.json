@@ -80,6 +80,23 @@
   "madd_munfasil": "madd",
   "madd_badal": "madd",
   "madd_lazim_kalimi": "madd",
-  "madd_lazim_harfi": "madd"
+  "madd_lazim_harfi": "madd",
+  "madd_tabeei": "madd",
+  "madd_arid_lilsukun": "madd",
+  "madd_silah_sughra": "madd",
+  "madd_silah_kubra": "madd",
+  "ghunna_mushaddadah": "ghunna",
+  "qalqalah_kubra": "qalqala",
+  "tafkhim_istila": "accent",
+  "lam_shamsiyya": "idghamBila",
+  "lam_qamariyya": "izhar",
+  "sakt": "izhar",
+  "ishmam_sad": "izhar",
+  "waqf_muanaqa": "izhar",
+  "waqf_wasl_awla": "izhar",
+  "waqf_waqf_awla": "izhar",
+  "waqf_jawaz": "izhar",
+  "waqf_la": "izhar",
+  "waqf_lazim": "izhar"
  }
 }
