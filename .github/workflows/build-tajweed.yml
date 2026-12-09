@@ -98,3 +98,14 @@ jobs:
           name: tajweed-screens
           path: shots/
           retention-days: 30
+      - name: publish shots (public)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ls shots/*.png >/dev/null 2>&1; then
+            gh release delete shots-latest -R "$GITHUB_REPOSITORY" --cleanup-tag -y 2>/dev/null || true
+            gh release create shots-latest -R "$GITHUB_REPOSITORY" -t "لقطات آخر بناء" -n "screens from run $GITHUB_RUN_ID" shots/*.png
+          else
+            echo "no shots captured"
+          fi
