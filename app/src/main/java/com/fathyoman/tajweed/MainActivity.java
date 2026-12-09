@@ -24,6 +24,8 @@ public class MainActivity extends BaseActivity {
         root.addView(stats());
         root.addView(Tj.spacer(this, 12));
         root.addView(makharijCard());
+        root.addView(Tj.spacer(this, 12));
+        root.addView(progressCard());
         root.addView(Tj.spacer(this, 20));
 
         LinearLayout head = Tj.row(this);
@@ -88,6 +90,25 @@ public class MainActivity extends BaseActivity {
             }
         });
         card.addView(btn);
+        return card;
+    }
+
+    private View progressCard() {
+        LinearLayout card = Tj.row(this);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setBackground(Tj.round(this, Tj.surface(this), 18));
+        card.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
+        card.setMinimumHeight(Tj.dp(this, 56));
+        LinearLayout col = Tj.col(this);
+        col.addView(Tj.text(this, "التقدّم والاختبار", 16, Tj.ink(this), Tj.uiBold(this)));
+        col.addView(Tj.text(this, "اختبر نفسك في مواضع الفهرس", 12, Tj.inkSoft(this), Tj.ui(this)));
+        card.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        card.addView(Tj.text(this, "‹", 24, Tj.primary(this), Tj.uiBold(this)));
+        card.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, ProgressActivity.class));
+            }
+        });
         return card;
     }
 
