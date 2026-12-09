@@ -54,6 +54,7 @@ public class SourcesActivity extends BaseActivity {
             String variant = r.optString("style_ar");
             if (variant.length() == 0 || "null".equals(variant)) variant = r.optString("mushaf_name_ar");
             if ("null".equals(variant)) variant = "";
+            if (variant.startsWith("المصحف ")) variant = variant.substring("المصحف ".length());
             java.util.List<String> vs = byName.get(nm);
             if (vs == null) { vs = new java.util.ArrayList<>(); byName.put(nm, vs); }
             if (variant.length() > 0 && !vs.contains(variant)) vs.add(variant);
