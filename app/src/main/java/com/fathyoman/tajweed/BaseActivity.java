@@ -62,7 +62,18 @@ public abstract class BaseActivity extends Activity {
 
         body = new FrameLayout(this);
         root.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        body.addView(content());
+        try {
+            body.addView(content());
+        } catch (Throwable t) {
+            // Never die silently: show what broke so it can be read off a screenshot.
+            java.io.StringWriter sw = new java.io.StringWriter();
+            t.printStackTrace(new java.io.PrintWriter(sw));
+            String trace = sw.toString();
+            TextView err = Tj.text(this, "تعذّر عرض هذه الشاشة\n\n" + trace, 12, Tj.ink(this), Tj.ui(this));
+            err.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
+            android.util.Log.e("tajweed", "screen failed: " + title(), t);
+            body.addView(err);
+        }
 
         if (!isInner()) root.addView(buildNav());
 
