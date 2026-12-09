@@ -106,6 +106,13 @@ public class LessonFlowActivity extends BaseActivity {
     private void renderStep() {
         if (body == null) return;
         body.removeAllViews();
+        boolean inExam = ExamPath.has(lessonId);
+        TextView pathTag = Tj.text(this, inExam ? "داخل الامتحان" : "للإضافة للمنهج الكامل", 11,
+                inExam ? Tj.primary(this) : Tj.inkSoft(this), Tj.uiBold(this));
+        pathTag.setBackground(Tj.pill(this, inExam ? Tj.alpha(Tj.primary(this), 0.12f) : Tj.surfAlt(this)));
+        pathTag.setPadding(Tj.dp(this, 10), Tj.dp(this, 4), Tj.dp(this, 10), Tj.dp(this, 4));
+        body.addView(pathTag);
+        body.addView(Tj.spacer(this, 8));
         drawStepBar();
         if (step == 0) stepListen();
         else if (step == 1) stepUnderstand();
@@ -900,4 +907,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-}
+                                  }
