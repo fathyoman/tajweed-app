@@ -45,11 +45,27 @@ public class SourcesActivity extends BaseActivity {
         c.addView(Tj.text(this, "القراء المتاحون:", 13, Tj.ink(this), Tj.uiBold(this)));
         c.addView(Tj.spacer(this, 6));
         JSONArray recs = Curriculum.reciterList();
+        java.util.LinkedHashMap<String, java.util.List<String>> byName = new java.util.LinkedHashMap<>();
         for (int i = 0; i < recs.length(); i++) {
             JSONObject r = recs.optJSONObject(i);
             if (r == null) continue;
-            TextView line = Tj.text(this, iso("• " + Curriculum.reciterLabel(r)), 13, Tj.ink(this), Tj.ui(this));
-            c.addView(line);
+            String nm = r.optString("name_ar");
+            if (nm.length() == 0) nm = r.optString("name_en");
+            String variant = r.optString("style_ar");
+            if (variant.length() == 0) variant = r.optString("mushaf_name_ar");
+            java.util.List<String> vs = byName.get(nm);
+            if (vs == null) { vs = new java.util.ArrayList<>(); byName.put(nm, vs); }
+            if (variant.length() > 0 && !vs.contains(variant)) vs.add(variant);
+        }
+        for (java.util.Map.Entry<String, java.util.List<String>> e : byName.entrySet()) {
+            LinearLayout row = Tj.col(this);
+            row.addView(Tj.text(this, "• " + e.getKey(), 13, Tj.ink(this), Tj.ui(this)));
+            if (e.getValue().size() > 0) {
+                TextView v = Tj.text(this, "متاح: " + android.text.TextUtils.join(" و", e.getValue()), 11, Tj.inkSoft(this), Tj.ui(this));
+                v.setPadding(Tj.dp(this, 14), Tj.dp(this, 2), 0, Tj.dp(this, 4));
+                row.addView(v);
+            }
+            c.addView(row);
         }
         root.addView(c);
 
