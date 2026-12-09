@@ -157,14 +157,23 @@ public class Tj {
     }
 
     /* ---------- views ---------- */
+    /** مقياس حجم النص من الإعدادات: صغير / متوسط / كبير. */
+    public static float textScale() {
+        if (prefs() == null) return 1f;
+        String k = prefs().getString("textScale", "m");
+        if ("s".equals(k)) return 0.92f;
+        if ("l".equals(k)) return 1.15f;
+        return 1f;
+    }
+
     public static TextView text(Context c, String s, float sizeSp, int color, Typeface tf) {
         TextView t = new TextView(c);
         t.setText(s);
-        t.setTextSize(sizeSp);
+        t.setTextSize(sizeSp * textScale());
         t.setTextColor(color);
         if (tf != null) t.setTypeface(tf);
         t.setIncludeFontPadding(false);
-        applyLineHeight(t, sizeSp, tf);
+        applyLineHeight(t, sizeSp * textScale(), tf);
         return t;
     }
 
