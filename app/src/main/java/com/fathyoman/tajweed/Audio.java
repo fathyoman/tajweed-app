@@ -179,4 +179,165 @@ public class Audio {
         }
         playingKey = null;
     }
+
+    /* ---------- أمثلة الدروس: روابط Quran Foundation + نسخة على الجهاز ---------- */
+
+    public interface PlayState {
+        /** state: playing | offline | stopped | error */
+        void onState(String state, String message);
+    }
+
+    public interface LessonDownload {
+        void onProgress(int done, int total, long bytes, long totalBytes);
+        void onDone(boolean ok, String error);
+    }
+
+    private static MediaPlayer ex;
+    private static String playingExample;
+
+    public static String playingExample() { return playingExample; }
+
+    public static File exampleFile(Context c, String reciterId, int surah, int ayah) {
+        File d = new File(c.getFilesDir(), "examples/" + reciterId);
+        if (!d.exists()) d.mkdirs();
+        return new File(d, String.format(java.util.Locale.US, "%03d%03d.mp3", surah, ayah));
+    }
+
+    public static boolean hasExample(Context c, String reciterId, int surah, int ayah) {
+        File f = exampleFile(c, reciterId, surah, ayah);
+        return f.exists() && f.length() > 1024;
+    }
+
+    public static long examplesSize(Context c) {
+        return sizeOf(new File(c.getFilesDir(), "examples"));
+    }
+
+    public static void clearExamples(Context c) {
+        stopExample();
+        delete(new File(c.getFilesDir(), "examples"));
+    }
+
+    public static void stopExample() {
+        playingExample = null;
+        if (ex != null) {
+            try { ex.stop(); } catch (Exception ignored) { }
+            try { ex.release(); } catch (Exception ignored) { }
+            ex = null;
+        }
+    }
+
+    /**
+     * يشغّل المثال: النسخة المحمّلة على الجهاز لو موجودة (أوفلاين)، وإلا من رابط
+     * Quran Foundation مباشرة. لو الشبكة فشلت وبيه نسخة محمّلة، يشتغل عليها.
+     */
+    public static void playExample(final Context c, final String reciterId, final int surah,
+                                   final int ayah, final String url, final PlayState cb) {
+        boolean local = hasExample(c, reciterId, surah, ayah);
+        playSource(c, reciterId, surah, ayah, url, cb, local);
+    }
+
+    private static void playSource(final Context c, final String reciterId, final int surah,
+                                   final int ayah, final String url, final PlayState cb, final boolean local) {
+        stopExample();
+        try {
+            ex = new MediaPlayer();
+            ex.setAudioAttributes(new android.media.AudioAttributes.Builder()
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA).build());
+            if (local) ex.setDataSource(exampleFile(c, reciterId, surah, ayah).getAbsolutePath());
+            else ex.setDataSource(url);
+            ex.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                @Override public void onPrepared(MediaPlayer mp) {
+                    mp.start();
+                    playingExample = reciterId + ":" + surah + ":" + ayah;
+                    cb.onState(local ? "offline" : "playing", null);
+                }
+            });
+            ex.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override public void onCompletion(MediaPlayer mp) {
+                    playingExample = null;
+                    cb.onState("stopped", null);
+                }
+            });
+            ex.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+                @Override public boolean onError(MediaPlayer mp, int what, int extra) {
+                    playingExample = null;
+                    if (!local && hasExample(c, reciterId, surah, ayah)) {
+                        playSource(c, reciterId, surah, ayah, url, cb, true);
+                    } else {
+                        cb.onState("error", "مش قادر يشغّل المثال دلوقتي");
+                    }
+                    return true;
+                }
+            });
+            ex.prepareAsync();
+        } catch (Exception e) {
+            playingExample = null;
+            cb.onState("error", "مش قادر يشغّل المثال دلوقتي");
+        }
+    }
+
+    /** ينزّل أمثلة درس واحد للقارئ المختار في مساحة التطبيق الداخلية. */
+    public static void downloadExamples(final Context c, final org.json.JSONArray examples,
+                                        final String reciterId, final LessonDownload cb) {
+        new Thread(new Runnable() {
+            @Override public void run() {
+                int total = examples == null ? 0 : examples.length();
+                long totalBytes = 0;
+                for (int i = 0; i < total; i++) {
+                    JSONObject ex0 = examples.optJSONObject(i);
+                    JSONObject a = ex0 == null ? null : ex0.optJSONObject("audio");
+                    JSONObject one = a == null ? null : a.optJSONObject(reciterId);
+                    if (one != null) totalBytes += one.optLong("bytes");
+                }
+                int done = 0;
+                long got = 0;
+                for (int i = 0; i < total; i++) {
+                    JSONObject ex0 = examples.optJSONObject(i);
+                    if (ex0 == null) continue;
+                    int surah = ex0.optInt("surah");
+                    int ayah = ex0.optInt("ayah");
+                    JSONObject a = ex0.optJSONObject("audio");
+                    JSONObject one = a == null ? null : a.optJSONObject(reciterId);
+                    if (one == null) continue;
+                    String url = one.optString("url");
+                    if (url.length() == 0) continue;
+                    if (hasExample(c, reciterId, surah, ayah)) { done++; continue; }
+                    String err = fetchTo(c, url, exampleFile(c, reciterId, surah, ayah));
+                    if (err != null) { cb.onDone(false, err); return; }
+                    done++;
+                    got += one.optLong("bytes");
+                    cb.onProgress(done, total, got, totalBytes);
+                }
+                cb.onDone(true, null);
+            }
+        }).start();
+    }
+
+    private static String fetchTo(Context c, String url, File out) {
+        HttpURLConnection con = null;
+        try {
+            File part = new File(out.getAbsolutePath() + ".part");
+            con = (HttpURLConnection) new URL(url).openConnection();
+            con.setConnectTimeout(20000);
+            con.setReadTimeout(30000);
+            con.setRequestProperty("User-Agent", "tajweed-app/0.3");
+            con.connect();
+            int code = con.getResponseCode();
+            if (code != 200 && code != 206) { con.disconnect(); return "HTTP " + code; }
+            InputStream in = con.getInputStream();
+            FileOutputStream fo = new FileOutputStream(part);
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = in.read(buf)) > 0) fo.write(buf, 0, n);
+            fo.close();
+            in.close();
+            if (!part.renameTo(out)) return "تعذر الحفظ";
+            return null;
+        } catch (Exception e) {
+            return e.getClass().getSimpleName();
+        } finally {
+            if (con != null) con.disconnect();
+        }
+    }
 }
