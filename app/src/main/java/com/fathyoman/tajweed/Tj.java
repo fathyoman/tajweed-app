@@ -168,7 +168,7 @@ public class Tj {
 
     private static void applyLineHeight(TextView t, float sizeSp, Typeface tf) {
         float target = lineHeightSp(sizeSp, tf) * t.getResources().getDisplayMetrics().scaledDensity;
-        Paint.FontMetrics fm = t.getPaint().getFontMetrics(null);
+        Paint.FontMetrics fm = t.getPaint().getFontMetrics();
         float natural = fm.descent - fm.ascent;
         t.setLineSpacing(Math.max(0f, target - natural), 1f);
     }
