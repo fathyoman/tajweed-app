@@ -117,17 +117,6 @@ public class ReaderActivity extends BaseActivity {
             sb.append(" ﴿").append(toArabic(i)).append("﴾ ");
         }
 
-        TextView t = new TextView(this);
-        t.setText(sb, TextView.BufferType.SPANNABLE);
-        t.setTextSize(size);
-        t.setTextColor(Tj.ink(this));
-        t.setTypeface(Tj.quran(this));
-        t.setTextDirection(View.TEXT_DIRECTION_RTL);
-        t.setLineSpacing(0f, 2.1f);
-        if (Build.VERSION.SDK_INT >= 23) t.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
-        if (Build.VERSION.SDK_INT >= 26) t.setJustificationMode(Layout.JUSTIFICATION_MODE_INTER_WORD);
-        textHolder.addView(t);
-
         if (!legend.isEmpty()) {
             LinearLayout key = Tj.row(this);
             key.setPadding(0, Tj.dp(this, 10), 0, 0);
@@ -150,6 +139,17 @@ public class ReaderActivity extends BaseActivity {
             }
             textHolder.addView(key);
         }
+
+        TextView t = new TextView(this);
+        t.setText(sb, TextView.BufferType.SPANNABLE);
+        t.setTextSize(size);
+        t.setTextColor(Tj.ink(this));
+        t.setTypeface(Tj.quran(this));
+        t.setTextDirection(View.TEXT_DIRECTION_RTL);
+        t.setLineSpacing(0f, 1.85f);
+        if (Build.VERSION.SDK_INT >= 23) t.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
+        if (Build.VERSION.SDK_INT >= 26) t.setJustificationMode(Layout.JUSTIFICATION_MODE_INTER_WORD);
+        textHolder.addView(t);
 
         textHolder.addView(Tj.spacer(this, 12));
         LinearLayout foot = Tj.row(this);
