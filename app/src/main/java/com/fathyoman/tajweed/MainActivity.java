@@ -37,6 +37,7 @@ public class MainActivity extends BaseActivity {
         if (getIntent().hasExtra("path")) {
             Tj.prefs().edit().putString("path", getIntent().getStringExtra("path")).apply();
         }
+        setTitleText(title());   // العنوان بيتحسب بعد ما نعرف المسار والحالة
         holder = Tj.col(this);
         return scroll(holder);
     }
@@ -547,4 +548,4 @@ public class MainActivity extends BaseActivity {
         }
         return sb.reverse().toString();
     }
-}
+    }
