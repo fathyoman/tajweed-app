@@ -60,6 +60,10 @@ adb shell cmd uimode night no
 
 adb logcat -d > "$S/logcat.txt" || true
 if adb shell pm list packages | grep -q "$P"; then echo "installed ok"; else echo "NOT INSTALLED"; exit 1; fi
+echo "== native / crash buffer"
+adb logcat -d -b crash 2>/dev/null | tail -40 || true
+echo "== fatal signals"
+grep -E "Fatal signal|tombstone|libc  *:|DEBUG   :" "$S/logcat.txt" | tail -20 || true
 echo "== crash detail"
 grep -B2 -A14 "FATAL EXCEPTION" "$S/logcat.txt" || echo "no FATAL EXCEPTION in logcat"
 echo "== app log tail"
