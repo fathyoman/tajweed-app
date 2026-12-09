@@ -1,0 +1,125 @@
+{
+ "app": {
+  "name": "أحكام التجويد",
+  "terms": "التطبيق مجاني بالكامل: بلا إعلانات، بلا بيع، بلا اشتراك.",
+  "data": "الأحكام والمصادر العلمية بمصادرها المسمّاة، ونص المصحف من tanzil.net."
+ },
+ "quran": {
+  "text": "نص المصحف العثماني: tanzil.net (quran-uthmani)",
+  "note": "6236 آية، 114 سورة"
+ },
+ "audio": [
+  {
+   "id": "husary_murattal",
+   "name": "محمود خليل الحصري",
+   "edition": "حفص عن عاصم — مرتل",
+   "package": "basic",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/",
+   "attribution": "التلاوة: محمود خليل الحصري — mp3quran.net",
+   "license": "Copyrights: All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "licenseSource": "https://www.mp3quran.net/privacy-en.html"
+  },
+  {
+   "id": "minshawy_murattal",
+   "name": "محمد صديق المنشاوي",
+   "edition": "حفص عن عاصم — مرتل",
+   "package": "basic",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/",
+   "attribution": "التلاوة: محمد صديق المنشاوي — mp3quran.net",
+   "license": "Copyrights: All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "licenseSource": "https://www.mp3quran.net/privacy-en.html"
+  },
+  {
+   "id": "hudhaify_murattal",
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "edition": "حفص عن عاصم — مرتل",
+   "package": "basic",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/",
+   "attribution": "التلاوة: علي بن عبدالرحمن الحذيفي — mp3quran.net",
+   "license": "Copyrights: All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "licenseSource": "https://www.mp3quran.net/privacy-en.html"
+  },
+  {
+   "id": "minshawy_teacher",
+   "name": "محمد صديق المنشاوي",
+   "edition": "حفص عن عاصم — المصحف المعلم",
+   "package": "teaching",
+   "source": "mp3quran.net",
+   "server": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r3/",
+   "attribution": "التلاوة: محمد صديق المنشاوي (المصحف المعلم) — mp3quran.net",
+   "license": "Copyrights: All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "licenseSource": "https://www.mp3quran.net/privacy-en.html"
+  },
+  {
+   "id": "suwaid_muallim",
+   "name": "أيمن رشدي سويد",
+   "edition": "حفص عن عاصم — المصحف المعلم",
+   "package": "teaching",
+   "source": "mp3quran.net",
+   "server": "https://server15.mp3quran.net/a-rushdi/Almusshaf-Al-Mo-lim/",
+   "attribution": "التلاوة: أيمن رشدي سويد (المصحف المعلم) — mp3quran.net",
+   "license": "Copyrights: All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.",
+   "licenseSource": "https://www.mp3quran.net/privacy-en.html"
+  }
+ ],
+ "audioRights": {
+  "basis": "mp3quran.net — بيان مكتوب صريح: «All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.»",
+  "source": "https://www.mp3quran.net/privacy-en.html",
+  "note": "البيان يسمح بالنسخ واستخدام الروابط، ولا يثبت ملكية الأداء؛ فالنسبة لكل قارئ مكتوبة هنا.",
+  "everyayah": "ترخيص everyayah (CC BY-NC) غير محقق من المصدر الأول، فمش معتمد كسند، ومفيش أي مادة من مصدره في التطبيق."
+ },
+ "deferred": [
+  {
+   "id": "husary_muallim",
+   "name": "محمود خليل الحصري",
+   "edition": "المصحف المعلم (آية بآية)",
+   "package": "teaching",
+   "source": "everyayah.com",
+   "server": "https://everyayah.com/data/Husary_Muallim_128kbps/zips/",
+   "file": "husary_muallim.json",
+   "container": "zip",
+   "verified": 114,
+   "failed": 0,
+   "MB": 2626.3,
+   "status": "حقوق غير محققة — مصدره everyayah وحده، مش داخل النسخة المسلّمة"
+  }
+ ],
+ "works": [
+  {
+   "work": "المقدمة الجزرية (المقدمة فيما يجب على قارئ القرآن أن يعلمه)",
+   "author": "محمد بن الجزري (ت 833هـ)",
+   "edition": "النص المحقق بتحقيق د. غانم قدوري الحمد (107 أبيات)",
+   "url": "https://almohtady.com/al-muqaddima-al-jazariyya"
+  },
+  {
+   "work": "تحفة الأطفال والغلمان في تجويد القرآن",
+   "author": "سليمان بن حسين الجمزوري (ت 1208هـ)"
+  },
+  {
+   "work": "التجويد المصور",
+   "author": "أيمن رشدي سويد"
+  },
+  {
+   "work": "النشر في القراءات العشر",
+   "author": "ابن الجزري (ت 833هـ)"
+  }
+ ],
+ "citationPolicy": "كل حكم هنا له مصدر مسمّى. رقم البيت متحقق للجزرية لأن نصها المحقق منقول حرفاً وحركة؛ صفحات «التجويد المصور» و«النشر» غير محققة لأني لم أفتح أصلاً مطبوعاً، ومكتوب ذلك صريحاً في حقل status.",
+ "fonts": [
+  {
+   "name": "Amiri Quran",
+   "license": "SIL Open Font License 1.1"
+  },
+  {
+   "name": "Noto Naskh Arabic",
+   "license": "SIL Open Font License 1.1"
+  },
+  {
+   "name": "Noto Kufi Arabic",
+   "license": "SIL Open Font License 1.1"
+  }
+ ]
+}
