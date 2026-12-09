@@ -110,6 +110,48 @@ public class Audio {
 
     public static String playingKey() { return playingKey; }
 
+    private static String playingUrl;
+
+    public static String playingUrl() { return playingUrl; }
+
+    /** Streams one URL (per-ayah mp3). Returns false when the source cannot be opened. */
+    public static boolean playUrl(final Context c, String url, final Runnable onEnd) {
+        stopUrl();
+        try {
+            player = new MediaPlayer();
+            player.setAudioAttributes(new android.media.AudioAttributes.Builder()
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA).build());
+            player.setDataSource(url);
+            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override public void onCompletion(MediaPlayer mp) {
+                    playingUrl = null;
+                    if (onEnd != null) onEnd.run();
+                }
+            });
+            player.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                @Override public void onPrepared(MediaPlayer mp) { mp.start(); }
+            });
+            player.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+                @Override public boolean onError(MediaPlayer mp, int what, int extra) {
+                    playingUrl = null;
+                    return true;
+                }
+            });
+            player.prepareAsync();
+            playingUrl = url;
+            return true;
+        } catch (Exception e) {
+            playingUrl = null;
+            return false;
+        }
+    }
+
+    public static void stopUrl() {
+        if (playingUrl != null) stop();
+        playingUrl = null;
+    }
+
     public static void play(Context c, String reciter, int surah, final Runnable onEnd) {
         stop();
         try {
