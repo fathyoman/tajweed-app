@@ -50,6 +50,8 @@ open .LessonActivity --es rule noon_ikhfa
 shot 04-lesson 5
 open .ReaderActivity --ei surah 1
 shot 05-reader 6
+open .ReaderActivity --ei surah 2
+shot 09-reader-baqarah 8
 open .PlayerActivity
 shot 06-player 6
 open .SettingsActivity
