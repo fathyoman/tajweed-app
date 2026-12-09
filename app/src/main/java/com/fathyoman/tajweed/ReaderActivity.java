@@ -347,7 +347,6 @@ public class ReaderActivity extends BaseActivity {
         t.setTextColor(Tj.ink(this));
         t.setTypeface(Tj.quran(this));
         t.setTextDirection(View.TEXT_DIRECTION_RTL);
-        t.setLineSpacing(0f, 1.65f);
         if (Build.VERSION.SDK_INT >= 23) t.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
         t.setGravity(Gravity.RIGHT);
         textHolder.addView(t);
@@ -384,10 +383,8 @@ public class ReaderActivity extends BaseActivity {
         b.show();
     }
 
+    /** أرقام غربية في كل التطبيق (قرار المراجعة: نظام واحد للأرقام). */
     static String toArabic(int n) {
-        String digits = "٠١٢٣٤٥٦٧٨٩";
-        StringBuilder sb = new StringBuilder();
-        for (char c : String.valueOf(n).toCharArray()) sb.append(digits.charAt(c - '0'));
-        return sb.toString();
+        return String.valueOf(n);
     }
 }
