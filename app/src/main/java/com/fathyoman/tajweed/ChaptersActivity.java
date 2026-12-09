@@ -69,7 +69,6 @@ public class ChaptersActivity extends BaseActivity {
         }
         chips.removeAllViews();
         chips.addView(row);
-        chips.post(new Runnable() { @Override public void run() { chips.scrollTo(0, 0); } });
     }
 
     private void renderList() {
