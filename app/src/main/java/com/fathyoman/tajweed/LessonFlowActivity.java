@@ -188,13 +188,37 @@ public class LessonFlowActivity extends BaseActivity {
         final JSONArray examples = audio == null ? null : audio.optJSONArray("examples");
 
         if (examples == null || examples.length() == 0) {
+            String firstRuleId = firstRule();
+            int[] idx = firstRuleId == null ? null : sample(firstRuleId);
             LinearLayout c = card();
-            c.addView(Tj.text(this, "الدرس ده مفاهيمي", 16, Tj.ink(this), Tj.uiBold(this)));
-            TextView note = Tj.text(this, "مفيش موضع محدد يتسمع عليه هنا. نفهم القاعدة الأول، وبعدها نشوفها شغالة في الدروس اللي بعدها.",
-                    13, Tj.inkSoft(this), Tj.ui(this));
-            note.setLineSpacing(0f, 1.7f);
-            note.setPadding(0, Tj.dp(this, 6), 0, 0);
-            c.addView(note);
+            if (idx == null) {
+                c.addView(Tj.text(this, "الدرس ده مفاهيمي", 16, Tj.ink(this), Tj.uiBold(this)));
+                TextView note = Tj.text(this, "مفيش موضع محدد يتسمع عليه هنا. نفهم القاعدة الأول، وبعدها نشوفها شغالة في الدروس اللي بعدها.",
+                        13, Tj.inkSoft(this), Tj.ui(this));
+                note.setLineSpacing(0f, 1.7f);
+                note.setPadding(0, Tj.dp(this, 6), 0, 0);
+                c.addView(note);
+            } else {
+                c.addView(Tj.text(this, "الموضع من الفهرس", 16, Tj.ink(this), Tj.uiBold(this)));
+                TextView note = Tj.text(this, "مفيش تسجيل صوتي مربوط بالدرس ده لحد الآن. الموضع الملوّن تحت هو اللي عليه الحكم، وتقدر تسمعه من مصحفك أو من تبويب المصحف.",
+                        13, Tj.inkSoft(this), Tj.ui(this));
+                note.setLineSpacing(0f, 1.7f);
+                note.setPadding(0, Tj.dp(this, 6), 0, 0);
+                c.addView(note);
+                c.addView(Tj.spacer(this, 12));
+                TextView q = new TextView(this);
+                q.setText(mushaf(idx[0], idx[1], firstRuleId, null));
+                q.setTextSize(28);
+                q.setTextColor(Tj.ink(this));
+                q.setTypeface(Tj.quran(this));
+                q.setTextDirection(View.TEXT_DIRECTION_RTL);
+                q.setLineSpacing(0f, 1.75f);
+                c.addView(q);
+                c.addView(Tj.spacer(this, 6));
+                c.addView(Tj.text(this, "سورة " + Content.surahName(idx[0]) + " · آية "
+                        + ReaderActivity.toArabic(idx[1]) + " · الموضع الملوّن هو "
+                        + Tj.hukmName(Content.colorKey(firstRuleId)), 11, Tj.inkSoft(this), Tj.ui(this)));
+            }
             body.addView(c);
             addNext("فهمت، كمّل");
             return;
