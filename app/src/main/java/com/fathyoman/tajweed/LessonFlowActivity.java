@@ -168,56 +168,215 @@ public class LessonFlowActivity extends BaseActivity {
         body.addView(Tj.text(this, "اسمع", 13, Tj.primary(this), Tj.uiBold(this)));
         body.addView(Tj.spacer(this, 6));
 
-        LinearLayout c = card();
-        c.addView(Tj.text(this, "الصوت جاي", 16, Tj.ink(this), Tj.uiBold(this)));
-        TextView note = Tj.text(this,
-                "بنحضّر تسجيلات بترخيص مكتوب. لحد ما توصل، اسمع المثال ده من مصحفك أو من قارئك المفضّل.",
-                13, Tj.inkSoft(this), Tj.ui(this));
-        note.setLineSpacing(0f, 1.7f);
-        note.setPadding(0, Tj.dp(this, 6), 0, 0);
-        c.addView(note);
+        JSONObject audio = Curriculum.audioFor(lessonId);
+        final JSONArray examples = audio == null ? null : audio.optJSONArray("examples");
 
-        String rule = firstRule();
-        final int[] sample = rule == null ? null : sample(rule);
-        if (sample != null) {
-            c.addView(Tj.spacer(this, 12));
-            TextView q = new TextView(this);
-            q.setText(mushaf(sample[0], sample[1], rule, null));
-            q.setTextSize(28);
-            q.setTextColor(Tj.ink(this));
-            q.setTypeface(Tj.quran(this));
-            q.setTextDirection(View.TEXT_DIRECTION_RTL);
-            q.setLineSpacing(0f, 1.75f);
-            c.addView(q);
-            c.addView(Tj.spacer(this, 6));
-            c.addView(Tj.text(this, "سورة " + Content.surahName(sample[0]) + " · آية "
-                    + ReaderActivity.toArabic(sample[1]) + " · الموضع الملوّن هو "
-                    + Tj.hukmName(Content.colorKey(rule)), 11, Tj.inkSoft(this), Tj.ui(this)));
-        } else {
-            c.addView(Tj.spacer(this, 10));
-            c.addView(Tj.text(this, "الدرس ده مفاهيمي، مفيش فيه موضع محدد يتسمع عليه.",
-                    12, Tj.inkSoft(this), Tj.ui(this)));
+        if (examples == null || examples.length() == 0) {
+            LinearLayout c = card();
+            c.addView(Tj.text(this, "الدرس ده مفاهيمي", 16, Tj.ink(this), Tj.uiBold(this)));
+            TextView note = Tj.text(this, "مفيش موضع محدد يتسمع عليه هنا. نفهم القاعدة الأول، وبعدها نشوفها شغالة في الدروس اللي بعدها.",
+                    13, Tj.inkSoft(this), Tj.ui(this));
+            note.setLineSpacing(0f, 1.7f);
+            note.setPadding(0, Tj.dp(this, 6), 0, 0);
+            c.addView(note);
+            body.addView(c);
+            addNext("فهمت، كمّل");
+            return;
         }
-        body.addView(c);
+
+        if (exIndex >= examples.length()) exIndex = 0;
+        final JSONObject ex = examples.optJSONObject(exIndex);
+        final JSONArray recs = exampleReciters(ex);
+        if (recs.length() == 0) {
+            LinearLayout c = card();
+            c.addView(Tj.text(this, "مفيش تسجيل متاح للمثال ده", 15, Tj.ink(this), Tj.uiBold(this)));
+            body.addView(c);
+            addNext("فهمت، كمّل");
+            return;
+        }
+        if (reciterId == null || indexOfReciter(recs, reciterId) < 0) {
+            reciterId = recs.optJSONObject(0).optString("reciter_id");
+        }
+        final JSONObject rec = Curriculum.audioReciter(reciterId);
+        final int surah = ex.optInt("surah");
+        final int ayah = ex.optInt("ayah");
+        final String rule = ex.optString("rule_id");
+        final String url = urlOf(ex, reciterId);
+        final String key = reciterId + ":" + surah + ":" + ayah;
+        final boolean playing = key.equals(Audio.playingExample());
+        final boolean cached = Audio.hasExample(this, reciterId, surah, ayah);
+
+        /* الآية مع تظليل الموضع */
+        LinearLayout qc = card();
+        TextView q = new TextView(this);
+        q.setText(mushaf(surah, ayah, rule, null));
+        q.setTextSize(28);
+        q.setTextColor(Tj.ink(this));
+        q.setTypeface(Tj.quran(this));
+        q.setTextDirection(View.TEXT_DIRECTION_RTL);
+        q.setLineSpacing(0f, 1.75f);
+        qc.addView(q);
+        qc.addView(Tj.spacer(this, 6));
+        qc.addView(Tj.text(this, "سورة " + Content.surahName(surah) + " · آية " + ReaderActivity.toArabic(ayah)
+                + " · الموضع الملوّن هو " + Tj.hukmName(Content.colorKey(rule)), 11, Tj.inkSoft(this), Tj.ui(this)));
+        body.addView(qc);
+
+        /* المشغّل + النسبة */
+        body.addView(Tj.spacer(this, 12));
+        LinearLayout pc = card();
+        pc.addView(Tj.text(this, "تلاوة: " + Curriculum.reciterLabel(rec), 13, Tj.ink(this), Tj.uiBold(this)));
+        TextView state = Tj.text(this,
+                playing ? (cached ? "بيشتغل من النسخة المحمّلة على الجهاز (من غير نت)" : "بيشتغل من الشبكة")
+                        : (cached ? "محمّل على الجهاز · جاهز من غير نت" : "من الشبكة وقت التشغيل"),
+                11, playing ? Tj.primary(this) : Tj.inkSoft(this), Tj.ui(this));
+        state.setPadding(0, Tj.dp(this, 6), 0, Tj.dp(this, 8));
+        pc.addView(state);
+
+        LinearLayout row = Tj.row(this);
+        row.addView(chip(playing ? "إيقاف" : "اسمع", true, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (playing) {
+                    Audio.stopExample();
+                    renderStep();
+                } else {
+                    Audio.playExample(LessonFlowActivity.this, reciterId, surah, ayah, url, new Audio.PlayState() {
+                        @Override public void onState(String st, String msg) {
+                            if ("error".equals(st) && msg != null) Tj.toast(LessonFlowActivity.this, msg);
+                            renderStep();
+                        }
+                    });
+                }
+            }
+        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(Tj.spacer(this, 1));
+        row.addView(chip("غيّر القارئ", false, new View.OnClickListener() {
+            @Override public void onClick(View v) { pickReciter(recs); }
+        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        pc.addView(row);
+
+        /* التحميل للأوفلاين */
+        pc.addView(Tj.spacer(this, 12));
+        long bytes = lessonBytes(examples, reciterId);
+        if (cached) {
+            TextView del = chip("امسح التحميل", false, new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Audio.clearExamples(LessonFlowActivity.this);
+                    renderStep();
+                }
+            });
+            pc.addView(del);
+        } else {
+            pc.addView(Tj.text(this, "حجم الأمثلة: " + kb(bytes), 11, Tj.inkSoft(this), Tj.ui(this)));
+            pc.addView(Tj.spacer(this, 6));
+            final TextView dl = chip("تحميل للاستخدام من غير نت", false, null);
+            dl.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    dl.setText("بينزّل…");
+                    dl.setEnabled(false);
+                    Audio.downloadExamples(LessonFlowActivity.this, examples, reciterId, new Audio.LessonDownload() {
+                        @Override public void onProgress(int done, int total, long got, long totalBytes) {
+                            dl.setText("بينزّل " + done + " من " + total);
+                        }
+                        @Override public void onDone(boolean ok, String error) {
+                            if (!ok) Tj.toast(LessonFlowActivity.this, "التحميل وقف: " + (error == null ? "" : error));
+                            renderStep();
+                        }
+                    });
+                }
+            });
+            pc.addView(dl);
+        }
+        body.addView(pc);
+
+        if (examples.length() > 1) {
+            body.addView(Tj.spacer(this, 10));
+            body.addView(chip("المثال " + ReaderActivity.toArabic(exIndex + 1) + " من " + ReaderActivity.toArabic(examples.length()) + " · اللي بعده", false, new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Audio.stopExample();
+                    exIndex = (exIndex + 1) % examples.length();
+                    renderStep();
+                }
+            }));
+        }
+
         addNext("فهمت، كمّل");
     }
 
-    private String shortName(String name) {
-        int i = name.indexOf("—");
-        return (i > 0 ? name.substring(0, i) : name).trim();
+    private TextView chip(String text, boolean filled, View.OnClickListener l) {
+        TextView b = Tj.text(this, text, 13, filled ? Tj.onPrimary(this) : Tj.ink(this),
+                filled ? Tj.uiBold(this) : Tj.ui(this));
+        b.setGravity(Gravity.CENTER);
+        b.setBackground(filled ? Tj.pill(this, Tj.primary(this)) : Tj.round(this, Tj.surfAlt(this), 999));
+        b.setPadding(Tj.dp(this, 14), Tj.dp(this, 10), Tj.dp(this, 14), Tj.dp(this, 10));
+        b.setMinimumHeight(Tj.dp(this, 44));
+        if (l != null) b.setOnClickListener(l);
+        return b;
     }
 
-    private String defaultReciter(JSONObject audio) {
-        if (audio == null) return null;
-        JSONArray rec = Curriculum.reciterList();
-        for (int i = 0; i < rec.length(); i++) {
-            JSONObject r = rec.optJSONObject(i);
-            if (r == null) continue;
-            String id = r.optString("id");
-            if (audio.has(id)) return id;
+    /** القراء المتاحين للمثال ده (من اللي في ملف الصوت فعلًا). */
+    private JSONArray exampleReciters(JSONObject ex) {
+        JSONArray out = new JSONArray();
+        if (ex == null) return out;
+        JSONObject map = ex.optJSONObject("audio");
+        if (map == null) return out;
+        JSONArray all = Curriculum.reciterList();
+        for (int i = 0; i < all.length(); i++) {
+            JSONObject r = all.optJSONObject(i);
+            if (r != null && map.has(r.optString("reciter_id"))) out.put(r);
         }
-        java.util.Iterator<String> it = audio.keys();
-        return it.hasNext() ? it.next() : null;
+        return out;
+    }
+
+    private int indexOfReciter(JSONArray recs, String id) {
+        for (int i = 0; i < recs.length(); i++) {
+            JSONObject r = recs.optJSONObject(i);
+            if (r != null && id.equals(r.optString("reciter_id"))) return i;
+        }
+        return -1;
+    }
+
+    private String urlOf(JSONObject ex, String id) {
+        JSONObject map = ex == null ? null : ex.optJSONObject("audio");
+        JSONObject one = map == null ? null : map.optJSONObject(id);
+        return one == null ? null : one.optString("url");
+    }
+
+    private long lessonBytes(JSONArray examples, String id) {
+        long n = 0;
+        for (int i = 0; i < examples.length(); i++) {
+            JSONObject ex0 = examples.optJSONObject(i);
+            JSONObject map = ex0 == null ? null : ex0.optJSONObject("audio");
+            JSONObject one = map == null ? null : map.optJSONObject(id);
+            if (one != null) n += one.optLong("bytes");
+        }
+        return n;
+    }
+
+    private String kb(long bytes) {
+        if (bytes <= 0) return "—";
+        long kb = Math.max(1, Math.round(bytes / 1024.0));
+        if (kb < 1024) return ReaderActivity.toArabic((int) kb) + " ك.ب";
+        return String.format(java.util.Locale.US, "%.1f", kb / 1024.0) + " م.ب";
+    }
+
+    private void pickReciter(final JSONArray recs) {
+        final String[] names = new String[recs.length()];
+        for (int i = 0; i < recs.length(); i++) {
+            names[i] = Curriculum.reciterLabel(recs.optJSONObject(i));
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("اختار القارئ")
+                .setItems(names, new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int which) {
+                        JSONObject r = recs.optJSONObject(which);
+                        if (r != null) {
+                            Audio.stopExample();
+                            reciterId = r.optString("reciter_id");
+                            renderStep();
+                        }
+                    }
+                })
+                .show();
     }
 
     /* ---------- ٢) افهم ---------- */
