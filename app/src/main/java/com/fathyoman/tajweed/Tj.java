@@ -25,7 +25,7 @@ public class Tj {
             INK_D = 0xFFEFE7D4, INKSOFT_D = 0xFFA3ABC4, LINE_D = 0xFF2E3960, PRIMARY_D = 0xFF8FB0F0,
             ONPRIMARY_D = 0xFF0E1530, ACCENT_D = 0xFFE58A74, GOLD_D = 0xFFD8B25A, SUCCESS_D = 0xFF6FCB98;
 
-    private static Typeface fQuran, fDisplay, fUi, fUiBold;
+    private static Typeface fQuran, fDisplay, fUi, fUiBold, fUiKufi, fUiAmiri, fUiBoldBase;
     private static SharedPreferences prefs;
 
     public static void init(Context c) {
@@ -100,12 +100,32 @@ public class Tj {
         if (fDisplay == null) fDisplay = Typeface.createFromAsset(c.getAssets(), "fonts/NotoKufiArabic.ttf");
         return fDisplay;
     }
+    /** خط القراءة المختار في الإعدادات: naskh (افتراضي) / kufi / amiri. الآيات مش بتتأثر — دايماً Uthmani. */
+    public static String fontKey() {
+        String k = prefs().getString("uiFont", "naskh");
+        return k == null || k.length() == 0 ? "naskh" : k;
+    }
+
     public static Typeface ui(Context c) {
+        String k = fontKey();
+        if ("kufi".equals(k)) {
+            if (fUiKufi == null) fUiKufi = Typeface.createFromAsset(c.getAssets(), "fonts/NotoKufiArabic.ttf");
+            return fUiKufi;
+        }
+        if ("amiri".equals(k)) {
+            if (fUiAmiri == null) fUiAmiri = Typeface.createFromAsset(c.getAssets(), "fonts/AmiriQuran-Regular.ttf");
+            return fUiAmiri;
+        }
         if (fUi == null) fUi = Typeface.createFromAsset(c.getAssets(), "fonts/NotoNaskhArabic.ttf");
         return fUi;
     }
+
     public static Typeface uiBold(Context c) {
-        if (fUiBold == null) fUiBold = Typeface.create(ui(c), Typeface.BOLD);
+        Typeface base = ui(c);
+        if (fUiBold == null || fUiBoldBase != base) {
+            fUiBold = Typeface.create(base, Typeface.BOLD);
+            fUiBoldBase = base;
+        }
         return fUiBold;
     }
 
@@ -148,22 +168,33 @@ public class Tj {
         return t;
     }
 
+    /* ---------- سلم الطباعة (sp) — مصدر واحد لكل مقاسات النص ---------- */
+    public static final float T_TITLE = 28, T_BAR = 20, T_PAGE = 24, T_CARD = 18, T_ROW = 16,
+            T_READ = 17, T_SECOND = 16, T_META = 14, T_SMALL = 13, T_TAB = 12, T_AYAH = 26, T_AYAH_TAFSIR = 28;
+    /* المسافات (dp) */
+    public static final float S_SCREEN = 16, S_CARD = 16, S_BETWEEN_CARDS = 12, S_SECTION = 20, S_TIGHT = 4;
+
     /** ارتفاع السطر بالـsp لكل مقاس، من سلم الطباعة في مواصفات الواجهة. */
     private static float lineHeightSp(float sizeSp, Typeface tf) {
         if (tf != null && tf == fQuran) return sizeSp * 2f;   // سطر الآية
         int s = Math.round(sizeSp);
-        if (s >= 28) return 36;
-        if (s >= 24) return 34;
-        if (s >= 22) return 32;
-        if (s >= 20) return 28;
-        if (s >= 18) return 26;
-        if (s >= 17) return 28;
-        if (s >= 16) return 24;
-        if (s >= 15) return 22;
-        if (s >= 14) return 22;
-        if (s >= 13) return 20;
-        if (s >= 12) return 16;
-        return Math.round(sizeSp * 1.4f);
+        switch (s) {
+            case 28: return 36;
+            case 26: return 34;
+            case 24: return 32;
+            case 22: return 30;
+            case 20: return 28;
+            case 18: return 26;
+            case 17: return 28;
+            case 16: return 26;
+            case 15: return 24;
+            case 14: return 22;
+            case 13: return 20;
+            case 12: return 18;
+            case 11: return 16;
+            case 10: return 15;
+            default: return Math.round(sizeSp * 1.6f);
+        }
     }
 
     private static void applyLineHeight(TextView t, float sizeSp, Typeface tf) {
