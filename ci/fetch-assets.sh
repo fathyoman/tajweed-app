@@ -30,3 +30,21 @@ fetch "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/N
   "$A/fonts/NotoNaskhArabic.ttf" 67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f
 fetch "https://raw.githubusercontent.com/google/fonts/main/ofl/notokufiarabic/NotoKufiArabic%5Bwght%5D.ttf" \
   "$A/fonts/NotoKufiArabic.ttf" 494f6b61469d7a02a2d63f0fc4930bb007388d8cfe551de5eb98354e100889f3
+
+# KFGQPC Uthmanic Hafs — the Madinah mushaf face, needed for the Uthmani marks
+fetch "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/font/hafs.18.ttf" \
+  "$A/fonts/UthmanicHafs.ttf" a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a
+
+# Positions index: the merged 112,260-position asset is carried in the repo as
+# base64 chunks (the web bootstrap path cannot upload binaries) and rebuilt here.
+if [ ! -f "$A/content/positions.json.gz" ]; then
+  cat assetsrc/positions.b64.part* | base64 -d > "$A/content/positions.json.gz"
+  echo "built positions.json.gz ($(stat -c%s "$A/content/positions.json.gz") bytes)"
+fi
+python3 - "$A/content/positions.json.gz" <<'PY2'
+import gzip, json, sys
+d = json.load(gzip.open(sys.argv[1], 'rt'))
+total = sum(len(v) for v in d.values())
+print("positions index:", len(d), "ayat,", total, "positions")
+assert total > 100000, "positions index looks truncated"
+PY2
