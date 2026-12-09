@@ -396,11 +396,14 @@ public class MainActivity extends BaseActivity {
         LinearLayout trow = Tj.row(this);
         trow.setGravity(Gravity.CENTER_VERTICAL);
         TextView t = Tj.text(this, x.optString("title"), 15, Tj.ink(this), Tj.ui(this));
-        trow.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        trow.addView(t);
         TextView badge = Tj.text(this, "زيادة", 11, Tj.inkSoft(this), Tj.ui(this));
         badge.setBackground(Tj.pill(this, Tj.alpha(Tj.inkSoft(this), 0.10f)));
         badge.setPadding(Tj.dp(this, 8), Tj.dp(this, 2), Tj.dp(this, 8), Tj.dp(this, 2));
-        trow.addView(badge);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.leftMargin = Tj.dp(this, 8);
+        trow.addView(badge, blp);
         c.addView(trow);
         String pages = Tj.isoRange(x.optString("pages_ar"));
         if (pages.length() > 0) {
