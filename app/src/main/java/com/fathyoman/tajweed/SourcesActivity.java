@@ -33,7 +33,9 @@ public class SourcesActivity extends BaseActivity {
         LinearLayout c = Tj.col(this);
         c.setBackground(Tj.card(this));
         c.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
-        c.addView(Tj.text(this, "١. تلاوة دروس التجويد وسورة النور — Quran Foundation", 13, Tj.ink(this), Tj.uiBold(this)));
+        TextView c1h = Tj.text(this, iso("١. تلاوة دروس التجويد وسورة النور — Quran Foundation"), 13, Tj.ink(this), Tj.uiBold(this));
+        c1h.setTextDirection(View.TEXT_DIRECTION_RTL);
+        c.addView(c1h);
         c.addView(Tj.spacer(this, 8));
         c.addView(par("التلاوات الصوتية في دروس التجويد وسورة النور من Quran Foundation (Quran.com)، بموجب Quran Foundation Developer Terms of Service (آخر تحديث 20 نوفمبر 2026):"));
         c.addView(Tj.spacer(this, 6));
@@ -45,8 +47,7 @@ public class SourcesActivity extends BaseActivity {
         for (int i = 0; i < recs.length(); i++) {
             JSONObject r = recs.optJSONObject(i);
             if (r == null) continue;
-            TextView line = Tj.text(this, "• " + Curriculum.reciterLabel(r), 13, Tj.ink(this), Tj.ui(this));
-            line.setLineSpacing(0f, 1.5f);
+            TextView line = Tj.text(this, iso("• " + Curriculum.reciterLabel(r)), 13, Tj.ink(this), Tj.ui(this));
             c.addView(line);
         }
         root.addView(c);
@@ -56,14 +57,15 @@ public class SourcesActivity extends BaseActivity {
         LinearLayout m = Tj.col(this);
         m.setBackground(Tj.card(this));
         m.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
-        m.addView(Tj.text(this, "٢. تلاوة السور الكاملة — MP3Quran.net", 13, Tj.ink(this), Tj.uiBold(this)));
+        TextView c2h = Tj.text(this, iso("٢. تلاوة السور الكاملة — MP3Quran.net"), 13, Tj.ink(this), Tj.uiBold(this));
+        c2h.setTextDirection(View.TEXT_DIRECTION_RTL);
+        m.addView(c2h);
         m.addView(Tj.spacer(this, 8));
         m.addView(par("تلاوة السور الكاملة في المشغّل من MP3Quran.net، وبيانهم المنشور على موقعهم:"));
         m.addView(Tj.spacer(this, 6));
         TextView q = Tj.text(this, mq == null ? "" : mq.optString("quoteEn"), 12, Tj.inkSoft(this), Tj.ui(this));
         q.setTextDirection(View.TEXT_DIRECTION_LTR);
         q.setGravity(android.view.Gravity.START);
-        q.setLineSpacing(0f, 1.6f);
         m.addView(q);
         m.addView(Tj.spacer(this, 6));
         String mqUrl = mq == null ? "" : mq.optString("url");
@@ -76,8 +78,7 @@ public class SourcesActivity extends BaseActivity {
             JSONObject r = full.optJSONObject(i);
             if (r == null) continue;
             String ed = r.optString("edition");
-            TextView line = Tj.text(this, "• " + r.optString("name") + (ed.length() == 0 ? "" : " — " + ed), 13, Tj.ink(this), Tj.ui(this));
-            line.setLineSpacing(0f, 1.5f);
+            TextView line = Tj.text(this, iso("• " + r.optString("name") + (ed.length() == 0 ? "" : " — " + ed)), 13, Tj.ink(this), Tj.ui(this));
             m.addView(line);
         }
         root.addView(m);
@@ -146,11 +147,30 @@ public class SourcesActivity extends BaseActivity {
         return link;
     }
 
-    private TextView head(String s) { return Tj.text(this, s, 13, Tj.primary(this), Tj.uiBold(this)); }
+    /** يعزل كل مقطع لاتيني داخل نص عربي: LRI/PDI + مسافة غير قابلة للكسر جوه الاسم. */
+    static String iso(String s) {
+        if (s == null || s.length() == 0) return "";
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(?:https?://[^\\s]+|[A-Za-z][A-Za-z0-9&.,'\\u2019()\\-/:]*(?:[ ][A-Za-z][A-Za-z0-9&.,'\\u2019()\\-/:]*)*)")
+                .matcher(s);
+        StringBuilder out = new StringBuilder();
+        int last = 0;
+        while (m.find()) {
+            out.append(s, last, m.start());
+            String run = m.group().replace(" ", "\u00A0");
+            out.append('\u2066').append(run).append('\u2069');
+            last = m.end();
+        }
+        out.append(s, last, s.length());
+        return out.toString();
+    }
+
+    private TextView head(String s) { return Tj.text(this, iso(s), 13, Tj.primary(this), Tj.uiBold(this)); }
 
     private TextView par(String s) {
-        TextView t = Tj.text(this, s, 13, Tj.ink(this), Tj.ui(this));
-        t.setLineSpacing(0f, 1.7f);
+        TextView t = Tj.text(this, iso(s), 13, Tj.ink(this), Tj.ui(this));
+        t.setTextDirection(View.TEXT_DIRECTION_RTL);
+        t.setGravity(android.view.Gravity.RIGHT);
         return t;
     }
 }
