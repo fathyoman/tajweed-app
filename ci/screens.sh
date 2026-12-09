@@ -45,6 +45,12 @@ open .MainActivity --es onboard welcome
 shot 20-welcome 6
 open .MainActivity --es onboard level
 shot 21-level 5
+open .ExamActivity
+shot 26-exam-intro 6
+open .ExamActivity --es demo q
+shot 27-exam-question 6
+open .ExamActivity --es demo result
+shot 28-exam-result 7
 open .MainActivity --es onboard done
 shot 22-exam-map 6
 open .MainActivity --es onboard done --es path full
