@@ -69,12 +69,10 @@ public class MainActivity extends BaseActivity {
         card.addView(kicker);
         card.addView(Tj.spacer(this, 10));
         TextView h = Tj.text(this, "ابدأ من الصفر\nوافهم كل حاجة في طريقك", 26, Tj.onPrimary(this), Tj.display(this));
-        h.setLineSpacing(0f, 1.35f);
         card.addView(h);
         card.addView(Tj.spacer(this, 12));
         TextView p = Tj.text(this, ReaderActivity.toArabic(Curriculum.stageCount()) + " مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من مخارج الحروف لحد الوقف والابتداء. كل درس ٥ خطوات قصيرة: اسمع، افهم، شوف في المصحف، جرّب، اختبر.",
                 13, Tj.alpha(Tj.onPrimary(this), 0.9f), Tj.ui(this));
-        p.setLineSpacing(0f, 1.6f);
         card.addView(p);
         holder.addView(card);
 
@@ -83,12 +81,12 @@ public class MainActivity extends BaseActivity {
         holder.addView(Tj.spacer(this, 10));
 
         LinearLayout exam = pathCard("مسار الامتحان",
-                "٦ موضوعات بس، بترتيب مذكرات الدكتور: " + ReaderActivity.toArabic(ExamPath.examLessonCount()) + " درسًا. ده اللي هيتسأل فيه.",
+                "6 موضوعات بس، بترتيب مذكرات الدكتور: " + Tj.count(ExamPath.examLessonCount(), "درس", "درسين", "دروس") + ". ده اللي هيتسأل فيه.",
                 true, "exam");
         holder.addView(exam);
         holder.addView(Tj.spacer(this, 10));
         LinearLayout full = pathCard("التجويد من الصفر",
-                ReaderActivity.toArabic(Curriculum.stageCount()) + " مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من المخارج للوقف والابتداء. كل درس زي ما هو، مفيش حاجة متشالة.",
+                Tj.count(Curriculum.stageCount(), "مرحلة", "مرحلتين", "مراحل") + " و" + Tj.count(Curriculum.totalLessons(), "درس", "درسين", "دروس") + "، من المخارج للوقف والابتداء. كل درس زي ما هو.",
                 false, "full");
         holder.addView(full);
 
@@ -98,9 +96,8 @@ public class MainActivity extends BaseActivity {
         taf.setPadding(Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16), Tj.dp(this, 16));
         taf.setMinimumHeight(Tj.dp(this, 76));
         taf.addView(Tj.text(this, "التفسير — سورة النور", 18, Tj.ink(this), Tj.uiBold(this)));
-        TextView td = Tj.text(this, "مدخل التفسير و" + ReaderActivity.toArabic(7) + " موضوعات في سورة النور، بنص الآيات وشرح الدكتور.",
+        TextView td = Tj.text(this, "مدخل التفسير و7 موضوعات في سورة النور، بنص الآيات وشرح الدكتور.",
                 12, Tj.inkSoft(this), Tj.ui(this));
-        td.setLineSpacing(0f, 1.6f);
         td.setPadding(0, Tj.dp(this, 6), 0, 0);
         taf.addView(td);
         taf.setOnClickListener(new View.OnClickListener() {
@@ -123,7 +120,6 @@ public class MainActivity extends BaseActivity {
         card.setMinimumHeight(Tj.dp(this, 76));
         card.addView(Tj.text(this, title, 18, primary ? Tj.onPrimary(this) : Tj.ink(this), Tj.uiBold(this)));
         TextView d = Tj.text(this, desc, 12, primary ? Tj.alpha(Tj.onPrimary(this), 0.85f) : Tj.inkSoft(this), Tj.ui(this));
-        d.setLineSpacing(0f, 1.6f);
         d.setPadding(0, Tj.dp(this, 6), 0, 0);
         card.addView(d);
         card.setOnClickListener(new View.OnClickListener() {
@@ -266,24 +262,36 @@ public class MainActivity extends BaseActivity {
             }
         }
 
-        LinearLayout head = Tj.row(this);
-        head.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout hc = Tj.col(this);
-        hc.addView(Tj.text(this, "الامتحان على ٦ موضوعات", 12, Tj.inkSoft(this), Tj.ui(this)));
-        hc.addView(Tj.text(this, "مسار الامتحان", 24, Tj.ink(this), Tj.display(this)));
-        head.addView(hc, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView done = Tj.text(this, ReaderActivity.toArabic(doneInExam) + "/" + ReaderActivity.toArabic(totalInExam),
-                12, Tj.primary(this), Tj.uiBold(this));
-        done.setBackground(Tj.pill(this, Tj.surfAlt(this)));
-        done.setPadding(Tj.dp(this, 10), Tj.dp(this, 6), Tj.dp(this, 10), Tj.dp(this, 6));
-        head.addView(done);
-        holder.addView(head);
+        hc.addView(Tj.text(this, "مسار الامتحان", 28, Tj.ink(this), Tj.display(this)));
+        holder.addView(hc);
+        holder.addView(Tj.spacer(this, 16));
 
-        holder.addView(Tj.spacer(this, 12));
-        TextView note = Tj.text(this, ExamPath.note(), 12, Tj.inkSoft(this), Tj.ui(this));
-        note.setLineSpacing(0f, 1.6f);
-        holder.addView(note);
-        holder.addView(Tj.spacer(this, 14));
+        int pct = totalInExam == 0 ? 0 : (doneInExam * 100 / totalInExam);
+        LinearLayout sum = Tj.col(this);
+        sum.setBackground(Tj.card(this));
+        sum.setPadding(Tj.dp(this, 16), Tj.dp(this, 14), Tj.dp(this, 16), Tj.dp(this, 14));
+        LinearLayout sumTop = Tj.row(this);
+        sumTop.setGravity(Gravity.CENTER_VERTICAL);
+        TextView sumCount = Tj.text(this, doneInExam + " من " + totalInExam + " درس", 20, Tj.ink(this), Tj.uiBold(this));
+        sumTop.addView(sumCount, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        sumTop.addView(Tj.text(this, pct + "%", 14, Tj.primary(this), Tj.uiBold(this)));
+        sum.addView(sumTop);
+        TextView sumMeta = Tj.text(this, "6 موضوعات بترتيب المذكرات", 14, Tj.inkSoft(this), Tj.ui(this));
+        sumMeta.setPadding(0, Tj.dp(this, 2), 0, Tj.dp(this, 10));
+        sum.addView(sumMeta);
+        LinearLayout bar = Tj.row(this);
+        bar.setBackground(Tj.round(this, Tj.surfAlt(this), 999));
+        View fill = new View(this);
+        fill.setBackground(Tj.round(this, Tj.primary(this), 999));
+        bar.addView(fill, new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(pct, 2) / 100f));
+        bar.addView(new View(this), new LinearLayout.LayoutParams(0, Tj.dp(this, 8), Math.max(100 - pct, 2) / 100f));
+        sum.addView(bar);
+        TextView sumNote = Tj.text(this, ExamPath.note(), 13, Tj.inkSoft(this), Tj.ui(this));
+        sumNote.setPadding(0, Tj.dp(this, 10), 0, 0);
+        sum.addView(sumNote);
+        holder.addView(sum);
+        holder.addView(Tj.spacer(this, 16));
 
         for (int i = 0; i < t.length(); i++) {
             final JSONObject topic = t.optJSONObject(i);
@@ -309,7 +317,7 @@ public class MainActivity extends BaseActivity {
             TextView title = Tj.text(this, topic.optString("title"), 17, Tj.ink(this), Tj.uiBold(this));
             title.setPadding(0, 0, Tj.dp(this, 10), 0);
             col.addView(title);
-            TextView sub = Tj.text(this, ReaderActivity.toArabic(n) + " دروس" + (d > 0 ? " · خلصت " + ReaderActivity.toArabic(d) : ""),
+            TextView sub = Tj.text(this, Tj.count(n, "درس", "درسين", "دروس") + (d > 0 ? " · خلصت " + d : ""),
                     12, d >= n && n > 0 ? Tj.success(this) : Tj.inkSoft(this), Tj.ui(this));
             sub.setPadding(0, Tj.dp(this, 2), Tj.dp(this, 10), 0);
             col.addView(sub);
@@ -406,7 +414,7 @@ public class MainActivity extends BaseActivity {
         t.setPadding(0, 0, Tj.dp(this, 10), 0);
         col.addView(t);
         int n = Curriculum.lessonsOf(st).length();
-        TextView c = Tj.text(this, ReaderActivity.toArabic(n) + " دروس" + (complete ? " · خلصت" : (isCurrent ? " · إنت هنا" : "")),
+        TextView c = Tj.text(this, Tj.count(n, "درس", "درسين", "دروس") + (complete ? " · خلصت" : (isCurrent ? " · إنت هنا" : "")),
                 12, isCurrent ? Tj.primary(this) : Tj.inkSoft(this), Tj.ui(this));
         c.setPadding(0, Tj.dp(this, 2), Tj.dp(this, 10), 0);
         col.addView(c);
