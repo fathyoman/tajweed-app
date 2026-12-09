@@ -47,17 +47,17 @@ open .MainActivity --es onboard level
 shot 21-level 5
 open .MainActivity --es onboard done
 shot 22-map 6
-open .LessonFlowActivity --es lesson s2-l3 --ei step 0
+open .LessonFlowActivity --es lesson m3l4 --ei step 0
 shot 23-lesson-listen 6
-open .LessonFlowActivity --es lesson s2-l3 --ei step 1
+open .LessonFlowActivity --es lesson m3l4 --ei step 1
 shot 24-lesson-understand 6
-open .LessonFlowActivity --es lesson s2-l3 --ei step 1 --es term "مخرج"
+open .LessonFlowActivity --es lesson m3l4 --ei step 1 --es term "الغنة"
 shot 25-term-sheet 7
-open .LessonFlowActivity --es lesson s2-l3 --ei step 2
+open .LessonFlowActivity --es lesson m3l4 --ei step 2
 shot 26-lesson-mushaf 6
-open .LessonFlowActivity --es lesson s2-l3 --ei step 3
+open .LessonFlowActivity --es lesson m3l4 --ei step 3
 shot 27-lesson-try 6
-open .LessonFlowActivity --es lesson s3-l5 --ei step 4
+open .LessonFlowActivity --es lesson m5l3 --ei step 4
 shot 28-quiz 6
 open .GlossaryActivity
 shot 29-glossary 6
