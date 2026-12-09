@@ -610,6 +610,7 @@ public class LessonFlowActivity extends BaseActivity {
             int n = Content.surahAyat(s);
             if (n <= 0) continue;
             a = 1 + rnd.nextInt(n);
+            if (Curriculum.isReviewAyah(s, a)) continue;
             ps = Content.positions(s, a);
             if (ps == null || ps.length() == 0) { ps = null; continue; }
             JSONArray cand = ps.optJSONArray(rnd.nextInt(ps.length()));
@@ -716,6 +717,7 @@ public class LessonFlowActivity extends BaseActivity {
         for (int s = 1; s <= 114; s++) {
             int n = Content.surahAyat(s);
             for (int a = 1; a <= n; a++) {
+                if (Curriculum.isReviewAyah(s, a)) continue;
                 JSONArray ps = Content.positions(s, a);
                 if (ps == null) continue;
                 for (int i = 0; i < ps.length(); i++) {
@@ -825,4 +827,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-                                  }
+}
