@@ -313,6 +313,18 @@ public class MainActivity extends BaseActivity {
         }
         sum.addView(bar);
         holder.addView(sum);
+        holder.addView(Tj.spacer(this, 12));
+
+        TextView examBtn = Tj.text(this, "ابدأ الاختبار التجريبي", 16, Tj.primary(this), Tj.uiBold(this));
+        examBtn.setGravity(Gravity.CENTER);
+        examBtn.setBackground(Tj.round(this, Tj.surfAlt(this), 14));
+        examBtn.setMinimumHeight(Tj.dp(this, 50));
+        examBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, ExamActivity.class));
+            }
+        });
+        holder.addView(examBtn);
         holder.addView(Tj.spacer(this, 16));
 
         for (int i = 0; i < t.length(); i++) {
