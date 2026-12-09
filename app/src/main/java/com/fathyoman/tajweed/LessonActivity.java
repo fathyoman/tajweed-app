@@ -70,7 +70,6 @@ public class LessonActivity extends BaseActivity {
                 LinearLayout card = Tj.stripeCard(this, color);
                 LinearLayout in = Tj.inner(card);
                 TextView q = Tj.text(this, text, 24, Tj.ink(this), Tj.quran(this));
-                q.setLineSpacing(Tj.dp(this, 8), 1f);
                 in.addView(q);
                 in.addView(Tj.spacer(this, 6));
                 in.addView(Tj.text(this, "سورة " + surahOf(ref) + " · الآية " + ref.split(":")[1]
@@ -103,7 +102,7 @@ public class LessonActivity extends BaseActivity {
                 String quote = s.optString("quote", "");
                 if (!quote.isEmpty()) {
                     card.addView(Tj.spacer(this, 6));
-                    card.addView(Tj.text(this, quote, 17, Tj.ink(this), Tj.quran(this)));
+                    card.addView(Tj.text(this, quote, 17, Tj.ink(this), Tj.ui(this)));
                 }
                 card.addView(Tj.spacer(this, 6));
                 String loc = s.optString("locator", "");
