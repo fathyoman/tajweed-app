@@ -216,6 +216,13 @@ public class Tj {
         return sb.toString();
     }
 
+    /** يعزل أي نطاق أرقام جوه نص عربي (مثال «ص 19-20») باتجاه LTR. */
+    public static String isoRange(String v) {
+        String w = western(v);
+        if (w.length() == 0) return w;
+        return w.replaceAll("([0-9]+)[\\-\\u2013]([0-9]+)", "\u2066$1\u2013$2\u2069");
+    }
+
     /** نطاق أرقام معزول LTR: «19-20» مايتقلبش جوه جملة عربية. */
     public static String range(int a, int b) {
         String v = b > a ? a + "\u2013" + b : String.valueOf(a);
