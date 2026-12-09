@@ -1,0 +1,98 @@
+name: build-tajweed
+
+# بناء + توقيع + ريل مراجعة + لقطات. النشر مش هنا: publish-tajweed.yml في tajweed-updates.
+on:
+  workflow_dispatch:
+    inputs:
+      versionCode:
+        description: versionCode
+        required: true
+        default: '1'
+      versionName:
+        description: versionName
+        required: true
+        default: '0.1'
+      reviewed:
+        description: mark this build as reviewed (opens the publish gate)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: android sdk
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-33" "build-tools;33.0.2" > /dev/null
+          echo "BT=$ANDROID_HOME/build-tools/33.0.2" >> "$GITHUB_ENV"
+          echo "PLATFORM=$ANDROID_HOME/platforms/android-33/android.jar" >> "$GITHUB_ENV"
+      - name: binaries (fonts + quran corpus, sha256 pinned)
+        run: bash ci/fetch-assets.sh
+      - name: signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/keys/release.jks"
+          echo "KS=$RUNNER_TEMP/keys/release.jks" >> "$GITHUB_ENV"
+          echo "KS_PASS=$KEYSTORE_PASS" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=tajweed" >> "$GITHUB_ENV"
+      - name: build + sign
+        env:
+          VERSION_CODE: ${{ inputs.versionCode }}
+          VERSION_NAME: ${{ inputs.versionName }}
+        run: bash build.sh
+      - name: review release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVIEW_OK: ${{ inputs.reviewed }}
+        run: bash ci/review.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tajweed-apk
+          path: build/tajweed.apk
+          retention-days: 30
+
+  screens:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tajweed-apk
+          path: apk
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash ci/screens.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tajweed-screens
+          path: shots/
+          retention-days: 30
