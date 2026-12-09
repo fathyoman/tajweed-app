@@ -168,121 +168,35 @@ public class LessonFlowActivity extends BaseActivity {
         body.addView(Tj.text(this, "اسمع", 13, Tj.primary(this), Tj.uiBold(this)));
         body.addView(Tj.spacer(this, 6));
 
-        JSONObject au = Curriculum.audioFor(lessonId);
-        JSONArray exs = au == null ? null : au.optJSONArray("examples");
-        if (exs == null || exs.length() == 0) {
-            LinearLayout c = card();
-            c.addView(Tj.text(this, "الدرس ده من غير مثال صوتي محدد.", 13, Tj.inkSoft(this), Tj.ui(this)));
-            c.addView(Tj.spacer(this, 6));
-            c.addView(Tj.text(this, "دروس تعريفية ونظرية مالهاش موضع في فهرس الأحكام، فمفيش عليها مثال صوتي.",
-                    12, Tj.inkSoft(this), Tj.ui(this)));
-            body.addView(c);
-            addNext("فهمت، كمّل");
-            return;
-        }
-        if (exIndex >= exs.length()) exIndex = 0;
-        final JSONObject ex = exs.optJSONObject(exIndex);
-
         LinearLayout c = card();
-        final int surah = ex.optInt("surah"), ayah = ex.optInt("ayah");
-        String text = ex.optString("ayah_text", "");
-        if (text.length() == 0) text = Content.ayah(surah, ayah);
-        SpannableStringBuilder sb = new SpannableStringBuilder(text);
-        // التظليل بـchar_start/char_len من ملف الأمثلة (النطاق قد يمتد بعد آخر الكلمة)
-        int cs = ex.optInt("char_start", -1);
-        int cl = ex.optInt("char_len", 0);
-        if (cs >= 0 && cl > 0 && cs + cl <= text.length()) {
-            sb.setSpan(new UnderlineSpan(), cs, cs + cl, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-            sb.setSpan(new ForegroundColorSpan(Tj.accent(this)), cs, cs + cl, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        TextView q = new TextView(this);
-        q.setText(sb, TextView.BufferType.SPANNABLE);
-        q.setTextSize(28);
-        q.setTextColor(Tj.ink(this));
-        q.setTypeface(Tj.quran(this));
-        q.setTextDirection(View.TEXT_DIRECTION_RTL);
-        q.setLineSpacing(0f, 1.75f);
-        c.addView(q);
-        c.addView(Tj.spacer(this, 8));
-        c.addView(Tj.text(this, "سورة " + Content.surahName(surah) + " · آية "
-                + ReaderActivity.toArabic(ayah), 11, Tj.inkSoft(this), Tj.ui(this)));
-        c.addView(Tj.spacer(this, 10));
+        c.addView(Tj.text(this, "الصوت جاي", 16, Tj.ink(this), Tj.uiBold(this)));
+        TextView note = Tj.text(this,
+                "بنحضّر تسجيلات بترخيص مكتوب. لحد ما توصل، اسمع المثال ده من مصحفك أو من قارئك المفضّل.",
+                13, Tj.inkSoft(this), Tj.ui(this));
+        note.setLineSpacing(0f, 1.7f);
+        note.setPadding(0, Tj.dp(this, 6), 0, 0);
+        c.addView(note);
 
-        final JSONObject audio = ex.optJSONObject("audio");
-        if (reciterId == null || audio == null || !audio.has(reciterId)) reciterId = defaultReciter(audio);
-        final String url = (audio == null || reciterId == null) ? null : audio.optString(reciterId, "");
-        final boolean playing = url != null && url.length() > 0 && url.equals(Audio.playingUrl());
-
-        LinearLayout row = Tj.row(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView play = Tj.text(this, playing ? "■" : "▶", 16, Tj.onPrimary(this), Tj.uiBold(this));
-        play.setGravity(Gravity.CENTER);
-        play.setBackground(Tj.round(this, Tj.primary(this), 24));
-        row.addView(play, new LinearLayout.LayoutParams(Tj.dp(this, 48), Tj.dp(this, 48)));
-        TextView lbl = Tj.text(this, playing ? "وقف" : "شغّل المثال", 14, Tj.ink(this), Tj.uiBold(this));
-        lbl.setPadding(Tj.dp(this, 10), 0, 0, 0);
-        row.addView(lbl);
-        row.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (url == null || url.length() == 0) return;
-                if (url.equals(Audio.playingUrl())) {
-                    Audio.stopUrl();
-                } else {
-                    Audio.playUrl(LessonFlowActivity.this, url, new Runnable() {
-                        @Override public void run() { renderStep(); }
-                    });
-                }
-                renderStep();
-            }
-        });
-        c.addView(row);
-        c.addView(Tj.spacer(this, 12));
-
-        c.addView(Tj.text(this, "القارئ — التبديل على نفس الآية والموضع", 12, Tj.inkSoft(this), Tj.ui(this)));
-        c.addView(Tj.spacer(this, 6));
-        JSONArray rec = Curriculum.reciterList();
-        LinearLayout wrap = Tj.col(this);
-        LinearLayout chips = Tj.row(this);
-        int n = 0;
-        for (int i = 0; i < rec.length(); i++) {
-            JSONObject r = rec.optJSONObject(i);
-            if (r == null || audio == null) continue;
-            final String id = r.optString("id");
-            if (!audio.has(id)) continue;
-            boolean on = id.equals(reciterId);
-            TextView chip = Tj.text(this, shortName(r.optString("name")), 12,
-                    on ? Tj.onPrimary(this) : Tj.ink(this), Tj.uiBold(this));
-            chip.setBackground(Tj.pill(this, on ? Tj.primary(this) : Tj.surfAlt(this)));
-            chip.setPadding(Tj.dp(this, 12), Tj.dp(this, 8), Tj.dp(this, 12), Tj.dp(this, 8));
-            chip.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    reciterId = id;
-                    Audio.stopUrl();
-                    renderStep();
-                }
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = Tj.dp(this, 4);
-            lp.rightMargin = Tj.dp(this, 4);
-            chips.addView(chip, lp);
-            if (++n % 2 == 0) { wrap.addView(chips); chips = Tj.row(this); }
-        }
-        wrap.addView(chips);
-        c.addView(wrap);
-
-        if (exs.length() > 1) {
+        String rule = firstRule();
+        final int[] sample = rule == null ? null : sample(rule);
+        if (sample != null) {
             c.addView(Tj.spacer(this, 12));
-            TextView nx = Tj.text(this, "مثال تاني · " + ReaderActivity.toArabic(exIndex + 1) + " من "
-                    + ReaderActivity.toArabic(exs.length()), 12, Tj.primary(this), Tj.uiBold(this));
-            nx.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    exIndex = (exIndex + 1) % exs.length();
-                    Audio.stopUrl();
-                    renderStep();
-                }
-            });
-            c.addView(nx);
+            TextView q = new TextView(this);
+            q.setText(mushaf(sample[0], sample[1], rule, null));
+            q.setTextSize(28);
+            q.setTextColor(Tj.ink(this));
+            q.setTypeface(Tj.quran(this));
+            q.setTextDirection(View.TEXT_DIRECTION_RTL);
+            q.setLineSpacing(0f, 1.75f);
+            c.addView(q);
+            c.addView(Tj.spacer(this, 6));
+            c.addView(Tj.text(this, "سورة " + Content.surahName(sample[0]) + " · آية "
+                    + ReaderActivity.toArabic(sample[1]) + " · الموضع الملوّن هو "
+                    + Tj.hukmName(Content.colorKey(rule)), 11, Tj.inkSoft(this), Tj.ui(this)));
+        } else {
+            c.addView(Tj.spacer(this, 10));
+            c.addView(Tj.text(this, "الدرس ده مفاهيمي، مفيش فيه موضع محدد يتسمع عليه.",
+                    12, Tj.inkSoft(this), Tj.ui(this)));
         }
         body.addView(c);
         addNext("فهمت، كمّل");
