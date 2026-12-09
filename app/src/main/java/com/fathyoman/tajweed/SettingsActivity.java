@@ -63,6 +63,40 @@ public class SettingsActivity extends BaseActivity {
         themeCard.addView(row);
         root.addView(themeCard);
 
+        root.addView(Tj.spacer(this, 12));
+        LinearLayout fontCard = Tj.col(this);
+        fontCard.setBackground(Tj.card(this));
+        fontCard.setPadding(Tj.dp(this, 16), Tj.dp(this, 12), Tj.dp(this, 16), Tj.dp(this, 12));
+        fontCard.addView(Tj.text(this, "خط القراءة", 15, Tj.ink(this), Tj.uiBold(this)));
+        fontCard.addView(Tj.text(this, "بيغيّر نصوص الواجهة بس. الآيات دايماً بخط المصحف.", 13, Tj.inkSoft(this), Tj.ui(this)));
+        fontCard.addView(Tj.spacer(this, 8));
+        LinearLayout frow = Tj.row(this);
+        String[] fkeys = {"naskh", "kufi", "amiri"};
+        String[] flabels = {"نسخ", "كوفي", "أميري"};
+        String fcurrent = Tj.fontKey();
+        for (int i = 0; i < fkeys.length; i++) {
+            final String key = fkeys[i];
+            boolean on = key.equals(fcurrent);
+            TextView b = Tj.text(this, flabels[i], 13, on ? Tj.onPrimary(this) : Tj.ink(this),
+                    on ? Tj.uiBold(this) : Tj.ui(this));
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(on ? Tj.pill(this, Tj.primary(this)) : Tj.round(this, Tj.surfAlt(this), 999));
+            b.setPadding(Tj.dp(this, 14), Tj.dp(this, 10), Tj.dp(this, 14), Tj.dp(this, 10));
+            b.setMinimumHeight(Tj.dp(this, 48));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            lp.leftMargin = Tj.dp(this, 4);
+            lp.rightMargin = Tj.dp(this, 4);
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Tj.prefs().edit().putString("uiFont", key).apply();
+                    recreate();
+                }
+            });
+            frow.addView(b, lp);
+        }
+        fontCard.addView(frow);
+        root.addView(fontCard);
+
         root.addView(Tj.spacer(this, 16));
         root.addView(sectionTitle("خط المصحف"));
         root.addView(Tj.spacer(this, 8));
