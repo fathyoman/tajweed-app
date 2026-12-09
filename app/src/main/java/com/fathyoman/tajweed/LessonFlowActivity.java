@@ -92,7 +92,17 @@ public class LessonFlowActivity extends BaseActivity {
         root.addView(body);
 
         LinearLayout page = Tj.col(this);
-        page.addView(scroll(root), new LinearLayout.LayoutParams(
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.setFillViewport(true);
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        LinearLayout pad = Tj.col(this);
+        pad.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 8));
+        pad.addView(root);
+        frame.addView(pad, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL));
+        sv.addView(frame, new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        page.addView(sv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         bottomBar = Tj.col(this);
         bottomBar.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 10));
@@ -981,4 +991,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-                    }
+}
