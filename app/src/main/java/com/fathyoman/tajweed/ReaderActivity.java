@@ -86,6 +86,16 @@ public class ReaderActivity extends BaseActivity {
         render();
     }
 
+    private static double ruleRank(String rule) {
+        if (rule.contains("idgham") || rule.contains("idghaam")) return 6;
+        if (rule.contains("ikhfa")) return 5;
+        if (rule.contains("iqlab")) return 4;
+        if (rule.contains("ghunn")) return 3;
+        if (rule.contains("madd")) return 2;
+        if (rule.contains("qalqalah")) return 1.5;
+        return 1;
+    }
+
     private void render() {
         headView.setText("سورة " + Content.surahName(surah) + " · " + MainActivity.format(Content.surahAyat(surah)) + " آية");
         textHolder.removeAllViews();
@@ -96,8 +106,20 @@ public class ReaderActivity extends BaseActivity {
         int n = Content.surahAyat(surah);
         for (int i = 1; i <= n; i++) {
             String a = Content.ayah(surah, i);
-            int base = sb.length();
-            sb.append(a);
+            int alen = a.length();
+            int[] ws = new int[alen + 1];
+            int[] we = new int[alen + 1];
+            int wc = 0, k = 0;
+            while (k < alen) {
+                while (k < alen && Character.isWhitespace(a.charAt(k))) k++;
+                if (k >= alen) break;
+                int s0 = k;
+                while (k < alen && !Character.isWhitespace(a.charAt(k))) k++;
+                ws[wc] = s0;
+                we[wc] = k;
+                wc++;
+            }
+            java.util.HashMap<Integer, String> wordRule = new java.util.HashMap<>();
             JSONArray ps = Content.positions(surah, i);
             if (ps != null) {
                 for (int j = 0; j < ps.length(); j++) {
@@ -105,12 +127,26 @@ public class ReaderActivity extends BaseActivity {
                     if (p == null || p.length() < 5) continue;
                     String rule = p.optString(0);
                     int st = p.optInt(3);
-                    int len = p.optInt(4);
-                    if (st < 0 || len <= 0 || st + len > a.length()) continue;
+                    if (st < 0 || st >= alen) continue;
+                    int wi = -1;
+                    for (int q = 0; q < wc; q++) {
+                        if (st >= ws[q] && st < we[q]) { wi = q; break; }
+                    }
+                    if (wi < 0) continue;
+                    String cur = wordRule.get(wi);
+                    if (cur == null || ruleRank(rule) > ruleRank(cur)) wordRule.put(wi, rule);
+                }
+            }
+            for (int q = 0; q < wc; q++) {
+                if (q > 0) sb.append(' ');
+                int base = sb.length();
+                sb.append(a, ws[q], we[q]);
+                String rule = wordRule.get(q);
+                if (rule != null) {
                     String key = Content.colorKey(rule);
                     int col = Tj.hukm(this, key);
-                    sb.setSpan(new ForegroundColorSpan(col),
-                            base + st, base + st + len, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    sb.setSpan(new ForegroundColorSpan(col), base, sb.length(),
+                            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                     if (!legend.containsKey(key)) legend.put(key, col);
                 }
             }
@@ -146,7 +182,7 @@ public class ReaderActivity extends BaseActivity {
         t.setTextColor(Tj.ink(this));
         t.setTypeface(Tj.quran(this));
         t.setTextDirection(View.TEXT_DIRECTION_RTL);
-        t.setLineSpacing(0f, 1.85f);
+        t.setLineSpacing(0f, 1.75f);
         if (Build.VERSION.SDK_INT >= 23) t.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
         if (Build.VERSION.SDK_INT >= 26) t.setJustificationMode(Layout.JUSTIFICATION_MODE_INTER_WORD);
         textHolder.addView(t);
