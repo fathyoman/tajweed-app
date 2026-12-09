@@ -579,6 +579,9 @@ public class LessonFlowActivity extends BaseActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         alp.leftMargin = Tj.dp(this, 6);
         arow.addView(al, alp);
+        // سطر الصوت يقعد في نص المساحة الفاضية بين الكارت والزرار.
+        View above = new View(this);
+        body.addView(above, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         body.addView(arow);
 
 
