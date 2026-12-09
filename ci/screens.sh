@@ -18,9 +18,16 @@ shot() {
 }
 open() {
   adb shell am force-stop "$P" >/dev/null 2>&1 || true
-  sleep 1
-  adb shell am start -W --activity-clear-top --activity-new-task -n "$P/$1" ${2:-} >/dev/null \
-    || echo "warn: could not open $1"
+  sleep 3
+  adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
+  adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+  for try in 1 2 3; do
+    out=$(adb shell am start -W -n "$P/$1" ${2:-} 2>&1 || true)
+    case "$out" in *"Status: ok"*) return 0 ;; esac
+    echo "retry $try for $1: $(printf '%s' "$out" | tr '\n' ' ' | cut -c1-120)"
+    sleep 3
+  done
+  echo "warn: could not open $1"
 }
 
 adb shell settings put global window_animation_scale 0
