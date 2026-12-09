@@ -71,7 +71,7 @@ public class MainActivity extends BaseActivity {
         TextView h = Tj.text(this, "ابدأ من الصفر\nوافهم كل حاجة في طريقك", 26, Tj.onPrimary(this), Tj.display(this));
         card.addView(h);
         card.addView(Tj.spacer(this, 12));
-        TextView p = Tj.text(this, ReaderActivity.toArabic(Curriculum.stageCount()) + " مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من مخارج الحروف لحد الوقف والابتداء. كل درس ٥ خطوات قصيرة: اسمع، افهم، شوف في المصحف، جرّب، اختبر.",
+        TextView p = Tj.text(this, ReaderActivity.toArabic(Curriculum.stageCount()) + " مراحل و" + ReaderActivity.toArabic(Curriculum.totalLessons()) + " درسًا، من مخارج الحروف لحد الوقف والابتداء. كل درس 5 خطوات قصيرة: اسمع، افهم، شوف في المصحف، جرّب، اختبر.",
                 13, Tj.alpha(Tj.onPrimary(this), 0.9f), Tj.ui(this));
         card.addView(p);
         holder.addView(card);
