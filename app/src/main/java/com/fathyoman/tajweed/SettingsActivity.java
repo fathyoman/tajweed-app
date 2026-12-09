@@ -134,16 +134,16 @@ public class SettingsActivity extends BaseActivity {
         root.addView(Tj.spacer(this, 16));
         root.addView(sectionTitle("خط المصحف"));
         root.addView(Tj.spacer(this, 8));
-        LinearLayout sizeCard = Tj.row(this);
-        sizeCard.setBackground(Tj.card(this));
-        sizeCard.setPadding(Tj.dp(this, 16), Tj.dp(this, 12), Tj.dp(this, 16), Tj.dp(this, 12));
+        LinearLayout qsizeCard = Tj.row(this);
+        qsizeCard.setBackground(Tj.card(this));
+        qsizeCard.setPadding(Tj.dp(this, 16), Tj.dp(this, 12), Tj.dp(this, 16), Tj.dp(this, 12));
         TextView lbl = Tj.text(this, "حجم النص: " + Tj.quranSize(this) + "sp", 15, Tj.ink(this), Tj.ui(this));
-        sizeCard.addView(lbl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        qsizeCard.addView(lbl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView minus = step("−", -2, lbl);
-        sizeCard.addView(minus);
-        sizeCard.addView(Tj.spacer(this, 1));
-        sizeCard.addView(step("+", 2, lbl));
-        root.addView(sizeCard);
+        qsizeCard.addView(minus);
+        qsizeCard.addView(Tj.spacer(this, 1));
+        qsizeCard.addView(step("+", 2, lbl));
+        root.addView(qsizeCard);
 
         root.addView(Tj.spacer(this, 16));
         root.addView(sectionTitle("التخزين"));
