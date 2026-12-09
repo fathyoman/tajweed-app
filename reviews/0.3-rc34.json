@@ -1,0 +1,9 @@
+{
+  "version": "0.3-rc34",
+  "versionCode": 30,
+  "apk_sha256": "dfe545a3fdcf9eaab085c895da7ae73d34259da5d42fefbeb6e15213e135ee22",
+  "size": 1612265,
+  "reviewed_by": "build workflow run 48431032839",
+  "full_version_ok": false,
+  "apk_url": "https://github.com/fathyoman/tajweed-app/releases/download/review-0.3-rc34/tajweed-0.3-rc34.apk"
+}
