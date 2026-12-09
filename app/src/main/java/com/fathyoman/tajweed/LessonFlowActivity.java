@@ -221,6 +221,16 @@ public class LessonFlowActivity extends BaseActivity {
     /** يحوّل كل مصطلح في النص لكلمة بخط منقّط يفتح التعريف. */
     private SpannableStringBuilder withTerms(String text) {
         SpannableStringBuilder sb = new SpannableStringBuilder(text);
+        JSONObject audioInfo = Curriculum.audioFor(lessonId);
+        JSONArray audioEx = audioInfo == null ? null : audioInfo.optJSONArray("examples");
+        String audioLine = audioEx != null && audioEx.length() > 0
+                ? "الصوت: " + Tj.count(audioEx.length(), "مثال", "مثالين", "أمثلة") + " متاح في خطوة «اسمع»."
+                : "مفيش تسجيل صوتي للدرس ده لحد الآن.";
+        TextView al = Tj.text(this, audioLine, 12, Tj.inkSoft(this), Tj.ui(this));
+        al.setGravity(Gravity.CENTER);
+        al.setPadding(0, Tj.dp(this, 14), 0, 0);
+        body.addView(al);
+
         JSONArray terms = lesson == null ? null : lesson.optJSONArray("terms");
         if (terms == null) return sb;
         for (int i = 0; i < terms.length(); i++) {
@@ -1001,4 +1011,4 @@ public class LessonFlowActivity extends BaseActivity {
         }
         return sb;
     }
-}
+            }
