@@ -76,7 +76,7 @@ public abstract class BaseActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
         LinearLayout pad = Tj.col(this);
-        pad.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 24));
+        pad.setPadding(Tj.dp(this, 16), Tj.dp(this, 8), Tj.dp(this, 16), Tj.dp(this, 88));
         pad.addView(inner);
         sv.addView(pad);
         return sv;
@@ -86,6 +86,8 @@ public abstract class BaseActivity extends Activity {
         nav = Tj.row(this);
         nav.setBackgroundColor(Tj.surface(this));
         nav.setMinimumHeight(Tj.dp(this, 64));
+        nav.setElevation(Tj.dp(this, 8));
+        nav.setPadding(0, Tj.dp(this, 4), 0, Tj.dp(this, 4));
         nav.setGravity(Gravity.CENTER);
         final Class<?>[] targets = {MainActivity.class, ChaptersActivity.class, ReaderActivity.class,
                 PlayerActivity.class, SettingsActivity.class};
