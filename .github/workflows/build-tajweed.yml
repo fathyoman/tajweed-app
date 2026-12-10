@@ -24,6 +24,12 @@ on:
 permissions:
   contents: write
 
+# push جديد على نفس الفرع بيلغي التشغيل اللي قبله: كل run بيفتح محاكي،
+# وكانت الزيادة بتتقفل بالإيد.
+concurrency:
+  group: build-tajweed-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -55,6 +61,8 @@ jobs:
           echo "KEY_ALIAS=tajweed" >> "$GITHUB_ENV"
       - name: manifest gate (كل Activity/Service لازم تكون متسجلة)
         run: python3 ci/check_manifest.py
+      - name: unit tests (JUnit)
+        run: bash ci/run_tests.sh
       - name: build + sign
         env:
           # على PR مفيش inputs: رقم نسخة مؤقت واسم واضح إنه فحص.
