@@ -61,6 +61,11 @@ public class SettingsActivity extends BaseActivity {
             row.addView(b, lp);
         }
         themeCard.addView(row);
+        // السطر ده بيتقرأ في اختبار الثبات (ci/check_state.sh) — بيثبت إن الاختيار اتحفظ فعلًا.
+        String shown = "system".equals(current) ? "حسب النظام" : ("light".equals(current) ? "فاتح" : "غامق");
+        TextView themeNow = Tj.text(this, "الوضع الحالي: " + shown, 12, Tj.inkSoft(this), Tj.ui(this));
+        themeNow.setPadding(0, Tj.dp(this, 8), 0, 0);
+        themeCard.addView(themeNow);
         root.addView(themeCard);
 
         root.addView(Tj.spacer(this, 12));
