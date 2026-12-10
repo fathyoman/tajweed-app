@@ -12,6 +12,11 @@
 - `ci/publish.sh` — النشر لـ`tajweed-updates` بعد تطابق البصمة.
 - `ci/screens.sh` — يفتح الشاشات على محاكي ويصوّرها.
 
+## قواعد لازم تتنفذ
+- **تغيير الواجهة**: وصف الشاشة الهدف ثم أقل تغيير يوصلها + معيار قبول + لقطة قبل/بعد. القاعدة وجدول القبول في `docs/screen-diff.md`.
+- **بوابة الشبكة**: كل طلب شبكة بيعدّي على `Audio.hostAllowed` — https إجباري والمضيف من mp3quran أو Quran Foundation بس، وأي مصدر تاني يترفض قبل ما الطلب يتبعت. `usesCleartextTraffic="false"` في المانيفست.
+- **تغيير المحتوى**: بيتحقق قبل ما يتثبت — البناء واللقطات بيشتغلوا على الـPR، والـrelease واللقطات العامة على workflow_dispatch بس.
+
 ## الوركفلو
 - `.github/workflows/build-tajweed.yml` — بناء + توقيع + artifact + ريل مراجعة (+ لقطات على محاكي).
 - `.github/workflows/sync-source.yml` — يفكّ `source.tar.gz` المرفوع من الواجهة وي commits الشجرة
