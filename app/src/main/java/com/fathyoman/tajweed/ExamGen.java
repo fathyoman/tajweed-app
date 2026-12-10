@@ -175,6 +175,20 @@ public class ExamGen {
         return out;
     }
 
+    /**
+     * المحطات اللي دخلت الاختبار فعلًا (مولّدت أسئلة).
+     * المقدمة والنتيجة بيقروا من هنا، فالرقم اللي في المقدمة هو نفسه عدد كروت النتيجة دايمًا،
+     * ومفيش رقم مكتوب بالإيد في أي شاشة.
+     */
+    public static List<Station> testedStations(List<Station> all) {
+        List<Station> out = new ArrayList<>();
+        if (all == null) return out;
+        for (Station st : all) {
+            if (st != null && st.questions != null && !st.questions.isEmpty()) out.add(st);
+        }
+        return out;
+    }
+
     /** المخزون = كل موضع في دروس المحطة × عدد الأنواع اللي تنفع تتولّد منه. */
     private static int inventoryOf(Station st) {
         int total = 0;
