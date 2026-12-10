@@ -5,32 +5,18 @@
 #   bash ci/check_state.sh
 set -uo pipefail
 P=com.fathyoman.tajweed
+UI=/tmp/ui.xml
 fail=0
 
 dump() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adb shell cat /sdcard/ui.xml 2>/dev/null
+  adb shell cat /sdcard/ui.xml 2>/dev/null > "$UI"
+  cat "$UI"
 }
 
-# يطبع "x y" لمركز أول عنصر نصه مطابق
+# يطبع "x y" لمركز أول عنصر نصه فيه النص المطلوب
 center_of() {
-  python3 - "$1" <<'PY'
-import re, sys, xml.etree.ElementTree as ET
-want = sys.argv[1]
-try:
-    tree = ET.fromstring(sys.stdin.read())
-except Exception:
-    sys.exit(0)
-for node in tree.iter("node"):
-    t = node.get("text") or ""
-    if want in t:
-        b = node.get("bounds") or ""
-        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", b)
-        if m:
-            x1, y1, x2, y2 = map(int, m.groups())
-            print((x1 + x2) // 2, (y1 + y2) // 2)
-            break
-PY
+  python3 "$(dirname "$0")/ui_center.py" "$UI" "$1"
 }
 
 open_screen() {
@@ -47,34 +33,47 @@ check() { # $1=اسم الفحص $2=نص لازم يظهر
     echo "PASS $name — لقيت: $want"
   else
     echo "FAIL $name — مش لاقي: $want"
+    echo "--- آخر شجرة واجهة (أول 600 حرف) ---"
+    printf '%s' "$xml" | head -c 600
+    echo
     fail=1
   fi
 }
 
 echo "== ١) الوضع الليلي: غيّره واقفل وافتح واقرأ"
 open_screen .SettingsActivity
-xy=$(dump | center_of "غامق")
-[ -z "$xy" ] && { echo "FAIL theme — مفيش زرار «غامق» على الشاشة"; fail=1; } || {
+dump >/dev/null
+xy=$(center_of "غامق")
+if [ -z "$xy" ]; then
+  echo "FAIL theme — مفيش زرار «غامق» على الشاشة"
+  fail=1
+else
+  echo "tap غامق at $xy"
   adb shell input tap $xy >/dev/null 2>&1
   sleep 3
   open_screen .SettingsActivity
   check "theme-persist" "الوضع الحالي: غامق"
-  # رجّع الافتراضي
-  xy2=$(dump | center_of "حسب النظام")
+  dump >/dev/null
+  xy2=$(center_of "حسب النظام")
   [ -n "$xy2" ] && { adb shell input tap $xy2 >/dev/null 2>&1; sleep 2; }
-}
+fi
 
 echo "== ٢) مؤقت الاختبار: شغّله واقفل وافتح واقرأ"
 open_screen .ExamActivity
-xy=$(dump | center_of "مؤقت 15 دقيقة")
-[ -z "$xy" ] && { echo "FAIL timer — مفيش شريحة المؤقت"; fail=1; } || {
+dump >/dev/null
+xy=$(center_of "مؤقت 15 دقيقة")
+if [ -z "$xy" ]; then
+  echo "FAIL timer — مفيش شريحة المؤقت"
+  fail=1
+else
+  echo "tap timer at $xy"
   adb shell input tap $xy >/dev/null 2>&1
   sleep 2
   open_screen .ExamActivity
   check "timer-persist" "✓ مؤقت 15 دقيقة"
-  # رجّعه مطفي
-  xy2=$(dump | center_of "✓ مؤقت 15 دقيقة")
+  dump >/dev/null
+  xy2=$(center_of "✓ مؤقت 15 دقيقة")
   [ -n "$xy2" ] && { adb shell input tap $xy2 >/dev/null 2>&1; sleep 2; }
-}
+fi
 
 exit $fail
