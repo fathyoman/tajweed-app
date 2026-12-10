@@ -53,6 +53,8 @@ jobs:
           echo "KS=$RUNNER_TEMP/keys/release.jks" >> "$GITHUB_ENV"
           echo "KS_PASS=$KEYSTORE_PASS" >> "$GITHUB_ENV"
           echo "KEY_ALIAS=tajweed" >> "$GITHUB_ENV"
+      - name: manifest gate (كل Activity/Service لازم تكون متسجلة)
+        run: python3 ci/check_manifest.py
       - name: build + sign
         env:
           # على PR مفيش inputs: رقم نسخة مؤقت واسم واضح إنه فحص.
