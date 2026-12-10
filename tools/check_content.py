@@ -56,6 +56,39 @@ if rules:
         if not r.get('evidence'):
             problems.append('rule %s has no verification note' % r.get('id'))
 
+curriculum = load('curriculum.json')
+lesson_rules = load('lesson_rules.json')
+pos_ids = set()
+pos_path = os.path.join(A, 'positions.json.gz')
+if not os.path.isfile(pos_path):
+    problems.append('missing positions.json.gz')
+else:
+    try:
+        idx = json.load(gzip.open(pos_path, 'rt', encoding='utf-8'))
+        for rows in idx.values():
+            for e in rows:
+                if e:
+                    pos_ids.add(e[0])
+    except Exception as e:
+        problems.append('positions.json.gz unreadable: %s' % e)
+
+if lesson_rules and curriculum:
+    lr_map = lesson_rules.get('lessonRules') or {}
+    lesson_ids = [l['id'] for st in curriculum.get('stages') or []
+                  for l in st.get('lessons') or []]
+    extra = [k for k in lr_map if k not in lesson_ids]
+    if extra:
+        problems.append('lesson_rules rows for lessons not in the curriculum: %s' % sorted(extra))
+    missing_rows = [i for i in lesson_ids if i not in lr_map]
+    if missing_rows:
+        problems.append('lessons with no lesson_rules row: %s' % missing_rows)
+    for lid, rids in lr_map.items():
+        if len(set(rids)) != len(rids):
+            problems.append('lesson %s repeats a rule id' % lid)
+        for rid in rids:
+            if pos_ids and rid not in pos_ids:
+                problems.append('lesson %s points at unknown rule %s' % (lid, rid))
+
 if chapters and rules:
     ids = {r['id'] for r in rules['rules']}
     seen = set()

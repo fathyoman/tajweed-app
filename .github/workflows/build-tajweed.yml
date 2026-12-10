@@ -2,6 +2,10 @@ name: build-tajweed
 
 # بناء + توقيع + ريل مراجعة + لقطات. النشر مش هنا: publish-tajweed.yml في tajweed-updates.
 on:
+  # PR: بناء + لقطات كتحقق قبل التثبيت، من غير أي release أو نشر.
+  # الـrelease واللقطات العامة بتشتغل على workflow_dispatch بس.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       versionCode:
@@ -19,6 +23,12 @@ on:
 
 permissions:
   contents: write
+
+# push جديد على نفس الفرع بيلغي التشغيل اللي قبله: كل run بيفتح محاكي،
+# وكانت الزيادة بتتقفل بالإيد.
+concurrency:
+  group: build-tajweed-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -49,12 +59,18 @@ jobs:
           echo "KS=$RUNNER_TEMP/keys/release.jks" >> "$GITHUB_ENV"
           echo "KS_PASS=$KEYSTORE_PASS" >> "$GITHUB_ENV"
           echo "KEY_ALIAS=tajweed" >> "$GITHUB_ENV"
+      - name: manifest gate (كل Activity/Service لازم تكون متسجلة)
+        run: python3 ci/check_manifest.py
+      - name: unit tests (JUnit)
+        run: bash ci/run_tests.sh
       - name: build + sign
         env:
-          VERSION_CODE: ${{ inputs.versionCode }}
-          VERSION_NAME: ${{ inputs.versionName }}
+          # على PR مفيش inputs: رقم نسخة مؤقت واسم واضح إنه فحص.
+          VERSION_CODE: ${{ inputs.versionCode || '0' }}
+          VERSION_NAME: ${{ inputs.versionName || 'pr-check' }}
         run: bash build.sh
       - name: review release
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REVIEW_OK: ${{ inputs.reviewed }}
@@ -99,7 +115,7 @@ jobs:
           path: shots/
           retention-days: 30
       - name: publish shots (public)
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

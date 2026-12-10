@@ -73,6 +73,7 @@ public class Audio {
                     String url = Content.audioUrl(reciter, surah);
                     long expect = Content.audioBytes(reciter, surah);
                     if (url == null) { cb.onDone(false, "مفيش رابط للسورة دي"); return; }
+                    if (!hostAllowed(url)) { cb.onDone(false, NOT_ALLOWED); return; }
                     File out = file(c, reciter, surah);
                     File part = new File(out.getAbsolutePath() + ".part");
                     con = (HttpURLConnection) new URL(url).openConnection();
@@ -114,9 +115,34 @@ public class Audio {
 
     public static String playingUrl() { return playingUrl; }
 
+    /** رسالة الرفض لما يكون المصدر مش من المصادر المسموحة. */
+    public static final String NOT_ALLOWED = "المصدر ده مش من المصادر المسموحة للتطبيق";
+
+    /**
+     * بوابة واحدة لكل طلب شبكة في التطبيق: https إجباري، والمضيف لازم يكون من
+     * mp3quran.net أو Quran Foundation (quran.com / qurancdn.com) بس.
+     * أي مصدر تاني — بما فيه مرايا everyayah — يترفض قبل ما الطلب يتبعت.
+     */
+    public static boolean hostAllowed(String url) {
+        if (url == null) return false;
+        try {
+            java.net.URL u = new java.net.URL(url);
+            if (!"https".equalsIgnoreCase(u.getProtocol())) return false;
+            String h = u.getHost();
+            if (h == null) return false;
+            h = h.toLowerCase(java.util.Locale.US);
+            return h.equals("mp3quran.net") || h.endsWith(".mp3quran.net")
+                    || h.equals("quran.com") || h.endsWith(".quran.com")
+                    || h.equals("qurancdn.com") || h.endsWith(".qurancdn.com");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** Streams one URL (per-ayah mp3). Returns false when the source cannot be opened. */
     public static boolean playUrl(final Context c, String url, final Runnable onEnd) {
         stopUrl();
+        if (!hostAllowed(url)) return false;
         try {
             player = new MediaPlayer();
             player.setAudioAttributes(new android.media.AudioAttributes.Builder()
@@ -239,6 +265,10 @@ public class Audio {
     private static void playSource(final Context c, final String reciterId, final int surah,
                                    final int ayah, final String url, final PlayState cb, final boolean local) {
         stopExample();
+        if (!local && !hostAllowed(url)) {
+            if (cb != null) cb.onState("error", NOT_ALLOWED);
+            return;
+        }
         try {
             ex = new MediaPlayer();
             ex.setAudioAttributes(new android.media.AudioAttributes.Builder()
@@ -315,6 +345,7 @@ public class Audio {
     }
 
     private static String fetchTo(Context c, String url, File out) {
+        if (!hostAllowed(url)) return NOT_ALLOWED;
         HttpURLConnection con = null;
         try {
             File part = new File(out.getAbsolutePath() + ".part");

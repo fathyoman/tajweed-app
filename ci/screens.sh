@@ -95,6 +95,10 @@ open .MainActivity --es onboard done
 shot 08-map-dark 6
 adb shell cmd uimode night no
 
+# اختبار الثبات: يغيّر إعداد، يقفل التطبيق، يفتحه، ويقرأ القيمة. بيفشل الـrun لو ما اتحفظتش.
+echo "== state persistence"
+bash "$GITHUB_WORKSPACE/ci/check_state.sh" || { echo "FAIL: settings did not persist across a restart"; exit 1; }
+
 adb logcat -d > "$S/logcat.txt" || true
 if adb shell pm list packages | grep -q "$P"; then echo "installed ok"; else echo "NOT INSTALLED"; exit 1; fi
 echo "== native / crash buffer"
