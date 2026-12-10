@@ -31,7 +31,13 @@
    "lam_jalalah_tafkhim",
    "lam_jalalah_tarqeeq"
   ],
-  "m5l1": [],
+  "m5l1": [
+   "noon_izhar",
+   "noon_idgham_ghunna",
+   "noon_idgham_bila_ghunna",
+   "noon_iqlab",
+   "noon_ikhfa"
+  ],
   "m5l2": [
    "noon_izhar"
   ],
@@ -97,9 +103,18 @@
   "m9l4": [],
   "m9l5": [],
   "m6l2": [],
-  "m9l6": [],
+  "m9l6": [
+   "noon_idgham_ghunna",
+   "noon_idgham_bila_ghunna"
+  ],
   "m6l5": [],
-  "m7l8": [],
+  "m7l8": [
+   "madd_lazim_kalimi",
+   "madd_lazim_harfi",
+   "madd_muttasil",
+   "madd_munfasil",
+   "madd_badal"
+  ],
   "m7l6": [
    "madd_badal"
   ],
