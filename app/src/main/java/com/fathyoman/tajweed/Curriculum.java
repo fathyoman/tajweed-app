@@ -17,6 +17,7 @@ public final class Curriculum {
 
     private static JSONObject cur;
     private static JSONObject map;
+    private static LessonMap lessonMap;
     private static JSONObject gl;
     private static JSONObject au;
     private static JSONObject auNew;
@@ -29,6 +30,7 @@ public final class Curriculum {
         if (loaded) return;
         cur = read(c, "content/curriculum.json");
         map = read(c, "content/lesson_rules.json");
+        lessonMap = new LessonMap(map);
         gl = read(c, "content/glossary.json");
         au = readQuiet(c, "content/lesson_audio.json");
         auNew = readQuiet(c, "content/lessons_audio.json");
@@ -136,14 +138,10 @@ public final class Curriculum {
         return 0;
     }
 
+    /** معرّفات أحكام الدرس. المنطق نفسه في LessonMap عشان يتستر على JVM. */
     public static List<String> rulesFor(String lessonId) {
-        List<String> out = new ArrayList<>();
-        if (map == null) return out;
-        JSONObject m = map.optJSONObject("lessonRules");
-        JSONArray a = m == null ? null : m.optJSONArray(lessonId);
-        if (a == null) return out;
-        for (int i = 0; i < a.length(); i++) out.add(a.optString(i));
-        return out;
+        if (lessonMap == null) return new ArrayList<>();
+        return lessonMap.rulesFor(lessonId);
     }
 
     public static JSONObject term(String name) {
