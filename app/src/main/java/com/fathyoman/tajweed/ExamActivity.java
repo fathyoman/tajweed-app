@@ -151,10 +151,12 @@ public class ExamActivity extends BaseActivity {
                 13, Tj.inkSoft(this), Tj.ui(this)));
         c.addView(Tj.spacer(this, 10));
         int n = flat.size();
-        int stationsCount = 0;
-        for (ExamGen.Station st : stations) if (!st.questions.isEmpty()) stationsCount++;
+        int stationsCount = ExamGen.testedStations(stations).size();
+        // السطر بيوصف الاختبار زي ما هو فعلًا: لو المؤقت شغال ميقولش «بدون وقت».
+        final boolean timer = timerOn();
         c.addView(Tj.text(this, Tj.countAcc(n, "سؤال", "سؤالين", "أسئلة") + " على "
-                + Tj.count(stationsCount, "محطة", "محطتين", "محطات") + ". بدون وقت، وتقدر تسيب أي سؤال.", 13,
+                + Tj.count(stationsCount, "محطة", "محطتين", "محطات") + ". "
+                + (timer ? "مؤقت 15 دقيقة" : "بدون وقت") + "، وتقدر تسيب أي سؤال.", 13,
                 Tj.ink(this), Tj.ui(this)));
         holder.addView(c);
         holder.addView(Tj.spacer(this, 12));
@@ -162,7 +164,7 @@ public class ExamActivity extends BaseActivity {
             @Override public void onClick(View v) { startTimer(); renderQuestion(); }
         }));
         holder.addView(Tj.spacer(this, 10));
-        final boolean on = timerOn();
+        final boolean on = timer;
         TextView tgl = Tj.text(this, (on ? "✓ " : "") + "مؤقت 15 دقيقة", 13,
                 on ? Tj.onPrimary(this) : Tj.inkSoft(this), on ? Tj.uiBold(this) : Tj.ui(this));
         tgl.setGravity(Gravity.CENTER);
@@ -316,17 +318,12 @@ public class ExamActivity extends BaseActivity {
 
         String weakestId = "";
         int weakestPct = 101;
-        for (ExamGen.Station st : stations) {
+        // كروت النتيجة للمحطات اللي دخلت الاختبار بس — نفس مصدر الرقم اللي في المقدمة.
+        for (ExamGen.Station st : ExamGen.testedStations(stations)) {
             LinearLayout row = Tj.col(this);
             row.setBackground(Tj.card(this));
             row.setPadding(Tj.dp(this, 14), Tj.dp(this, 12), Tj.dp(this, 14), Tj.dp(this, 12));
             row.addView(Tj.text(this, st.title, 15, Tj.ink(this), Tj.uiBold(this)));
-            if (!st.enough || st.questions.isEmpty()) {
-                row.addView(Tj.text(this, "مفيش أسئلة كفاية في المحطة دي", 12, Tj.inkSoft(this), Tj.ui(this)));
-                holder.addView(row);
-                holder.addView(Tj.spacer(this, 8));
-                continue;
-            }
             int r = 0, w = 0, u = 0;
             for (int i = 0; i < flat.size(); i++) {
                 ExamGen.Q q = flat.get(i);
